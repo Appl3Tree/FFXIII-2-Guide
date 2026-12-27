@@ -1,0 +1,32 @@
+// Cosmetic rewards are optional; they do not count toward platform 100%.
+export const STEPPE_REWARD_ID = 'adorn-steppe-reward';
+
+export const REWARD_CHECKS: Readonly<Record<string, string>> = {
+  'adorn-lebreau-tattoo': 'Lebreau’s Olive Tattoo',
+  'adorn-golden-flower': 'Golden Flower',
+  'adorn-aqua-ribbon': 'Aqua Ribbon',
+  'adorn-summery-parasol': 'Summery Parasol',
+  'adorn-silver-gear': 'Silver Gear · Cinematic Bonus',
+  'adorn-fragment-crystal': 'Fragment Crystal · Cinematic Bonus',
+  'adorn-lucky-clover': 'Lucky Clover',
+  'adorn-chocobo-figurine': 'Chocobo Figurine',
+  'adorn-blue-butterfly': 'Blue Butterfly',
+  'adorn-white-chick': 'White Chocobo Chick',
+  'adorn-whimsical-headdress': 'Whimsical Headdress',
+  'adorn-yellow-propeller': 'Yellow Propeller',
+  'adorn-academics-hat': 'Academic’s Hat',
+  'adorn-red-silk-hat': 'Red Silk Hat',
+  'adorn-crystal-heart': 'Crystal Heart · Cinematic Bonus',
+  'adorn-blue-flower': 'Blue Flower',
+  'adorn-pumpkin-head': 'Pumpkin Head',
+  [STEPPE_REWARD_ID]: 'Mog’s Clock or Dragon Hide Backpack',
+  'adorn-crystal-petal': 'Crystal Petal · Cinematic Bonus',
+  'adorn-crystal-apple': 'Crystal Apple · Cinematic Bonus',
+  'adorn-sky-blue-cap': 'Sky Blue Newsboy Cap',
+  'adorn-light-bulb': 'Light Bulb',
+  'adorn-crystal-star': 'Crystal Star',
+  'adorn-duelists-sword': 'Caius’s Sword',
+  'adorn-nora-symbol': 'NORA Symbol',
+  'adorn-afro': 'Afro',
+  'adorn-crystal-rose': 'Crystal Rose',
+};

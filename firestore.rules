@@ -1,0 +1,104 @@
+rules_version = '2';
+
+// Standalone Firestore rules scoped strictly to Final Fantasy XIII-2 (`ff13-2`).
+//
+// SHARED-PROJECT WARNING:
+// Do NOT deploy or paste this file over a shared Firebase project's live rules.
+// Overwriting live rules would block sibling guides (e.g., `ff13`, `ff8` writing
+// `state` with `schemaVersion: 2`, `ff9`'s revisioned `library` envelope, `ffta`,
+// `ffta2`) and any other collections hosted in the same project.
+//
+// To harden `ff13-2` inside an existing shared ruleset WITHOUT changing other clients:
+// 1. Export/back up the live rules from Firebase Console first.
+// 2. Keep all existing non-`ff13-2` rules intact.
+// 3. Because overlapping Firestore `match` blocks are OR-combined, guard the
+//    existing wildcard `/users/{userId}/guides/{guideSlug}` `create`/`update`
+//    rules with `(guideSlug != 'ff13-2' || validFf132Doc())` (or `guideSlug != 'ff13-2'`
+//    if placing `match /users/{userId}/guides/ff13-2` alongside it).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedCutoffs',
+          'activeEpisodeId',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('theme' in p) || (p.theme is string && p.theme in ['dark', 'light']))
+        && (!('platform' in p)
+            || (p.platform is string && p.platform in ['steam', 'win-store', 'ps3', 'xbox']))
+        && (!('reviewedCutoffs' in p)
+            || (p.reviewedCutoffs is list && p.reviewedCutoffs.size() <= 60))
+        && (!('activeEpisodeId' in p)
+            || (p.activeEpisodeId is string
+                && p.activeEpisodeId in [
+                  'ep-01',
+                  'ep-02',
+                  'ep-03a',
+                  'ep-03b',
+                  'ep-04',
+                  'ep-05',
+                  'ep-06',
+                  'ep-postgame'
+                ]))
+        && (!('routeBookmark' in p)
+            || (p.routeBookmark is string
+                && p.routeBookmark.size() <= 112
+                && p.routeBookmark.matches('^ep-(01|02|03a|03b|04|05|06|postgame):era-[a-z0-9-]{1,96}$')))
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('activeScopes' in p)
+            || (p.activeScopes is list
+                && p.activeScopes.size() >= 1
+                && p.activeScopes.size() <= 6
+                && p.activeScopes.hasOnly([
+                  'base',
+                  'missable',
+                  'postgame',
+                  'dlc',
+                  'ng-plus',
+                  'platform-specific'
+                ])));
+    }
+
+    function validFf132Doc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly([
+          'checked',
+          'notes',
+          'preferences',
+          'guideSlug',
+          'schemaVersion',
+          'updatedAt'
+        ])
+        && data.guideSlug == 'ff13-2'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.checked is map
+        && data.checked.size() <= 5000
+        && data.updatedAt == request.time
+        && (!('notes' in data)
+            || (data.notes is map && data.notes.size() <= 500))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff13-2 {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf132Doc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
