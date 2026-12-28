@@ -1,4 +1,4 @@
-import type { ActiveView, EraWalkthroughBlock, EraWalkthroughSection, TimelineEpisodeId } from '../types/guide';
+import type { EraWalkthroughBlock, EraWalkthroughSection, TimelineEpisodeId } from '../types/guide';
 
 const EPISODE_PATTERN = /^ep-(?:01|02|03a|03b|04|05|06|postgame)$/;
 const STOP_PATTERN = /^era-[a-z0-9-]{1,96}$/;
@@ -6,11 +6,6 @@ const STOP_PATTERN = /^era-[a-z0-9-]{1,96}$/;
 export interface TimelinePosition {
   episodeId: TimelineEpisodeId;
   anchorId: string;
-}
-
-export interface TimelineReference {
-  view: Exclude<ActiveView, 'walkthrough'>;
-  id: string;
 }
 
 export function isTimelineEpisodeId(value: unknown): value is TimelineEpisodeId {
@@ -32,14 +27,6 @@ export function routeBeatId(sectionId: string, index: number): string {
 
 export function routeItemId(beatId: string, checkedId: string): string {
   return `${beatId}-${checkedId}`;
-}
-
-export function referenceFor(id: string): TimelineReference | undefined {
-  if (id.startsWith('frag-')) return { view: 'fragments', id };
-  if (id.startsWith('bestiary-')) return { view: 'bestiary', id };
-  if (id.startsWith('paradox-') || id.startsWith('skill-') || id === 'secret-ending') return { view: 'paradox', id };
-  if (id.startsWith('ach-')) return { view: 'achievements', id };
-  if (id.startsWith('dlc-')) return { view: 'dlc', id };
 }
 
 const NO_TRACKERS: readonly string[] = [];

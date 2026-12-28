@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowUp,
   Cloud,
   CloudOff,
@@ -29,7 +28,7 @@ import { getProgressSummary } from './data/progressIds';
 import { STEPPE_REWARD_ID } from './data/rewardChecks';
 import { loadEpisodeSections } from './data/walkthrough/loader';
 import { useGuideProgress } from './hooks/useGuideProgress';
-import { routeBeatId, type TimelinePosition, type TimelineReference } from './lib/timelineRoute';
+import { routeBeatId } from './lib/timelineRoute';
 import type {
   ActiveView,
   GuidePlatform,
@@ -139,7 +138,6 @@ export function App() {
   const [itemsJump, setItemsJump] = useState<ItemsJump | null>(null);
   const [dlcJump, setDlcJump] = useState<DlcJump | null>(null);
   const [achJump, setAchJump] = useState<{ achievementId: string; nonce: number } | null>(null);
-  const [returnTarget, setReturnTarget] = useState<TimelinePosition | null>(null);
   const [routeReturn, setRouteReturn] = useState<RouteReturnPoint>();
   const [routeScope, setRouteScope] = useState<RouteScope>('all');
 
@@ -359,7 +357,6 @@ export function App() {
       navGenRef.current += 1;
       clearAllJumps();
       if (activeView !== next) {
-        setReturnTarget(null);
         setRouteReturn(undefined);
         setActiveView(next);
         window.requestAnimationFrame(scrollToPageTop);
@@ -388,7 +385,6 @@ export function App() {
     (enemyId: string) => {
       navGenRef.current += 1;
       clearAllJumps();
-      setReturnTarget(null);
       setRouteReturn(undefined);
       setActiveView('bestiary');
       setBestiaryJump({ anchorId: enemyId, nonce: nextNonce() });
@@ -400,7 +396,6 @@ export function App() {
     (episodeId: TimelineEpisodeId, anchorId?: string) => {
       navGenRef.current += 1;
       clearAllJumps();
-      setReturnTarget(null);
       setRouteReturn(undefined);
       setActiveView('walkthrough');
       setWalkJump({ episodeId, anchorId, nonce: nextNonce() });
@@ -430,37 +425,10 @@ export function App() {
       });
   }, [openEpisodeFromHub]);
 
-  const openReferenceView = useCallback(
-    (reference: TimelineReference, origin?: TimelinePosition) => {
-      navGenRef.current += 1;
-      clearAllJumps();
-      const n = nextNonce();
-      setReturnTarget(origin ?? null);
-      setActiveView(reference.view);
-      if (reference.view === 'fragments') setFragJump({ anchorId: reference.id, nonce: n });
-      else if (reference.view === 'bestiary') setBestiaryJump({ anchorId: reference.id, nonce: n });
-      else if (reference.view === 'paradox') setParadoxJump({ anchorId: reference.id, nonce: n });
-      else if (reference.view === 'dlc') setDlcJump({ anchorId: reference.id, nonce: n });
-      else if (reference.view === 'achievements') setAchJump({ achievementId: reference.id, nonce: n });
-    },
-    [clearAllJumps, nextNonce],
-  );
-
-  const returnToRoute = useCallback(() => {
-    if (!returnTarget) return;
-    navGenRef.current += 1;
-    clearAllJumps();
-    const target = returnTarget;
-    setReturnTarget(null);
-    setActiveView('walkthrough');
-    setWalkJump({ ...target, nonce: nextNonce() });
-  }, [clearAllJumps, nextNonce, returnTarget]);
-
   const handleSelectSearchResult = useCallback(
     (item: SearchResultItem) => {
       navGenRef.current += 1;
       clearAllJumps();
-      setReturnTarget(null);
       setRouteReturn(undefined);
       const n = nextNonce();
       setActiveView(item.targetView);
@@ -514,13 +482,9 @@ export function App() {
     (next: ActiveView) => {
       drawerFocusTargetRef.current = 'main';
       setDrawerOpen(false);
-      if (next === 'walkthrough' && returnTarget) {
-        returnToRoute();
-        return;
-      }
       navigateToView(next);
     },
-    [navigateToView, returnTarget, returnToRoute],
+    [navigateToView],
   );
 
   const handleSpineOpenEpisode = useCallback(
@@ -668,18 +632,6 @@ export function App() {
             tabIndex={-1}
             className="crux-anchor mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 sm:px-7"
           >
-            {activeView !== 'walkthrough' && returnTarget && (
-              <div className="mb-4 border-b border-[#ebe6f4] pb-3 dark:border-violet-300/12">
-                <button
-                  type="button"
-                  onClick={returnToRoute}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border border-violet-600/40 bg-violet-600/[0.08] px-3 py-1 font-era text-xs font-bold text-violet-900 transition-colors hover:bg-violet-600/15 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200 dark:hover:bg-amber-400/15"
-                >
-                  <ArrowLeft className="size-3.5" aria-hidden="true" /> Back to your route
-                </button>
-              </div>
-            )}
-
             {inDlcOrTrophies && (
               <div
                 role="group"
@@ -735,7 +687,6 @@ export function App() {
                     <WalkthroughView
                       jumpRequest={walkJump}
                       onJumpHandled={finishWalkJump}
-                      onReference={openReferenceView}
                       scope={routeScope}
                       setScope={setRouteScope}
                       returnPoint={routeReturn}

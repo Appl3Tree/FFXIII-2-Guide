@@ -10,20 +10,20 @@ import {
 } from 'lucide-react';
 import { redactSpoilers } from '../../lib/spoiler';
 import {
-  referenceFor,
   routeBeatId,
   routeItemId,
   type TimelinePosition,
-  type TimelineReference,
 } from '../../lib/timelineRoute';
-import type { EraWalkthroughBlock, EraWalkthroughSection } from '../../types/guide';
+import type { EraWalkthroughBlock, EraWalkthroughSection, GuidePlatform } from '../../types/guide';
 import { CruxCheckbox } from './CruxCheckbox';
 import { SpoilerText } from './SpoilerText';
+import { WalkthroughDossier } from './WalkthroughDossier';
 
 interface TimelineStopProps {
   section: EraWalkthroughSection;
   active: boolean;
   safe: boolean;
+  platform: GuidePlatform;
   hideCompleted: boolean;
   label: (id: string, spoilerSafe: boolean) => string;
   checked: Readonly<Record<string, true>>;
@@ -34,7 +34,6 @@ interface TimelineStopProps {
   gateLinks: ReadonlyMap<string, ReadonlyMap<string, TimelinePosition>>;
   onRouteLink: (position: TimelinePosition, from: string) => void;
   onPrerequisite: (position: TimelinePosition, from: string) => void;
-  onReference: (reference: TimelineReference, origin: TimelinePosition) => void;
 }
 
 function Lines({
@@ -79,6 +78,7 @@ export const TimelineStop = memo(
     section,
     active,
     safe,
+    platform,
     hideCompleted,
     label,
     checked: checkedState,
@@ -88,7 +88,6 @@ export const TimelineStop = memo(
     gateLinks,
     onRouteLink,
     onPrerequisite,
-    onReference,
   }: TimelineStopProps) {
     const clean = (value: string) => redactSpoilers(value, safe);
     const isChecked = (id: string) => checkedState[id] === true;
@@ -114,9 +113,39 @@ export const TimelineStop = memo(
       }
 
       const descId = direction ? `${anchorId}-direction` : undefined;
-      const ref = referenceFor(id);
       const title = label(id, safe);
       const actual = label(id, false);
+      const titleNode = (
+        <div
+          className={`font-semibold ${
+            checked
+              ? 'text-slate-500 dark:text-slate-400'
+              : 'text-slate-950 dark:text-violet-50'
+          }`}
+        >
+          {title !== actual && (id.startsWith('bestiary-') || id.startsWith('adorn-')) ? (
+            <SpoilerText safe={title} real={actual} spoilerSafe={safe} />
+          ) : (
+            title
+          )}
+          {checked &&
+            (hideCompleted ? (
+              <button
+                id={undoId}
+                type="button"
+                className="crux-inline-btn ml-2 px-1 text-xs font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300"
+                aria-label={`Undo check for ${title}`}
+                onClick={toggle}
+              >
+                Completed · Undo
+              </button>
+            ) : (
+              <span className="ml-2 font-era text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                Done
+              </span>
+            ))}
+        </div>
+      );
 
       return (
         <div
@@ -143,91 +172,27 @@ export const TimelineStop = memo(
           <div className="min-w-0 flex-1 py-1">
             {direction ? (
               <>
-                <div
-                  className={`font-semibold ${
-                    checked
-                      ? 'text-slate-500 dark:text-slate-400'
-                      : 'text-slate-950 dark:text-violet-50'
-                  }`}
-                >
-                  {title !== actual && (id.startsWith('bestiary-') || id.startsWith('adorn-')) ? (
-                    <SpoilerText safe={title} real={actual} spoilerSafe={safe} />
-                  ) : (
-                    title
-                  )}
-                  {checked &&
-                    (hideCompleted ? (
-                      <button
-                        id={undoId}
-                        type="button"
-                        className="crux-inline-btn ml-2 px-1 text-xs font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300"
-                        aria-label={`Undo check for ${title}`}
-                        onClick={toggle}
-                      >
-                        Completed · Undo
-                      </button>
-                    ) : (
-                      <span className="ml-2 font-era text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
-                        Done
-                      </span>
-                    ))}
-                </div>
+                {titleNode}
                 <p id={descId} className="mt-0.5 text-sm text-slate-700 dark:text-slate-300">
                   {clean(direction)}
                 </p>
-                {ref && (
-                  <button
-                    type="button"
-                    className={TEXT_LINK}
-                    aria-label={`Open details: ${title}`}
-                    onClick={() => onReference(ref, { episodeId: section.episodeId, anchorId })}
-                  >
-                    Open details <ArrowRight size={14} aria-hidden="true" />
-                  </button>
-                )}
+                <WalkthroughDossier
+                  id={id}
+                  anchorId={anchorId}
+                  title={title}
+                  safe={safe}
+                  platform={platform}
+                />
               </>
             ) : (
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <div
-                  className={`font-semibold ${
-                    checked
-                      ? 'text-slate-500 dark:text-slate-400'
-                      : 'text-slate-950 dark:text-violet-50'
-                  }`}
-                >
-                  {title !== actual && (id.startsWith('bestiary-') || id.startsWith('adorn-')) ? (
-                    <SpoilerText safe={title} real={actual} spoilerSafe={safe} />
-                  ) : (
-                    title
-                  )}
-                  {checked &&
-                    (hideCompleted ? (
-                      <button
-                        id={undoId}
-                        type="button"
-                        className="crux-inline-btn ml-2 px-1 text-xs font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300"
-                        aria-label={`Undo check for ${title}`}
-                        onClick={toggle}
-                      >
-                        Completed · Undo
-                      </button>
-                    ) : (
-                      <span className="ml-2 font-era text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
-                        Done
-                      </span>
-                    ))}
-                </div>
-                {ref && (
-                  <button
-                    type="button"
-                    className={`${TEXT_LINK} shrink-0 text-xs`}
-                    aria-label={`Open details: ${title}`}
-                    onClick={() => onReference(ref, { episodeId: section.episodeId, anchorId })}
-                  >
-                    Details <ArrowRight size={13} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
+              <WalkthroughDossier
+                id={id}
+                anchorId={anchorId}
+                title={title}
+                safe={safe}
+                platform={platform}
+                header={titleNode}
+              />
             )}
           </div>
         </div>
@@ -291,6 +256,16 @@ export const TimelineStop = memo(
                     Record only enemies you defeated, including any summons
                   </p>
                   {beat.enemyIds.map((id) => track(id, beatId))}
+                </div>
+              ) : section.id === 'era-valhalla-prologue' ? (
+                <div className="border-t border-[#ebe6f4] pt-2 dark:border-violet-300/12">
+                  <WalkthroughDossier
+                    id="extra-chaos-bahamut-1"
+                    anchorId={`${beatId}-extra-chaos-bahamut-1`}
+                    title={clean(beat.title)}
+                    safe={safe}
+                    platform={platform}
+                  />
                 </div>
               ) : null}
             </section>

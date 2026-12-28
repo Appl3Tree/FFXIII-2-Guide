@@ -30,7 +30,6 @@ import {
   parseRouteBookmark,
   routeBeatId,
   type TimelinePosition,
-  type TimelineReference,
 } from '../../lib/timelineRoute';
 import type { EraWalkthroughSection, TimelineEpisodeId } from '../../types/guide';
 import { EraHorizonBanner } from '../svg/EraHorizonBanner';
@@ -66,7 +65,6 @@ export interface RouteReturnPoint {
 interface WalkthroughViewProps {
   jumpRequest: WalkthroughJump | null;
   onJumpHandled: (nonce: number) => void;
-  onReference: (reference: TimelineReference, origin: TimelinePosition) => void;
   scope: RouteScope;
   setScope: (scope: RouteScope) => void;
   returnPoint: RouteReturnPoint | undefined;
@@ -195,7 +193,6 @@ const RouteLedger = memo(function RouteLedger({
 export function WalkthroughView({
   jumpRequest,
   onJumpHandled,
-  onReference,
   scope,
   setScope,
   returnPoint,
@@ -209,6 +206,7 @@ export function WalkthroughView({
     [generation, setNote],
   );
   const { activeEpisodeId, spoilerSafe, hideCompleted, routeBookmark } = state.preferences;
+  const selectedPlatform = state.preferences.platform ?? 'steam';
   const [loaded, setLoaded] = useState<{
     episode: TimelineEpisodeId;
     sections: EraWalkthroughSection[];
@@ -762,6 +760,7 @@ export function WalkthroughView({
                   section={item}
                   active={activeSection?.id === item.id}
                   safe={spoilerSafe}
+                  platform={selectedPlatform}
                   hideCompleted={hideCompleted}
                   label={route.label}
                   checked={state.checked}
@@ -772,7 +771,6 @@ export function WalkthroughView({
                   onSave={toggleBookmark}
                   onRouteLink={linkToStop}
                   onPrerequisite={jumpToPrerequisite}
-                  onReference={onReference}
                 />
               ))}
             </div>
