@@ -60,7 +60,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
   };
 
   return (
-    <section aria-labelledby="crux-graph-title" className="crux-panel space-y-3 rounded-2xl p-4 sm:p-5">
+    <section aria-labelledby="crux-graph-title" className="crux-frame space-y-3 rounded-[3px] p-4 sm:p-5">
       <div>
         <p className="crux-eyebrow">Time-Gate Schematic</p>
         <h3 id="crux-graph-title" className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-violet-50">
@@ -90,7 +90,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
               id="crux-graph-era-select"
               value={selection}
               onChange={(event) => setSelection(event.target.value)}
-              className="block min-h-11 max-w-full appearance-none rounded-lg border border-[#7c7295] bg-white py-2 pl-3 pr-9 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
+              className="block min-h-11 max-w-full appearance-none rounded-[3px] border border-[#7c7295] bg-white py-2 pl-3 pr-9 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
             >
               <option value="" className={OPTION_CLASS}>
                 Choose a stop
@@ -110,7 +110,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
         <button
           type="submit"
           disabled={!selection}
-          className="min-h-11 rounded-lg border border-violet-600/35 bg-violet-600/10 px-4 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 disabled:opacity-45 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100 dark:hover:bg-violet-400/20"
+          className="min-h-11 rounded-[3px] border border-violet-600/35 bg-violet-600/10 px-4 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 disabled:opacity-45 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100 dark:hover:bg-violet-400/20"
         >
           Open stop
         </button>
@@ -127,7 +127,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
           role="group"
           aria-labelledby="crux-diagram-title"
           aria-describedby="crux-graph-desc"
-          className="h-auto w-full min-w-[920px] rounded-xl border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]"
+          className="h-auto w-full min-w-[920px] rounded-[3px] border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]"
         >
           <title id="crux-diagram-title">Story connections and all ten Wild Artefact gates</title>
           <g aria-hidden="true">

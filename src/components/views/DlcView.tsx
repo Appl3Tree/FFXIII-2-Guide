@@ -62,7 +62,7 @@ export function DlcView({
 
   return (
     <div className="space-y-6">
-      <section className="crux-panel space-y-3 rounded-2xl p-5 sm:p-6">
+      <section className="crux-frame space-y-3 p-5 sm:p-6">
         <p className="crux-eyebrow">Optional Gates</p>
         <h2 className="font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
           DLC &amp; Coliseum
@@ -79,7 +79,7 @@ export function DlcView({
             <Monitor size={16} className="mr-1.5 inline" aria-hidden="true" />
             Compare editions (Steam, Windows Store, PS3, Xbox)
           </summary>
-          <div className="mt-2 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#ddd6eb] bg-[#ebe6f4] dark:border-violet-300/16 dark:bg-violet-300/12 md:grid-cols-2">
+          <div className="mt-2 grid grid-cols-1 gap-px overflow-hidden rounded-[3px] border border-[#ddd6eb] bg-[#ebe6f4] dark:border-violet-300/16 dark:bg-violet-300/12 md:grid-cols-2">
             {PLATFORM_COMPARISON.map((platform) => (
               <article
                 key={platform.id}
@@ -101,7 +101,7 @@ export function DlcView({
         </details>
       </section>
 
-      <section aria-labelledby="dlc-routes-heading" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-labelledby="dlc-routes-heading" className="crux-panel overflow-hidden">
         <div className="space-y-3 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <h2
             id="dlc-routes-heading"
@@ -117,7 +117,7 @@ export function DlcView({
                 key={f.id}
                 aria-pressed={kind === f.id}
                 onClick={() => setFilter(f.id)}
-                className={`min-h-10 rounded-lg border px-3 text-xs font-semibold sm:text-sm ${
+                className={`min-h-10 rounded-[3px] border px-3 text-xs font-semibold sm:text-sm ${
                   kind === f.id
                     ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                     : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/18 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -189,7 +189,7 @@ export function DlcView({
                             <div
                               key={id}
                               id={id}
-                              className="crux-anchor flex items-start gap-2 rounded-lg border border-[#ebe6f4] px-2.5 py-1.5 dark:border-violet-300/12"
+                              className="crux-anchor flex items-start gap-2 rounded-[3px] border border-[#ebe6f4] px-2.5 py-1.5 dark:border-violet-300/12"
                             >
                               <CruxCheckbox
                                 id={`route-check-${id}`}
@@ -225,7 +225,7 @@ export function DlcView({
                           setFilter('all');
                           setFollowUp('dlc-valfodr');
                         }}
-                        className="min-h-10 rounded-lg border border-violet-600/35 bg-violet-600/8 px-3.5 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:text-violet-100"
+                        className="min-h-10 rounded-[3px] border border-violet-600/35 bg-violet-600/8 px-3.5 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:text-violet-100"
                       >
                         Continue to Valfodr Lv. 15
                       </button>
@@ -237,7 +237,7 @@ export function DlcView({
                           setFilter('all');
                           setFollowUp('dlc-snow');
                         }}
-                        className="min-h-10 rounded-lg border border-violet-600/35 bg-violet-600/8 px-3.5 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:text-violet-100"
+                        className="min-h-10 rounded-[3px] border border-violet-600/35 bg-violet-600/8 px-3.5 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:text-violet-100"
                       >
                         Back to Snow and the Lv. 1 bout
                       </button>

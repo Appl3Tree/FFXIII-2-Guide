@@ -137,7 +137,7 @@ export function CommandPalette({
             aria-activedescendant={
               results[activeIndex] ? `cmd-res-${results[activeIndex]!.id}` : undefined
             }
-            className="h-11 w-full rounded-xl border border-[#7c7295] bg-slate-50/80 pl-10 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:pr-10 sm:text-sm"
+            className="h-11 w-full rounded-[3px] border border-[#7c7295] bg-slate-50/80 pl-10 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:pr-10 sm:text-sm"
           />
           {query.length > 0 && (
             <button
@@ -147,7 +147,7 @@ export function CommandPalette({
                 inputRef.current?.focus();
               }}
               aria-label="Clear search"
-              className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1.5 sm:size-8"
+              className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-[3px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1.5 sm:size-8"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -157,16 +157,16 @@ export function CommandPalette({
         {loadFailed ? (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+            className="rounded-[3px] border border-rose-200 bg-rose-50 p-4 text-center text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
           >
             Could not load search right now. Reload the guide and try again.
           </p>
         ) : !searchMod ? (
-          <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600 dark:border-violet-300/18 dark:text-slate-400">
+          <p className="rounded-[3px] border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600 dark:border-violet-300/18 dark:text-slate-400">
             Loading search…
           </p>
         ) : results.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600 dark:border-violet-300/18 dark:text-slate-400">
+          <p className="rounded-[3px] border border-dashed border-slate-200 p-6 text-center text-sm text-slate-600 dark:border-violet-300/18 dark:text-slate-400">
             No matching entries for &ldquo;{query}&rdquo;.
           </p>
         ) : (
@@ -191,7 +191,7 @@ export function CommandPalette({
                     onSelectResult(item);
                     onClose();
                   }}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-3 py-2.5 text-left ${
                     selected
                       ? 'border-violet-500/65 bg-violet-50 text-slate-950 dark:border-violet-400/50 dark:bg-violet-500/15 dark:text-violet-50'
                       : 'border-transparent text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-crux-800/70'
@@ -199,11 +199,11 @@ export function CommandPalette({
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-crux-800 dark:text-violet-200">
+                      <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 font-era text-[11px] font-semibold text-slate-700 dark:bg-crux-800 dark:text-violet-200">
                         {KIND_LABELS[item.kind]}
                       </span>
                       {item.isMissable && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-rose-50 px-2 py-0.5 font-era text-[11px] font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                           Missable
                         </span>

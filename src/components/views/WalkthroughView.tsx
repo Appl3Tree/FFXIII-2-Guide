@@ -46,7 +46,7 @@ const CruxGraph = lazy(() =>
 const LABELS = () => import('../../lib/labels');
 
 const ACTION =
-  'inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#ddd6eb] bg-white px-3 text-left text-sm font-semibold text-slate-800 hover:border-violet-500/50 hover:bg-violet-50/60 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-100 dark:hover:border-violet-400/45 dark:hover:bg-[#1d173d]';
+  'inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border border-[#ddd6eb] bg-white px-3 text-left text-sm font-semibold text-slate-800 hover:border-violet-500/55 hover:bg-violet-50/60 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-100 dark:hover:border-amber-400/45 dark:hover:bg-[#1d173d]';
 const OPTION_CLASS = 'bg-white text-slate-900 dark:bg-[#130f26] dark:text-slate-100';
 const EPISODES = STORY_EPISODES;
 
@@ -94,7 +94,7 @@ function EpisodeRail({
             key={episode.id}
             aria-current={active ? 'step' : undefined}
             onClick={() => onSelect(episode.id)}
-            className={`min-h-10 shrink-0 rounded-lg border px-3 font-era text-xs font-bold uppercase tracking-wide focus-visible:outline-offset-[-2px] ${
+            className={`min-h-10 shrink-0 rounded-[3px] border px-3 font-era text-xs font-bold uppercase tracking-wide focus-visible:outline-offset-[-2px] ${
               active
                 ? 'border-amber-600/60 bg-amber-500/14 text-amber-950 dark:border-amber-400/60 dark:bg-amber-400/16 dark:text-amber-200'
                 : 'border-[#ddd6eb] bg-white text-slate-700 hover:border-violet-500/45 hover:bg-violet-50/50 dark:border-violet-300/18 dark:bg-[#0e0b1f] dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -154,10 +154,10 @@ const RouteLedger = memo(function RouteLedger({
             key={item.id}
             aria-current={isCurrent ? 'location' : undefined}
             onClick={() => onSelectStop(item)}
-            className={`flex min-h-10 w-full items-center justify-between gap-2 px-2 py-2 text-left text-xs font-medium focus-visible:outline-offset-[-2px] ${
+            className={`flex min-h-10 w-full items-center justify-between gap-2 border-l-2 px-2 py-2 text-left text-xs font-medium focus-visible:outline-offset-[-2px] ${
               isCurrent
-                ? 'bg-violet-600/10 font-semibold text-violet-950 dark:bg-violet-400/15 dark:text-amber-200'
-                : 'text-slate-700 hover:bg-violet-50/70 dark:text-slate-300 dark:hover:bg-[#15112c]'
+                ? 'border-l-amber-600 bg-violet-600/10 font-semibold text-violet-950 dark:border-l-amber-400 dark:bg-amber-400/10 dark:text-amber-200'
+                : 'border-l-transparent text-slate-700 hover:bg-violet-50/70 dark:text-slate-300 dark:hover:bg-[#15112c]'
             }`}
           >
             <span>
@@ -505,15 +505,15 @@ export function WalkthroughView({
   );
 
   return (
-    <div className="crux-timeline space-y-5">
-      <div className="hidden lg:block">
+    <div className="crux-timeline space-y-5 [&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+4rem)] xl:[&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+1rem)]">
+      <div className="hidden xl:block">
         <EpisodeRail current={activeEpisodeId} onSelect={selectEpisode} />
       </div>
 
-      {/* Mobile Episode & Stop Dock */}
+      {/* Compact Episode & Stop Dock (< 1280px so 1024-1279px laptops keep a generous reading column) */}
       <div
         ref={dockContainer}
-        className="crux-route-dock sticky z-20 flex min-h-12 items-center gap-2 border-b border-[#ebe6f4] bg-[#f7f5fb] py-1.5 dark:border-violet-300/12 dark:bg-[#060510] lg:hidden"
+        className="crux-route-dock sticky top-[var(--crux-header-height,4rem)] z-20 flex min-h-12 items-center gap-2 border-b border-[#ebe6f4] bg-[#f7f5fb] py-1.5 dark:border-violet-300/12 dark:bg-[#060510] xl:hidden"
         onBlur={(event) => {
           if (dockOpen && !event.currentTarget.contains(event.relatedTarget)) setDockOpen(false);
         }}
@@ -553,7 +553,7 @@ export function WalkthroughView({
         <div
           id="timeline-dock"
           hidden={!dockOpen}
-          className="crux-dock-menu crux-panel-strong absolute inset-x-0 top-full mt-1 overflow-auto rounded-xl p-2.5"
+          className="crux-dock-menu crux-panel-strong absolute inset-x-0 top-full mt-1 max-h-[min(55dvh,calc(100dvh-var(--crux-header-height,4rem)-3.5rem))] overflow-auto p-2.5"
         >
           {dockOpen && (
             <div className="space-y-2">
@@ -566,19 +566,36 @@ export function WalkthroughView({
                 activeStopId={activeSection?.id}
                 onSelectStop={selectLedgerStop}
               />
+              {nextUnchecked && (
+                <button
+                  type="button"
+                  className={`${ACTION} w-full justify-center`}
+                  onClick={() => {
+                    setReturnPoint(undefined);
+                    navigate(activeEpisodeId, nextUnchecked.id);
+                  }}
+                >
+                  <ArrowDownRight size={15} aria-hidden="true" /> Jump to next stop
+                </button>
+              )}
             </div>
           )}
         </div>
       </div>
 
-      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17.5rem]">
+      <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_15.5rem]">
         <div className="min-w-0 space-y-6">
           <header
             ref={heading}
-            className="crux-anchor crux-panel space-y-4 overflow-hidden rounded-2xl p-4 sm:p-6"
+            className="crux-anchor crux-frame overflow-hidden"
           >
-            <EraHorizonBanner episodeId={activeEpisodeId} compact />
+            <EraHorizonBanner
+              episodeId={activeEpisodeId}
+              compact
+              className="!rounded-none !border-x-0 !border-t-0"
+            />
 
+            <div className="space-y-4 p-4 sm:p-6">
             <div className="space-y-1.5">
               <p className="crux-eyebrow">{episode.episodeCode}</p>
               <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-slate-950 dark:text-violet-50 sm:text-4xl">
@@ -690,7 +707,7 @@ export function WalkthroughView({
                                 : 'all',
                           )
                         }
-                        className="min-h-10 appearance-none rounded-lg border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
+                        className="min-h-10 appearance-none rounded-[3px] border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
                       >
                         <option value="all" className={OPTION_CLASS}>
                           All
@@ -719,6 +736,7 @@ export function WalkthroughView({
                 />
               </div>
             </details>
+            </div>
           </header>
 
           {route && index && visibleStops ? (
@@ -727,7 +745,7 @@ export function WalkthroughView({
               className="ml-2 space-y-6 border-l-2 border-[#ddd6eb] pl-4 dark:border-violet-300/20 sm:pl-6"
             >
               {visibleStops.length === 0 && (
-                <p role="status" className="crux-panel rounded-xl p-4 text-sm">
+                <p role="status" className="crux-panel p-4 text-sm">
                   No stops in this filter.{' '}
                   <button
                     type="button"
@@ -759,7 +777,7 @@ export function WalkthroughView({
               ))}
             </div>
           ) : failed === activeEpisodeId ? (
-            <div role="alert" className="crux-panel space-y-2 rounded-xl p-5">
+            <div role="alert" className="crux-panel space-y-2 p-5">
               <p>Could not open this episode. Your bookmark and progress are unchanged.</p>
               <button
                 type="button"
@@ -801,10 +819,10 @@ export function WalkthroughView({
           </nav>
         </div>
 
-        {/* Sticky Desktop Episode Route Ledger */}
+        {/* Sticky Desktop Episode Route Ledger (xl >= 1280px beside Left Spine) */}
         <aside
           ref={ledger}
-          className="crux-route-ledger crux-panel sticky hidden min-w-0 space-y-3 rounded-2xl p-4 lg:block"
+          className="crux-route-ledger crux-panel sticky hidden min-w-0 space-y-3 p-4 xl:block"
           aria-label="Current episode route"
         >
           <div>

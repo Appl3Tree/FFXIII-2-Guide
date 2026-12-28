@@ -82,7 +82,7 @@ export function SyncConflictModal() {
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-3 rounded-xl border border-amber-300/70 bg-amber-50 p-3.5 text-sm text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200">
+        <div className="flex items-start gap-3 rounded-[3px] border border-amber-300/70 bg-amber-50 p-3.5 text-sm text-amber-950 dark:border-amber-400/25 dark:bg-amber-500/10 dark:text-amber-200">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p>
             <strong>Recommended:</strong> Combine Both{' '}
@@ -93,7 +93,7 @@ export function SyncConflictModal() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-violet-300/18 dark:bg-crux-950/60">
+          <div className="min-w-0 rounded-[3px] border border-slate-200 bg-slate-50/70 p-3.5 dark:border-violet-300/18 dark:bg-crux-950/60">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-violet-100">
               <HardDrive className="h-4 w-4 text-slate-500 dark:text-violet-300/80" aria-hidden="true" />
               This Device
@@ -126,7 +126,7 @@ export function SyncConflictModal() {
             </ul>
           </div>
 
-          <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-violet-300/18 dark:bg-crux-950/60">
+          <div className="min-w-0 rounded-[3px] border border-slate-200 bg-slate-50/70 p-3.5 dark:border-violet-300/18 dark:bg-crux-950/60">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-violet-100">
               <Cloud className="h-4 w-4 text-violet-700 dark:text-violet-400" aria-hidden="true" />
               Cloud Save
@@ -184,7 +184,7 @@ export function SyncConflictModal() {
         {errorMsg && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+            className="rounded-[3px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
           >
             {errorMsg}
           </p>
@@ -197,7 +197,7 @@ export function SyncConflictModal() {
             type="button"
             disabled={busy}
             onClick={() => handleChoose('merge')}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
           >
             <GitMerge className="h-4 w-4" aria-hidden="true" />
             Combine Both
@@ -206,7 +206,7 @@ export function SyncConflictModal() {
             type="button"
             disabled={busy}
             onClick={() => handleChoose('cloud')}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
           >
             <Cloud className="h-4 w-4" aria-hidden="true" />
             Use Cloud Save
@@ -215,7 +215,7 @@ export function SyncConflictModal() {
             type="button"
             disabled={busy}
             onClick={() => handleChoose('local')}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
           >
             <HardDrive className="h-4 w-4" aria-hidden="true" />
             Use This Device

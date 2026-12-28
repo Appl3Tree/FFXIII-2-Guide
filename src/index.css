@@ -16,10 +16,12 @@
   :root {
     color-scheme: light;
     --bg-canvas: #f7f5fb;
+    --bg-spine: #efebf8;
     --bg-surface: #ffffff;
     --bg-surface-strong: #ffffff;
     --border-crux: #ddd6eb;
     --border-crux-subtle: #ebe6f4;
+    --border-reticle: rgba(109, 40, 217, 0.42);
     --shadow-panel: 0 1px 2px rgba(23, 18, 38, 0.04), 0 10px 26px -18px rgba(49, 27, 94, 0.14);
     --shadow-panel-strong: 0 14px 34px -16px rgba(49, 27, 94, 0.2);
     --text-primary: #171226;
@@ -33,10 +35,12 @@
   .dark {
     color-scheme: dark;
     --bg-canvas: #060510;
+    --bg-spine: #090715;
     --bg-surface: #0e0b1f;
     --bg-surface-strong: #15112c;
     --border-crux: rgba(196, 181, 253, 0.16);
     --border-crux-subtle: rgba(196, 181, 253, 0.1);
+    --border-reticle: rgba(245, 158, 11, 0.45);
     --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 36px -18px rgba(2, 1, 10, 0.72);
     --shadow-panel-strong: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px -16px rgba(2, 1, 10, 0.84);
     --text-primary: #f5f3ff;
@@ -86,6 +90,34 @@
       radial-gradient(1px 1px at 84% 51%, rgba(245, 243, 255, 0.18), transparent),
       radial-gradient(1px 1px at 31% 68%, rgba(196, 181, 253, 0.16), transparent),
       radial-gradient(1px 1px at 72% 78%, rgba(245, 158, 11, 0.18), transparent),
+      radial-gradient(
+        circle 280px at 84% 20%,
+        transparent 278.5px,
+        rgba(196, 181, 253, 0.03) 279px,
+        rgba(196, 181, 253, 0.03) 280px,
+        transparent 280.5px
+      ),
+      radial-gradient(
+        circle 460px at 84% 20%,
+        transparent 458.5px,
+        rgba(245, 158, 11, 0.024) 459px,
+        rgba(245, 158, 11, 0.024) 460px,
+        transparent 460.5px
+      ),
+      radial-gradient(
+        circle 680px at 84% 20%,
+        transparent 678.5px,
+        rgba(167, 139, 250, 0.022) 679px,
+        rgba(167, 139, 250, 0.022) 680px,
+        transparent 680.5px
+      ),
+      radial-gradient(
+        circle 340px at 14% 78%,
+        transparent 338.5px,
+        rgba(56, 189, 248, 0.024) 339px,
+        rgba(56, 189, 248, 0.024) 340px,
+        transparent 340.5px
+      ),
       linear-gradient(180deg, rgba(21, 17, 44, 0.45) 0%, transparent 280px);
   }
 
@@ -119,13 +151,50 @@
   .crux-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border-crux);
+    border-radius: 3px;
     box-shadow: var(--shadow-panel);
   }
 
   .crux-panel-strong {
     background: var(--bg-surface-strong);
     border: 1px solid var(--border-crux);
+    border-radius: 3px;
     box-shadow: var(--shadow-panel-strong);
+  }
+
+  .crux-frame {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-crux);
+    border-radius: 3px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .crux-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+    background:
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 0 / 8px 1px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 0 / 1px 8px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 0 / 8px 1px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 0 / 1px 8px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 100% / 8px 1px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 100% / 1px 8px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 100% / 8px 1px no-repeat,
+      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 100% / 1px 8px no-repeat;
+  }
+
+  .crux-chamfer-cta {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .crux-chamfer-cta:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: -3px;
   }
 
   .crux-eyebrow {
@@ -153,7 +222,7 @@
     overflow: hidden;
     background: var(--bg-surface-strong);
     border: 1px solid var(--border-crux);
-    border-radius: 0.75rem;
+    border-radius: 2px;
   }
 
   .crux-boss-plate::before {
@@ -168,7 +237,7 @@
   .callout-gold {
     border-left: 3px solid var(--accent-gold);
     background: rgba(180, 83, 9, 0.065);
-    border-radius: 0 0.625rem 0.625rem 0;
+    border-radius: 2px;
   }
 
   .dark .callout-gold {
@@ -178,7 +247,7 @@
   .callout-crystal {
     border-left: 3px solid var(--accent-crystal);
     background: rgba(3, 105, 161, 0.065);
-    border-radius: 0 0.625rem 0.625rem 0;
+    border-radius: 2px;
   }
 
   .dark .callout-crystal {
@@ -188,7 +257,7 @@
   .callout-paradox {
     border-left: 3px solid var(--accent-magenta);
     background: rgba(162, 28, 175, 0.065);
-    border-radius: 0 0.625rem 0.625rem 0;
+    border-radius: 2px;
   }
 
   .dark .callout-paradox {
@@ -201,7 +270,7 @@
     top: -4rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: 3px;
     background: #6d28d9;
     color: #ffffff;
     font-weight: 600;
@@ -291,7 +360,8 @@
     outline-offset: 2px;
   }
   [aria-selected='true'],
-  [aria-pressed='true'] {
+  [aria-pressed='true'],
+  [aria-current='page'] {
     border-color: Highlight;
     outline: 1px solid Highlight;
   }

@@ -201,7 +201,7 @@ function AvailabilityBadge({ availability }: { availability: ItemAvailability })
   const badge = config[availability];
   return (
     <span
-      className={`rounded-full border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${badge.className}`}
+      className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${badge.className}`}
     >
       {badge.label}
     </span>
@@ -277,7 +277,7 @@ function DroppedByList({
           return (
             <span
               key={`${d.enemyId}-${d.slot}-${idx}`}
-              className="rounded-lg border border-[#ddd6eb] bg-[#faf8fe] px-2 py-0.5 text-[11px] font-medium text-slate-800 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-violet-100"
+              className="rounded-[2px] border border-[#ddd6eb] bg-[#faf8fe] px-2 py-0.5 text-[11px] font-medium text-slate-800 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-violet-100"
             >
               {text}
             </span>
@@ -288,7 +288,7 @@ function DroppedByList({
             key={`${d.enemyId}-${d.slot}-${idx}`}
             type="button"
             onClick={() => onJumpToEnemy(d.enemyId)}
-            className="crux-inline-btn inline-flex min-h-7 items-center rounded-lg border border-violet-600/35 bg-violet-600/[0.07] px-2.5 py-1 text-[11px] font-semibold text-violet-900 hover:border-violet-600/60 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-200 dark:hover:border-amber-400/50 dark:hover:text-amber-200"
+            className="crux-inline-btn inline-flex min-h-7 items-center rounded-[3px] border border-violet-600/35 bg-violet-600/[0.07] px-2.5 py-1 text-[11px] font-semibold text-violet-900 hover:border-violet-600/60 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-200 dark:hover:border-amber-400/50 dark:hover:text-amber-200"
           >
             {text}
           </button>
@@ -299,7 +299,7 @@ function DroppedByList({
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((v) => !v)}
-          className="crux-inline-btn inline-flex min-h-7 items-center rounded-lg border border-[#ddd6eb] bg-white px-2.5 py-1 font-era text-[11px] font-semibold text-slate-700 hover:border-violet-500/50 hover:text-violet-900 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-slate-300 dark:hover:border-amber-400/45 dark:hover:text-amber-200"
+          className="crux-inline-btn inline-flex min-h-7 items-center rounded-[3px] border border-[#ddd6eb] bg-white px-2.5 py-1 font-era text-[11px] font-semibold text-slate-700 hover:border-violet-500/50 hover:text-violet-900 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-slate-300 dark:hover:border-amber-400/45 dark:hover:text-amber-200"
         >
           {expanded ? 'Show fewer' : `+${drops.length - INITIAL_DROP_CHIPS} more`}
         </button>
@@ -339,7 +339,7 @@ const WeaponRow = memo(function WeaponRow({
             {cleanName}
           </h3>
           <span
-            className={`rounded-full border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
+            className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
               isSerah
                 ? 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-900 dark:border-fuchsia-400/40 dark:bg-fuchsia-500/15 dark:text-fuchsia-200'
                 : 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-200'
@@ -428,7 +428,7 @@ const AccessoryRow = memo(function AccessoryRow({
           <h3 className="font-display text-lg font-bold leading-snug text-slate-950 dark:text-violet-50">
             {cleanName}
           </h3>
-          <span className="rounded-full border border-violet-500/35 bg-violet-500/10 px-2 py-0.5 font-era text-[10px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-500/15 dark:text-violet-200">
+          <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/10 px-2 py-0.5 font-era text-[10px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-500/15 dark:text-violet-200">
             Capacity {entry.equipCost}
           </span>
           <AvailabilityBadge availability={entry.availability} />
@@ -503,7 +503,7 @@ const CatalogItemRow = memo(function CatalogItemRow({
           <h3 className="font-display text-lg font-bold leading-snug text-slate-950 dark:text-violet-50">
             {cleanName}
           </h3>
-          <span className="rounded-full border border-[#ddd6eb] bg-[#faf8fe] px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-200">
+          <span className="rounded-[2px] border border-[#ddd6eb] bg-[#faf8fe] px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-200">
             {entry.type}
           </span>
           <AvailabilityBadge availability={entry.availability} />
@@ -664,7 +664,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
 
   return (
     <div className="space-y-6">
-      <section className="crux-panel space-y-4 rounded-2xl p-5 sm:p-6">
+      <section className="crux-frame space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Items &amp; Gear Encyclopedia</p>
@@ -678,7 +678,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
               and direct Bestiary drop links.
             </p>
           </div>
-          <div className="rounded-xl border border-violet-500/30 bg-violet-500/[0.06] px-4 py-2.5 text-right dark:border-amber-400/30 dark:bg-amber-400/[0.06]">
+          <div className="rounded-[3px] border border-violet-500/30 bg-violet-500/[0.06] px-4 py-2.5 text-right dark:border-amber-400/30 dark:bg-amber-400/[0.06]">
             <span className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               {activeTabInfo.label}
             </span>
@@ -705,7 +705,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                 type="button"
                 aria-pressed={active}
                 onClick={() => selectTab(tab.id)}
-                className={`min-h-9 shrink-0 rounded-lg border px-3 py-1.5 font-era text-xs font-semibold focus-visible:outline-offset-[-2px] ${
+                className={`min-h-9 shrink-0 rounded-[3px] border px-3 py-1.5 font-era text-xs font-semibold focus-visible:outline-offset-[-2px] ${
                   active
                     ? 'border-violet-700 bg-violet-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#060510]'
                     : 'border-[#ddd6eb] bg-[#faf8fe] text-slate-700 hover:bg-violet-50/70 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-slate-300 dark:hover:bg-[#1c163a]'
@@ -738,7 +738,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                 setHighlightedId(null);
               }}
               placeholder="Search name, ability, effect, component, shop era, or enemy drop…"
-              className="h-10 w-full rounded-xl border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
+              className="h-10 w-full rounded-[3px] border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
             />
             {query.length > 0 && (
               <button
@@ -750,7 +750,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                   searchInputRef.current?.focus();
                 }}
                 aria-label="Clear search"
-                className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
+                className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-[3px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -772,7 +772,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                     setVisibleCount(PAGE_SIZE);
                     setHighlightedId(null);
                   }}
-                  className="min-h-10 appearance-none rounded-lg border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
+                  className="min-h-10 appearance-none rounded-[3px] border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
                 >
                   <option value="all" className={OPTION_CLASS}>
                     All releases
@@ -803,7 +803,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                     setVisibleCount(PAGE_SIZE);
                     setHighlightedId(null);
                   }}
-                  className="min-h-10 appearance-none rounded-lg border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
+                  className="min-h-10 appearance-none rounded-[3px] border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
                 >
                   <option value="all" className={OPTION_CLASS}>
                     All sources
@@ -826,7 +826,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
               <div
                 role="group"
                 aria-label="Filter weapons by character"
-                className="inline-flex items-center gap-1 rounded-xl border border-[#ddd6eb] bg-[#faf8fe] p-1 dark:border-violet-300/18 dark:bg-[#15112c]"
+                className="inline-flex items-center gap-1 rounded-[3px] border border-[#ddd6eb] bg-[#faf8fe] p-1 dark:border-violet-300/18 dark:bg-[#15112c]"
               >
                 {(['ALL', 'Serah', 'Noel'] as const).map((char) => (
                   <button
@@ -838,7 +838,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                       setVisibleCount(PAGE_SIZE);
                       setHighlightedId(null);
                     }}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                    className={`rounded-[2px] border px-2.5 py-1 text-xs font-semibold ${
                       characterFilter === char
                         ? 'border-violet-700 bg-violet-700 text-white dark:border-violet-400 dark:bg-violet-400 dark:text-[#060510]'
                         : 'border-transparent text-slate-700 hover:bg-violet-500/10 dark:text-slate-300'
@@ -858,7 +858,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
       </section>
 
       {/* Catalog List */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-panel overflow-hidden">
         {filtered.length === 0 ? (
           <div className="space-y-3 p-8 text-center">
             <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -879,7 +879,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                       setHighlightedId(null);
                       if (hit.id !== 'weapons') setCharacterFilter('ALL');
                     }}
-                    className="min-h-9 rounded-lg border border-violet-600/35 bg-violet-600/8 px-3 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
+                    className="min-h-9 rounded-[3px] border border-violet-600/35 bg-violet-600/8 px-3 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
                   >
                     {hit.label} ({hit.count})
                   </button>
@@ -931,7 +931,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
                 <button
                   type="button"
                   onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-violet-700 px-5 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-[3px] bg-violet-700 px-5 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400"
                 >
                   Show more ({Math.min(PAGE_SIZE, filtered.length - visibleCount)} more ·{' '}
                   {filtered.length - visibleCount} remaining)

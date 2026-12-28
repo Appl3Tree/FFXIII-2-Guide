@@ -122,7 +122,7 @@ export const TimelineStop = memo(
         <div
           key={id}
           id={anchorId}
-          className={`crux-anchor flex items-start gap-2 rounded-lg border border-[#ebe6f4] px-2.5 py-1.5 dark:border-violet-300/12 ${
+          className={`crux-anchor flex items-start gap-2 rounded-[3px] border border-[#ebe6f4] px-2.5 py-1.5 dark:border-violet-300/12 ${
             checked
               ? 'bg-emerald-500/[0.06] dark:bg-emerald-400/[0.06]'
               : 'bg-white dark:bg-[#0e0b1f]'
@@ -297,7 +297,7 @@ export const TimelineStop = memo(
           );
         case 'sweep':
           return (
-            <details className="rounded-xl border border-[#ddd6eb] bg-white px-3.5 dark:border-violet-300/16 dark:bg-[#0e0b1f]">
+            <details className="crux-panel px-3.5">
               <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold text-slate-900 dark:text-violet-100">
                 <ListChecks size={16} className="mr-1.5 inline text-violet-700 dark:text-violet-300" aria-hidden="true" />
                 {clean(beat.title)}{' '}
@@ -421,7 +421,7 @@ export const TimelineStop = memo(
             type="button"
             aria-pressed={saved}
             onClick={() => onSave(section.id, saved)}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold ${
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-[3px] border px-2.5 text-xs font-semibold ${
               saved
                 ? 'border-amber-500/50 bg-amber-500/12 text-amber-950 dark:border-amber-400/50 dark:text-amber-200'
                 : 'border-[#ddd6eb] bg-white text-slate-700 hover:border-violet-500/45 hover:bg-violet-50/50 dark:border-violet-300/18 dark:bg-[#0e0b1f] dark:text-slate-300 dark:hover:bg-[#15112c]'

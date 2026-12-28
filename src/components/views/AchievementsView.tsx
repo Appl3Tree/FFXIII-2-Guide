@@ -59,7 +59,7 @@ export function AchievementsView({
 
   return (
     <div className="space-y-6">
-      <section className="crux-panel space-y-4 rounded-2xl p-5 sm:p-6">
+      <section className="crux-frame space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Completion Milestones</p>
@@ -83,7 +83,7 @@ export function AchievementsView({
                   type="button"
                   aria-pressed={active}
                   onClick={() => updatePreferences({ platform: p.id })}
-                  className={`min-h-9 rounded-lg border px-3 text-xs font-semibold ${
+                  className={`min-h-9 rounded-[3px] border px-3 text-xs font-semibold ${
                     active
                       ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                       : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/18 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -125,7 +125,7 @@ export function AchievementsView({
               type="button"
               aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
-              className={`min-h-8 rounded-lg border px-3 py-1 text-xs font-semibold ${
+              className={`min-h-8 rounded-[3px] border px-3 py-1 text-xs font-semibold ${
                 category === cat
                   ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                   : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/16 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -137,7 +137,7 @@ export function AchievementsView({
         </div>
       </section>
 
-      <section aria-label="Achievements checklist" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-label="Achievements checklist" className="crux-panel overflow-hidden">
         <div className="divide-y divide-[#ebe6f4] dark:divide-violet-300/12">
           {visible.map((ach) => {
             const done = isChecked(ach.id);
@@ -167,7 +167,7 @@ export function AchievementsView({
                     >
                       {ach.name}
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
                       <Award className="h-3 w-3" aria-hidden="true" />
                       {selectedPlatform === 'xbox' || selectedPlatform === 'win-store'
                         ? ach.xboxGamerscore

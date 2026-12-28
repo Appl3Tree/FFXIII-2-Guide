@@ -22,7 +22,7 @@ export const EraHorizonBanner = memo(function EraHorizonBanner({
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full overflow-hidden rounded-xl border border-[#ddd6eb] dark:border-violet-300/18 ${heightClass} ${className}`}
+      className={`relative w-full overflow-hidden border-b border-[#ddd6eb] dark:border-violet-300/18 ${heightClass} ${className}`}
     >
       <svg
         viewBox="0 0 960 180"

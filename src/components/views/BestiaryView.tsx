@@ -258,7 +258,7 @@ function CombatMatrixDetails({
 
   return (
     <details
-      className="group/matrix mt-2 rounded-lg border border-[#e3ddf0] bg-[#faf8fe] dark:border-violet-300/14 dark:bg-[#130f26]/80"
+      className="group/matrix mt-2 rounded-[3px] border border-[#e3ddf0] bg-[#faf8fe] dark:border-violet-300/14 dark:bg-[#130f26]/80"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-1.5 font-era text-[11px] font-semibold text-violet-900 hover:text-violet-950 dark:text-violet-200 dark:hover:text-amber-200 [&::-webkit-details-marker]:hidden">
@@ -281,13 +281,13 @@ function CombatMatrixDetails({
               return (
                 <div
                   key={element}
-                  className="flex items-center justify-between gap-1.5 rounded-md border border-[#e3ddf0] bg-white px-2 py-1 dark:border-violet-300/12 dark:bg-[#0e0b1f]"
+                  className="flex items-center justify-between gap-1.5 rounded-[2px] border border-[#e3ddf0] bg-white px-2 py-1 dark:border-violet-300/12 dark:bg-[#0e0b1f]"
                 >
                   <span className="font-era text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                     {element}
                   </span>
                   <span
-                    className={`rounded border px-1.5 py-0.5 font-era text-[10px] font-bold ${affinityBadgeClass(rawVal)}`}
+                    className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[10px] font-bold ${affinityBadgeClass(rawVal)}`}
                   >
                     {rawVal === 'Absorbed' ? 'Absorbs' : rawVal}
                   </span>
@@ -310,7 +310,7 @@ function CombatMatrixDetails({
 
           {/* Separated Status Immunities & Vulnerabilities */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-md border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
+            <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
               <p className="font-era text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Status Immunities
               </p>
@@ -318,7 +318,7 @@ function CombatMatrixDetails({
                 {profile.statusImmune.length > 0 ? profile.statusImmune.join(', ') : 'None'}
               </p>
             </div>
-            <div className="rounded-md border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
+            <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
               <p className="font-era text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Status Vulnerabilities
               </p>
@@ -402,7 +402,7 @@ const BestiaryRow = memo(function BestiaryRow({
             )}
           </span>
           {safeVariant && (
-            <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-semibold text-amber-900 dark:text-amber-200">
+            <span className="rounded-[2px] border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-semibold text-amber-900 dark:text-amber-200">
               {safeVariant}
             </span>
           )}
@@ -458,7 +458,7 @@ const BestiaryRow = memo(function BestiaryRow({
             {affinityChips.map((chip) => (
               <span
                 key={chip.value}
-                className={`rounded-md border px-2 py-0.5 font-era text-[11px] font-semibold ${chip.className}`}
+                className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-semibold ${chip.className}`}
               >
                 {chip.prefix}: {chip.elements.join(', ')}
               </span>
@@ -503,11 +503,11 @@ const ExtraEncounterRow = memo(function ExtraEncounterRow({
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-sky-600/40 bg-sky-500/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200">
+        <span className="rounded-[2px] border border-sky-600/40 bg-sky-500/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200">
           Lookup Only
         </span>
         {entry.isDlc && (
-          <span className="rounded-full border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+          <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
             DLC
           </span>
         )}
@@ -568,7 +568,7 @@ const ExtraEncounterRow = memo(function ExtraEncounterRow({
           {affinityChips.map((chip) => (
             <span
               key={chip.value}
-              className={`rounded-md border px-2 py-0.5 font-era text-[11px] font-semibold ${chip.className}`}
+              className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-semibold ${chip.className}`}
             >
               {chip.prefix}: {chip.elements.join(', ')}
             </span>
@@ -838,7 +838,7 @@ export function BestiaryView({
   return (
     <div className="space-y-6">
       {/* Primary Full Bestiary Encyclopedia & Trackable Enemy Reports */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-frame overflow-hidden">
         <div className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1.5">
@@ -859,7 +859,7 @@ export function BestiaryView({
               aria-expanded={rosterOpen}
               aria-controls="bestiary-roster-panel"
               onClick={() => setRosterOpen((v) => !v)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-violet-700 px-4 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-[3px] bg-violet-700 px-4 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400"
             >
               {rosterOpen ? (
                 <>
@@ -880,7 +880,7 @@ export function BestiaryView({
             {BESTIARY_BREAKDOWN.map((b) => (
               <span
                 key={b.category}
-                className="rounded-lg border border-[#ddd6eb] bg-[#faf8fe] px-2.5 py-1 font-era text-[11px] font-medium text-slate-700 dark:border-violet-300/15 dark:bg-[#15112c] dark:text-violet-200"
+                className="rounded-[2px] border border-[#ddd6eb] bg-[#faf8fe] px-2.5 py-1 font-era text-[11px] font-medium text-slate-700 dark:border-violet-300/15 dark:bg-[#15112c] dark:text-violet-200"
               >
                 {b.category}: <strong className="tabular-nums">{b.count}</strong>
               </span>
@@ -896,13 +896,13 @@ export function BestiaryView({
               {rosterError ? (
                 <div
                   role="alert"
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
                 >
                   <span>Could not load the Bestiary Encyclopedia. Try again or reload the guide.</span>
                   <button
                     type="button"
                     onClick={() => setRosterRetry((n) => n + 1)}
-                    className="min-h-9 rounded-lg bg-violet-700 px-3 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
+                    className="min-h-9 rounded-[3px] bg-violet-700 px-3 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
                   >
                     Retry
                   </button>
@@ -910,7 +910,7 @@ export function BestiaryView({
               ) : !loadedRoster || !rosterDisplay ? (
                 <p
                   role="status"
-                  className="rounded-xl border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400"
+                  className="rounded-[3px] border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400"
                 >
                   Loading Bestiary Encyclopedia…
                 </p>
@@ -932,7 +932,7 @@ export function BestiaryView({
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search by enemy, era, element (e.g. Fire), drop (e.g. Trapezohedron), or role…"
-                        className="h-10 w-full rounded-xl border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
+                        className="h-10 w-full rounded-[3px] border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
                       />
                       {query.length > 0 && (
                         <button
@@ -942,7 +942,7 @@ export function BestiaryView({
                             searchInputRef.current?.focus();
                           }}
                           aria-label="Clear search"
-                          className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
+                          className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-[3px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -952,7 +952,7 @@ export function BestiaryView({
                     <div
                       role="group"
                       aria-label="Filter Bestiary scope"
-                      className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#ddd6eb] bg-[#faf8fe] p-1 dark:border-violet-300/18 dark:bg-[#15112c]"
+                      className="inline-flex flex-wrap items-center gap-1 rounded-[3px] border border-[#ddd6eb] bg-[#faf8fe] p-1 dark:border-violet-300/18 dark:bg-[#15112c]"
                     >
                       {(
                         [
@@ -967,7 +967,7 @@ export function BestiaryView({
                           type="button"
                           aria-pressed={rosterScope === opt.id}
                           onClick={() => setRosterScope(opt.id)}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                          className={`rounded-[2px] border px-2.5 py-1 text-xs font-semibold ${
                             rosterScope === opt.id
                               ? 'border-violet-700 bg-violet-700 text-white dark:border-violet-400 dark:bg-violet-400 dark:text-[#060510]'
                               : 'border-transparent text-slate-700 hover:bg-violet-500/10 dark:text-slate-300'
@@ -984,7 +984,7 @@ export function BestiaryView({
                           type="button"
                           aria-pressed={tameableOnly}
                           onClick={() => setTameableOnly((v) => !v)}
-                          className={`h-10 rounded-xl border px-3 text-xs font-semibold ${
+                          className={`h-10 rounded-[3px] border px-3 text-xs font-semibold ${
                             tameableOnly
                               ? 'border-amber-600/60 bg-amber-500/14 text-amber-950 dark:border-amber-400/60 dark:text-amber-200'
                               : 'border-[#ddd6eb] bg-white text-slate-700 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-slate-300'
@@ -998,7 +998,7 @@ export function BestiaryView({
                           type="button"
                           aria-pressed={uncheckedOnly}
                           onClick={() => setUncheckedOnly((v) => !v)}
-                          className={`h-10 rounded-xl border px-3 text-xs font-semibold ${
+                          className={`h-10 rounded-[3px] border px-3 text-xs font-semibold ${
                             uncheckedOnly
                               ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                               : 'border-[#ddd6eb] bg-white text-slate-700 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-slate-300'
@@ -1020,7 +1020,7 @@ export function BestiaryView({
                         type="button"
                         aria-pressed={category === 'ALL'}
                         onClick={() => setCategory('ALL')}
-                        className={`min-h-8 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                        className={`min-h-8 rounded-[3px] border px-2.5 py-1 text-xs font-semibold ${
                           category === 'ALL'
                             ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                             : 'border-[#ddd6eb] text-slate-600 dark:border-violet-300/15 dark:text-slate-400'
@@ -1041,7 +1041,7 @@ export function BestiaryView({
                             type="button"
                             aria-pressed={category === cat}
                             onClick={() => setCategory(cat)}
-                            className={`min-h-8 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                            className={`min-h-8 rounded-[3px] border px-2.5 py-1 text-xs font-semibold ${
                               category === cat
                                 ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                                 : 'border-[#ddd6eb] text-slate-600 dark:border-violet-300/15 dark:text-slate-400'
@@ -1062,11 +1062,11 @@ export function BestiaryView({
                       </p>
 
                       {filteredExtra.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400">
+                        <p className="rounded-[3px] border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400">
                           No non-report encounters match your search.
                         </p>
                       ) : (
-                        <ul className="divide-y divide-[#ebe6f4] overflow-hidden rounded-xl border border-[#ddd6eb] dark:divide-violet-300/12 dark:border-violet-300/16">
+                        <ul className="divide-y divide-[#ebe6f4] overflow-hidden rounded-[3px] border border-[#ddd6eb] dark:divide-violet-300/12 dark:border-violet-300/16">
                           {filteredExtra.map((entry) => (
                             <ExtraEncounterRow
                               key={entry.id}
@@ -1086,11 +1086,11 @@ export function BestiaryView({
                       </p>
 
                       {filteredRoster.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400">
+                        <p className="rounded-[3px] border border-dashed border-[#ddd6eb] p-6 text-center text-sm text-slate-600 dark:border-violet-300/20 dark:text-slate-400">
                           No Enemy Report entries match your current filters.
                         </p>
                       ) : (
-                        <ul className="divide-y divide-[#ebe6f4] overflow-hidden rounded-xl border border-[#ddd6eb] dark:divide-violet-300/12 dark:border-violet-300/16">
+                        <ul className="divide-y divide-[#ebe6f4] overflow-hidden rounded-[3px] border border-[#ddd6eb] dark:divide-violet-300/12 dark:border-violet-300/16">
                           {filteredRoster.map((entry) => (
                             <BestiaryRow
                               key={entry.id}
@@ -1115,7 +1115,7 @@ export function BestiaryView({
 
       {/* Collapsible Archylte Steppe Weather Lever Schematic */}
       <details
-        className="crux-panel group rounded-2xl"
+        className="crux-panel group"
         onToggle={(event) => setWeatherOpen(event.currentTarget.open)}
       >
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-slate-900 dark:text-violet-100 [&::-webkit-details-marker]:hidden">
@@ -1134,7 +1134,7 @@ export function BestiaryView({
       </details>
 
       {/* Collapsible Rare & Tricky Spawn Notes */}
-      <details className="crux-panel group rounded-2xl">
+      <details className="crux-panel group">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-slate-900 dark:text-violet-100 [&::-webkit-details-marker]:hidden">
           <span className="font-era text-xs font-bold uppercase tracking-[0.1em] text-violet-800 dark:text-amber-300">
             Rare &amp; Tricky Spawn Notes ({RARE_BESTIARY_ALERTS.length} Eras)
@@ -1164,7 +1164,7 @@ export function BestiaryView({
       </details>
 
       {/* Serendipity Slots & Silver Chocobo Racing */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-panel overflow-hidden">
         <div className="grid grid-cols-1 divide-y divide-[#ebe6f4] dark:divide-violet-300/12 md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="space-y-2.5 p-5 text-xs leading-relaxed sm:p-6">
             <p className="crux-eyebrow">Serendipity Casino</p>
@@ -1195,7 +1195,7 @@ export function BestiaryView({
       </section>
 
       {/* Compact Veteran Monster Reference (links to Crystarium & Pack for full infusion rules) */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-panel overflow-hidden">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <div className="space-y-1">
             <p className="crux-eyebrow">Paradigm Pack Quick Reference</p>
@@ -1208,7 +1208,7 @@ export function BestiaryView({
             <button
               type="button"
               onClick={onOpenCrystarium}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-violet-600/35 bg-violet-600/8 px-3.5 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border border-violet-600/35 bg-violet-600/8 px-3.5 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
             >
               Open Crystarium &amp; Pack for infusion rules
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1237,11 +1237,11 @@ export function BestiaryView({
                       />
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full border border-violet-500/35 bg-violet-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
+                      <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
                         {m.role}
                       </span>
                       {m.isDlc && (
-                        <span className="rounded-full border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+                        <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
                           Optional DLC
                         </span>
                       )}

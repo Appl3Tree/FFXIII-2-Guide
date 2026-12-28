@@ -43,7 +43,7 @@ export function ParadoxView({
     <div className="space-y-6">
       {/* Collapsible Paradox Scope Routing Diagram */}
       <details
-        className="crux-panel group rounded-2xl"
+        className="crux-panel group"
         onToggle={(event) => setDiagramOpen(event.currentTarget.open)}
       >
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-slate-900 dark:text-violet-100 [&::-webkit-details-marker]:hidden">
@@ -62,7 +62,7 @@ export function ParadoxView({
       </details>
 
       {/* 8 Paradox Endings + Secret Ending */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-frame overflow-hidden">
         <div className="space-y-1.5 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <p className="crux-eyebrow">Alternate Timelines</p>
           <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50">
@@ -117,7 +117,7 @@ export function ParadoxView({
                       />
                     </h3>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
+                      className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
                         p.paradoxScopeRequired
                           ? 'border-amber-500/45 bg-amber-500/12 text-amber-900 dark:text-amber-300'
                           : 'border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-300'
@@ -179,7 +179,7 @@ export function ParadoxView({
       </section>
 
       {/* All 14 Fragment Skills */}
-      <section className="crux-panel overflow-hidden rounded-2xl">
+      <section className="crux-panel overflow-hidden">
         <div className="space-y-1 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <p className="crux-eyebrow">Serendipity Mystic</p>
           <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50 sm:text-3xl">

@@ -186,7 +186,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
     >
       {!firebaseEnabled ? (
         <div className="space-y-4">
-          <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm dark:border-violet-300/18 dark:bg-crux-950/60">
+          <div className="space-y-1.5 rounded-[3px] border border-slate-200 bg-slate-50/80 p-4 text-sm dark:border-violet-300/18 dark:bg-crux-950/60">
             <p className="font-semibold text-slate-900 dark:text-violet-100">
               Your progress saves automatically in this browser
             </p>
@@ -199,7 +199,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
           {activeError && (
             <p
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+              className="rounded-[3px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
             >
               {activeError}
             </p>
@@ -208,7 +208,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
             <button
               type="button"
               onClick={onOpenBackup}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               Open Backup &amp; Restore
@@ -217,7 +217,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
         </div>
       ) : user ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-violet-300/18 dark:bg-crux-950/60">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-slate-200 bg-slate-50/80 p-4 dark:border-violet-300/18 dark:bg-crux-950/60">
             <div className="flex min-w-0 items-center gap-3">
               <Cloud
                 className="h-5 w-5 shrink-0 text-violet-700 dark:text-violet-400"
@@ -236,7 +236,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
               type="button"
               disabled={busy}
               onClick={handleSignOut}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-900 dark:text-slate-200 dark:hover:bg-crux-800"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[3px] border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-900 dark:text-slate-200 dark:hover:bg-crux-800"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               Sign out
@@ -245,7 +245,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
           {activeError && (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
             >
               <span>{activeError}</span>
               <button
@@ -255,7 +255,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
                   setBusy(true);
                   void retrySync().finally(() => setBusy(false));
                 }}
-                className="rounded-md bg-violet-700 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
+                className="rounded-[3px] bg-violet-700 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
               >
                 {busy ? 'Trying again…' : 'Try again'}
               </button>
@@ -272,7 +272,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
             type="button"
             disabled={busy}
             onClick={handleGoogle}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-[3px] border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
           >
             <LogIn className="h-4 w-4" aria-hidden="true" />
             Continue with Google
@@ -285,7 +285,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
           </div>
 
           <div
-            className="flex flex-wrap gap-1.5 rounded-lg bg-slate-100 p-1 dark:bg-crux-950/70"
+            className="flex flex-wrap gap-1.5 rounded-[3px] bg-slate-100 p-1 dark:bg-crux-950/70"
             role="tablist"
             aria-label="Email sign-in options"
           >
@@ -328,7 +328,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
                     setLocalError(null);
                     setFeedback(null);
                   }}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-md border px-2 py-2 text-xs font-semibold ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-[2px] border px-2 py-2 text-xs font-semibold ${
                     active
                       ? 'border-violet-600/35 bg-white text-slate-900 shadow-sm dark:border-violet-300/40 dark:bg-crux-800 dark:text-violet-100'
                       : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100'
@@ -362,7 +362,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[#7c7295] bg-slate-50/70 px-3 text-base text-slate-900 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:text-sm"
+                className="h-11 w-full rounded-[3px] border border-[#7c7295] bg-slate-50/70 px-3 text-base text-slate-900 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:text-sm"
               />
             </div>
             {mode !== 'reset' && (
@@ -381,14 +381,14 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
                   autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-11 w-full rounded-lg border border-[#7c7295] bg-slate-50/70 px-3 text-base text-slate-900 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:text-sm"
+                  className="h-11 w-full rounded-[3px] border border-[#7c7295] bg-slate-50/70 px-3 text-base text-slate-900 focus:border-violet-600 focus:bg-white dark:border-violet-300/55 dark:bg-crux-950/70 dark:text-slate-100 dark:focus:border-violet-400 dark:focus:bg-crux-950 sm:text-sm"
                 />
               </div>
             )}
             {activeError && (
               <p
                 role="alert"
-                className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+                className="rounded-[3px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
               >
                 {activeError}
               </p>
@@ -396,7 +396,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
             {feedback && (
               <p
                 role="status"
-                className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+                className="rounded-[3px] border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
               >
                 {feedback}
               </p>
@@ -404,7 +404,7 @@ export function AuthSyncModal({ open, onClose, onOpenBackup }: AuthSyncModalProp
             <button
               type="submit"
               disabled={busy}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[3px] bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:opacity-50 dark:bg-violet-600 dark:hover:bg-violet-500"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               {mode === 'signin'

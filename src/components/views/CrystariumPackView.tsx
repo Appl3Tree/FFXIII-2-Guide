@@ -170,7 +170,7 @@ export function CrystariumPackView({
   return (
     <div className="space-y-6">
       {/* Header & Reassurance */}
-      <section className="crux-panel space-y-4 rounded-2xl p-5 sm:p-6">
+      <section className="crux-frame space-y-4 p-5 sm:p-6">
         <div className="space-y-1.5">
           <p className="crux-eyebrow">Crystarium &amp; Paradigm Pack</p>
           <h2 className="font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
@@ -187,7 +187,7 @@ export function CrystariumPackView({
       </section>
 
       {/* Interactive Large-Node Bonus Calculator */}
-      <section aria-labelledby="large-node-calc-heading" className="crux-panel space-y-4 rounded-2xl p-5 sm:p-6">
+      <section aria-labelledby="large-node-calc-heading" className="crux-panel space-y-4 p-5 sm:p-6">
         <div>
           <p className="crux-eyebrow">Interactive Tool</p>
           <h3
@@ -216,7 +216,7 @@ export function CrystariumPackView({
                   id="crystarium-role-select"
                   value={calcRole}
                   onChange={(e) => setCalcRole(e.target.value as CrystariumRole)}
-                  className="block min-h-11 w-full appearance-none rounded-xl border border-[#7c7295] bg-white py-2.5 pl-3 pr-9 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
+                  className="block min-h-11 w-full appearance-none rounded-[3px] border border-[#7c7295] bg-white py-2.5 pl-3 pr-9 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
                 >
                   {CRYSTARIUM_LARGE_NODE_RULES.map((rule) => (
                     <option key={rule.role} value={rule.role} className={OPTION_CLASS}>
@@ -247,7 +247,7 @@ export function CrystariumPackView({
                 onChange={(e) => setLevelInput(e.target.value)}
                 aria-invalid={Boolean(levelValidation.error)}
                 aria-describedby={levelValidation.error ? 'crystarium-level-error' : undefined}
-                className={`mt-1.5 block min-h-11 w-full rounded-xl border bg-white px-3 py-2 text-base font-medium tabular-nums text-slate-900 focus:border-violet-600 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm ${
+                className={`mt-1.5 block min-h-11 w-full rounded-[3px] border bg-white px-3 py-2 text-base font-medium tabular-nums text-slate-900 focus:border-violet-600 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm ${
                   levelValidation.error
                     ? 'border-rose-600 dark:border-rose-400'
                     : 'border-[#7c7295] dark:border-violet-300/55'
@@ -265,14 +265,14 @@ export function CrystariumPackView({
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-[#ddd6eb] bg-[#faf8fe] p-4 dark:border-violet-300/18 dark:bg-[#15112c] lg:col-span-7">
+          <div className="space-y-3 rounded-[3px] border border-[#ddd6eb] bg-[#faf8fe] p-4 dark:border-violet-300/18 dark:bg-[#15112c] lg:col-span-7">
             <div aria-live="polite" className="space-y-2">
               {calcBonus && levelValidation.validLevel !== null ? (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`inline-flex items-center rounded-lg border px-3 py-1 font-era text-base font-bold tracking-wide ${statBadgeClass}`}
+                        className={`inline-flex items-center rounded-[2px] border px-3 py-1 font-era text-base font-bold tracking-wide ${statBadgeClass}`}
                       >
                         +{calcBonus.amount} {calcBonus.stat}
                       </span>
@@ -358,7 +358,7 @@ export function CrystariumPackView({
       </section>
 
       {/* Serah & Noel Stage Expansion Plans */}
-      <section aria-labelledby="character-plans-heading" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-labelledby="character-plans-heading" className="crux-panel overflow-hidden">
         <div className="border-b border-[#ebe6f4] px-5 py-4 dark:border-violet-300/12 sm:px-6">
           <p className="crux-eyebrow">Character Roadmaps</p>
           <h3
@@ -378,7 +378,7 @@ export function CrystariumPackView({
                   {plan.character}
                 </h4>
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
+                  className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
                     plan.primaryStat === 'MAG'
                       ? 'border-fuchsia-500/45 bg-fuchsia-500/12 text-fuchsia-900 dark:text-fuchsia-300'
                       : 'border-amber-500/45 bg-amber-500/12 text-amber-900 dark:text-amber-300'
@@ -417,7 +417,7 @@ export function CrystariumPackView({
                 <ol className="divide-y divide-[#ebe6f4] text-xs dark:divide-violet-300/10">
                   {plan.stageExpansionOrder.map((step) => (
                     <li key={step.step} className="flex gap-2.5 py-2">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-600/12 font-era text-[11px] font-bold text-violet-900 dark:bg-violet-400/18 dark:text-violet-200">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-violet-600/12 font-era text-[11px] font-bold text-violet-900 dark:bg-violet-400/18 dark:text-violet-200">
                         {step.step}
                       </span>
                       <div className="space-y-0.5">
@@ -440,7 +440,7 @@ export function CrystariumPackView({
       </section>
 
       {/* Chocolina Buy/Skip Progression by Era */}
-      <section aria-labelledby="chocolina-shops-heading" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-labelledby="chocolina-shops-heading" className="crux-panel overflow-hidden">
         <div className="space-y-3 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <div>
             <p className="crux-eyebrow">Gear &amp; Supplies</p>
@@ -480,7 +480,7 @@ export function CrystariumPackView({
                       <li key={entry.item} className="py-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`rounded px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wide ${
+                            className={`rounded-[2px] px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wide ${
                               entry.verdict === 'Buy'
                                 ? 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-300'
                                 : entry.verdict === 'Free Pickup'
@@ -522,7 +522,7 @@ export function CrystariumPackView({
       </section>
 
       {/* Mog Ability Unlocks */}
-      <section aria-labelledby="mog-abilities-heading" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-labelledby="mog-abilities-heading" className="crux-panel overflow-hidden">
         <div className="border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <p className="crux-eyebrow">Field Exploration</p>
           <h3
@@ -570,7 +570,7 @@ export function CrystariumPackView({
       </section>
 
       {/* Monster Infusion Rules & Top Veteran Builds */}
-      <section aria-labelledby="pack-builds-heading" className="crux-panel overflow-hidden rounded-2xl">
+      <section aria-labelledby="pack-builds-heading" className="crux-panel overflow-hidden">
         <div className="space-y-4 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
           <div>
             <p className="crux-eyebrow">Paradigm Pack</p>
@@ -598,7 +598,7 @@ export function CrystariumPackView({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setMonsterRoleFilter(role)}
-                  className={`min-h-9 rounded-lg border px-3 font-era text-xs font-bold tracking-wide ${
+                  className={`min-h-9 rounded-[3px] border px-3 font-era text-xs font-bold tracking-wide ${
                     active
                       ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                       : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/18 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -624,11 +624,11 @@ export function CrystariumPackView({
                 </h4>
                 <div className="flex items-center gap-1.5">
                   {mon.isDlc && (
-                    <span className="rounded-full border border-fuchsia-500/40 bg-fuchsia-500/12 px-2.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+                    <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
                       Optional DLC
                     </span>
                   )}
-                  <span className="rounded-full border border-violet-500/35 bg-violet-500/12 px-2.5 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
+                  <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/12 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
                     {mon.role}
                   </span>
                 </div>

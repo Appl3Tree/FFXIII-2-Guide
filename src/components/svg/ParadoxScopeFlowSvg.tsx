@@ -49,8 +49,8 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
           aria-describedby="paradox-scope-svg-desc"
           className={
             isCompact
-              ? 'h-auto w-full rounded-xl border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]'
-              : 'h-auto w-full min-w-[680px] rounded-xl border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]'
+              ? 'h-auto w-full rounded-[3px] border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]'
+              : 'h-auto w-full min-w-[680px] rounded-[3px] border border-[#ddd6eb] bg-[#f3f0fa] dark:border-violet-300/20 dark:bg-[#090716]'
           }
         >
           <title id="paradox-scope-svg-title">

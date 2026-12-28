@@ -142,7 +142,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       subtitle="Download a copy of your checklist and notes, or restore from a saved file."
     >
       <div className="space-y-4">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-sm text-slate-700 dark:border-violet-300/18 dark:bg-crux-950/60 dark:text-slate-300">
+        <div className="rounded-[3px] border border-slate-200 bg-slate-50/80 p-3.5 text-sm text-slate-700 dark:border-violet-300/18 dark:bg-crux-950/60 dark:text-slate-300">
           Currently tracking{' '}
           <strong className="font-semibold tabular-nums text-slate-900 dark:text-violet-100">
             {checkedCount}
@@ -169,7 +169,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
           <button
             type="button"
             onClick={handleExport}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
+            className="flex h-11 items-center justify-center gap-2 rounded-[3px] bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download Backup
@@ -177,7 +177,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
+            className="flex h-11 items-center justify-center gap-2 rounded-[3px] border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
             Restore from File
@@ -196,7 +196,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         {statusMsg && (
           <p
             role="status"
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+            className="rounded-[3px] border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
           >
             {statusMsg}
           </p>
@@ -204,7 +204,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         {errorMsg && (
           <p
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
+            className="rounded-[3px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"
           >
             {errorMsg}
           </p>
@@ -216,13 +216,13 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               type="button"
               ref={resetButton}
               onClick={() => setResetGeneration(getAuthGeneration())}
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-rose-200 px-3.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-300 dark:hover:bg-rose-500/10"
+              className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-rose-200 px-3.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 dark:border-rose-500/30 dark:text-rose-300 dark:hover:bg-rose-500/10"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset All Progress
             </button>
           ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 dark:border-rose-500/30 dark:bg-rose-500/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-rose-200 bg-rose-50 p-3 dark:border-rose-500/30 dark:bg-rose-500/10">
               <p className="text-xs font-medium text-rose-900 dark:text-rose-200">
                 Clear your checklist, reviewed warnings, and notes? Your bookmark and settings will
                 stay.{user ? ' Your synced cloud save will be cleared too.' : ''}
@@ -232,14 +232,14 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
                   type="button"
                   ref={cancelReset}
                   onClick={() => setResetGeneration(undefined)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-violet-300/18 dark:bg-crux-900 dark:text-slate-200 dark:hover:bg-crux-800"
+                  className="rounded-[3px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-violet-300/18 dark:bg-crux-900 dark:text-slate-200 dark:hover:bg-crux-800"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700"
+                  className="rounded-[3px] bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700"
                 >
                   Confirm Reset
                 </button>

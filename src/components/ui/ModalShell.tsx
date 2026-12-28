@@ -94,7 +94,7 @@ export function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-crux-950/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-crux-950/75 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && dismissible && onClose) onClose();
       }}
@@ -106,9 +106,13 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className={`relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-violet-300/18 dark:bg-crux-900 ${maxWidthClass}`}
+        className={`crux-frame relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[3px] bg-[var(--bg-surface-strong)] shadow-2xl ${maxWidthClass}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 dark:border-violet-300/18">
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-violet)] to-[var(--accent-magenta)]"
+        />
+        <div className="flex items-start justify-between gap-4 border-b border-[#ddd6eb] px-5 py-4 dark:border-violet-300/18">
           <div>
             <h2
               id={titleId}
@@ -127,7 +131,7 @@ export function ModalShell({
               type="button"
               onClick={onClose}
               aria-label={`Close ${title}`}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-crux-800 dark:hover:text-violet-100"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-transparent text-slate-500 transition hover:border-[#ddd6eb] hover:bg-violet-50 hover:text-slate-950 dark:text-slate-400 dark:hover:border-violet-300/25 dark:hover:bg-crux-800 dark:hover:text-violet-100"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

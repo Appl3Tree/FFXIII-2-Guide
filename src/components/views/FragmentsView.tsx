@@ -222,7 +222,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
 
   return (
     <div className="space-y-6">
-      <section ref={topSectionRef} className="crux-panel crux-anchor space-y-4 rounded-2xl p-5 sm:p-6">
+      <section ref={topSectionRef} className="crux-frame crux-anchor space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Fragment Ledger</p>
@@ -236,7 +236,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
               post-credits Secret Ending.
             </p>
           </div>
-          <div className="rounded-xl border border-amber-500/35 bg-amber-500/[0.06] px-4 py-2.5 text-right">
+          <div className="rounded-[3px] border border-amber-500/35 bg-amber-500/[0.06] px-4 py-2.5 text-right">
             <span className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
               Defragmented
             </span>
@@ -256,7 +256,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
             type="button"
             aria-pressed={category === 'ALL'}
             onClick={() => setCategory('ALL')}
-            className={`min-h-8 shrink-0 rounded-lg border px-2.5 py-1 text-xs font-semibold focus-visible:outline-offset-[-2px] ${
+            className={`min-h-8 shrink-0 rounded-[3px] border px-2.5 py-1 text-xs font-semibold focus-visible:outline-offset-[-2px] ${
               category === 'ALL'
                 ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                 : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/16 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -275,7 +275,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(cat)}
-                className={`min-h-8 shrink-0 rounded-lg border px-2.5 py-1 text-xs font-semibold focus-visible:outline-offset-[-2px] ${
+                className={`min-h-8 shrink-0 rounded-[3px] border px-2.5 py-1 text-xs font-semibold focus-visible:outline-offset-[-2px] ${
                   active
                     ? 'border-violet-600 bg-violet-600/12 text-violet-950 dark:border-violet-400 dark:bg-violet-400/18 dark:text-violet-50'
                     : 'border-[#ddd6eb] text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/16 dark:text-slate-300 dark:hover:bg-[#15112c]'
@@ -304,7 +304,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by name, #001, or era (e.g. Oerba 400, Serendipity)…"
               aria-label="Filter 160 Fragments"
-              className="h-10 w-full rounded-xl border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
+              className="h-10 w-full rounded-[3px] border border-[#7c7295] bg-white pl-9 pr-11 text-base text-slate-900 placeholder:text-slate-500 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-violet-400 sm:pr-10 sm:text-sm"
             />
             {query.length > 0 && (
               <button
@@ -314,7 +314,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
                   searchInputRef.current?.focus();
                 }}
                 aria-label="Clear search"
-                className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
+                className="absolute right-0 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-[3px] text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-violet-100 sm:right-1 sm:size-8"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -326,7 +326,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
               <button
                 type="button"
                 onClick={() => setCheckedMany(categoryIds, !categoryAllDone)}
-                className="min-h-10 rounded-lg border border-violet-600/35 bg-violet-600/8 px-3 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
+                className="min-h-10 rounded-[3px] border border-violet-600/35 bg-violet-600/8 px-3 text-xs font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-400/35 dark:bg-violet-400/10 dark:text-violet-100"
               >
                 {categoryAllDone ? 'Uncheck category' : 'Check entire category'}
               </button>
@@ -347,7 +347,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
                           : 'all',
                     )
                   }
-                  className="min-h-10 appearance-none rounded-lg border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-xs"
+                  className="min-h-10 appearance-none rounded-[3px] border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-xs"
                 >
                   <option value="all" className={OPTION_CLASS}>
                     Before and after clear
@@ -372,7 +372,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
                 type="checkbox"
                 checked={onlyRemaining}
                 onChange={(e) => setOnlyRemaining(e.target.checked)}
-                className="h-4 w-4 rounded accent-violet-600"
+                className="h-4 w-4 rounded-[2px] accent-violet-600"
               />
               Remaining only ({filtered.length} shown)
             </label>
@@ -382,7 +382,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
 
       {/* Fragment Ledger Rows */}
       {filtered.length === 0 ? (
-        <p role="status" className="crux-panel rounded-2xl p-5 text-sm text-slate-700 dark:text-slate-300">
+        <p role="status" className="crux-panel p-5 text-sm text-slate-700 dark:text-slate-300">
           No Fragments match these filters.{' '}
           <button
             type="button"
@@ -398,7 +398,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
           </button>
         </p>
       ) : (
-        <section aria-label="Fragment checklist" className="crux-panel overflow-hidden rounded-2xl">
+        <section aria-label="Fragment checklist" className="crux-panel overflow-hidden">
           <div className="divide-y divide-[#ebe6f4] dark:divide-violet-300/12">
             {filtered.map((f) => (
               <FragmentRow
