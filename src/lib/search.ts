@@ -1,5 +1,6 @@
 import { ACHIEVEMENTS } from '../data/achievements';
 import { MONSTER_BUILDS } from '../data/bestiary';
+import { EXTRA_ENCOUNTERS } from '../data/bestiaryProfiles';
 import { BESTIARY_ROSTER } from '../data/bestiaryRoster';
 import {
   CHARACTER_CRYSTARIUM_PLANS,
@@ -9,6 +10,7 @@ import {
 import { DLC_INVENTORY } from '../data/dlcAndPlatforms';
 import { STORY_EPISODES, WILD_ARTEFACTS } from '../data/episodes';
 import { FRAGMENTS } from '../data/fragments';
+import { FF132_ACCESSORIES, FF132_ITEMS, FF132_WEAPONS } from '../data/itemsCatalog';
 import { FRAGMENT_SKILLS, PARADOX_ENDINGS, SECRET_ENDING } from '../data/paradox';
 import { REWARD_CHECKS } from '../data/rewardChecks';
 import { TIMELINE_SECTIONS } from '../data/walkthrough';
@@ -159,6 +161,25 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     );
   }
 
+  for (const ex of EXTRA_ENCOUNTERS) {
+    const displayName = clean(spoilerSafe ? ex.spoilerSafeName : ex.name);
+    const era = clean(ex.era);
+    const commonDrop = ex.commonDrop ? clean(ex.commonDrop) : '';
+    const rareDrop = ex.rareDrop ? clean(ex.rareDrop) : '';
+    const note = ex.note ? clean(ex.note) : '';
+    items.push(
+      makeItem({
+        id: `bst-${ex.id}`,
+        kind: 'monster',
+        title: `${displayName} — Lookup Encounter`,
+        subtitle: `${ex.category} / ${ex.subcategory} · HP ${ex.hp} · ${era}`,
+        targetView: 'bestiary',
+        targetAnchorId: ex.id,
+        keywords: `bestiary lookup non-report encounter ${displayName} ${spoilerSafe ? '' : ex.name} ${ex.category} ${ex.subcategory} ${era} ${commonDrop} ${rareDrop} ${note}`.toLowerCase(),
+      }),
+    );
+  }
+
   for (const m of MONSTER_BUILDS) {
     const mName = clean(m.name);
     const loc = clean(m.location);
@@ -174,6 +195,80 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         targetView: 'bestiary',
         targetAnchorId: m.id,
         keywords: `monster infusion ${mName} ${m.role} ${loc} ${tame} ${growth} ${infusions}`.toLowerCase(),
+      }),
+    );
+  }
+
+  for (const w of FF132_WEAPONS) {
+    const name = clean(w.name);
+    const passive = clean(w.passiveAbility);
+    const bonus = clean(w.bonusAbility);
+    const components = clean(w.components);
+    const price = clean(w.price);
+    const shopText = (w.shopOffers ?? [])
+      .map((o) => clean(`${o.category} ${o.triggerEra} ${o.exclusiveEra ?? ''}`))
+      .join(' ');
+    const dropText = (w.droppedBy ?? []).map((d) => clean(d.enemyName)).join(' ');
+    const note = w.note ? clean(w.note) : '';
+    const passivePart = passive && passive !== '—' ? ` · ${passive}` : '';
+    items.push(
+      makeItem({
+        id: `item-${w.id}`,
+        kind: 'item',
+        title: name,
+        subtitle: `${w.character} Weapon · STR ${w.strength} / MAG ${w.magic}${passivePart} · ${price}`,
+        targetView: 'items',
+        targetAnchorId: w.id,
+        keywords: `item weapon gear ${name} ${w.character} ${passive} ${bonus} ${components} ${price} ${shopText} ${dropText} ${note}`.toLowerCase(),
+      }),
+    );
+  }
+
+  for (const a of FF132_ACCESSORIES) {
+    const name = clean(a.name);
+    const passives = a.passiveAbilities.map(clean).join(' · ');
+    const bonus = clean(a.bonusAbility);
+    const components = clean(a.components);
+    const price = clean(a.price);
+    const shopText = (a.shopOffers ?? [])
+      .map((o) => clean(`${o.category} ${o.triggerEra} ${o.exclusiveEra ?? ''}`))
+      .join(' ');
+    const dropText = (a.droppedBy ?? []).map((d) => clean(d.enemyName)).join(' ');
+    const note = a.note ? clean(a.note) : '';
+    items.push(
+      makeItem({
+        id: `item-${a.id}`,
+        kind: 'item',
+        title: name,
+        subtitle: `Accessory · Capacity ${a.equipCost}${passives ? ` · ${passives}` : ''} · ${price}`,
+        targetView: 'items',
+        targetAnchorId: a.id,
+        keywords: `item accessory gear ${name} ${passives} ${bonus} ${components} ${price} ${shopText} ${dropText} ${note}`.toLowerCase(),
+      }),
+    );
+  }
+
+  for (const it of FF132_ITEMS) {
+    const name = clean(it.name);
+    const price = clean(it.price);
+    const effect = it.effect ? clean(it.effect) : '';
+    const removed = it.removedStatus ? clean(it.removedStatus) : '';
+    const granted = it.grantedStatus ? clean(it.grantedStatus) : '';
+    const shopText = (it.shopOffers ?? [])
+      .map((o) => clean(`${o.category} ${o.triggerEra} ${o.exclusiveEra ?? ''}`))
+      .join(' ');
+    const dropText = (it.droppedBy ?? []).map((d) => clean(d.enemyName)).join(' ');
+    const note = it.note ? clean(it.note) : '';
+    const detailPart = effect ? ` · ${effect}` : note ? ` · ${note}` : '';
+    items.push(
+      makeItem({
+        id: `item-${it.id}`,
+        kind: 'item',
+        title: name,
+        subtitle: `${it.type} · ${price}${detailPart}`,
+        targetView: 'items',
+        targetAnchorId: it.id,
+        keywords: `item ${it.type} ${name} ${effect} ${removed} ${granted} ${price} ${shopText} ${dropText} ${note}`.toLowerCase(),
       }),
     );
   }
@@ -312,7 +407,9 @@ export function runSearch(
       else allMatch = false;
     }
     if (allMatch && tokens.length > 1) score += 25;
-    if (score > 0) scored.push({ item, score });
+    if (score > 0) {
+      scored.push({ item, score: item.kind === 'item' ? score - 15 : score });
+    }
   }
 
   scored.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));

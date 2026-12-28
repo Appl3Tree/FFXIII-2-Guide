@@ -15,6 +15,7 @@ import {
   Moon,
   Orbit,
   Search,
+  ShoppingBag,
   Sparkles,
   Sun,
   Swords,
@@ -28,6 +29,7 @@ import type { CrystariumJump } from './components/views/CrystariumPackView';
 import type { DlcJump } from './components/views/DlcView';
 import type { FragmentJump } from './components/views/FragmentsView';
 import { HistoriaCruxHubView } from './components/views/HistoriaCruxHubView';
+import type { ItemsJump } from './components/views/ItemsView';
 import type { ParadoxJump } from './components/views/ParadoxView';
 import type {
   RouteReturnPoint,
@@ -73,6 +75,9 @@ const CrystariumPackView = lazy(() =>
 const BestiaryView = lazy(() =>
   import('./components/views/BestiaryView').then((m) => ({ default: m.BestiaryView })),
 );
+const ItemsView = lazy(() =>
+  import('./components/views/ItemsView').then((m) => ({ default: m.ItemsView })),
+);
 const DlcView = lazy(() =>
   import('./components/views/DlcView').then((m) => ({ default: m.DlcView })),
 );
@@ -95,6 +100,7 @@ const NAV_TABS: readonly {
   { id: 'paradox', label: 'Paradox', shortLabel: 'Paradox', icon: GitBranch, matches: (v) => v === 'paradox' },
   { id: 'crystarium', label: 'Crystarium', shortLabel: 'Crystarium', icon: Layers, matches: (v) => v === 'crystarium' },
   { id: 'bestiary', label: 'Bestiary', shortLabel: 'Bestiary', icon: Dna, matches: (v) => v === 'bestiary' },
+  { id: 'items', label: 'Items', shortLabel: 'Items', icon: ShoppingBag, matches: (v) => v === 'items' },
   {
     id: 'achievements',
     label: 'DLC & Trophies',
@@ -144,6 +150,7 @@ export function App() {
   const [paradoxJump, setParadoxJump] = useState<ParadoxJump | null>(null);
   const [crystariumJump, setCrystariumJump] = useState<CrystariumJump | null>(null);
   const [bestiaryJump, setBestiaryJump] = useState<BestiaryJump | null>(null);
+  const [itemsJump, setItemsJump] = useState<ItemsJump | null>(null);
   const [dlcJump, setDlcJump] = useState<DlcJump | null>(null);
   const [achJump, setAchJump] = useState<{ achievementId: string; nonce: number } | null>(null);
   const [returnTarget, setReturnTarget] = useState<TimelinePosition | null>(null);
@@ -217,6 +224,10 @@ export function App() {
     (nonce: number) => setBestiaryJump((prev) => (prev?.nonce === nonce ? null : prev)),
     [],
   );
+  const finishItemsJump = useCallback(
+    (nonce: number) => setItemsJump((prev) => (prev?.nonce === nonce ? null : prev)),
+    [],
+  );
   const finishDlcJump = useCallback(
     (nonce: number) => setDlcJump((prev) => (prev?.nonce === nonce ? null : prev)),
     [],
@@ -254,6 +265,7 @@ export function App() {
     setParadoxJump(null);
     setCrystariumJump(null);
     setBestiaryJump(null);
+    setItemsJump(null);
     setDlcJump(null);
     setAchJump(null);
   }, []);
@@ -293,6 +305,18 @@ export function App() {
   const openCrystariumFromBestiary = useCallback(
     () => navigateToView('crystarium'),
     [navigateToView],
+  );
+
+  const openEnemyFromItems = useCallback(
+    (enemyId: string) => {
+      navGenRef.current += 1;
+      clearAllJumps();
+      setReturnTarget(null);
+      setRouteReturn(undefined);
+      setActiveView('bestiary');
+      setBestiaryJump({ anchorId: enemyId, nonce: nextNonce() });
+    },
+    [clearAllJumps, nextNonce],
   );
 
   const openEpisodeFromHub = useCallback(
@@ -373,6 +397,8 @@ export function App() {
         setCrystariumJump({ anchorId: item.targetAnchorId, nonce: n });
       } else if (item.targetView === 'bestiary' && item.targetAnchorId) {
         setBestiaryJump({ anchorId: item.targetAnchorId, nonce: n });
+      } else if (item.targetView === 'items' && item.targetAnchorId) {
+        setItemsJump({ anchorId: item.targetAnchorId, nonce: n });
       } else if (item.targetView === 'dlc' && item.targetAnchorId) {
         setDlcJump({ anchorId: item.targetAnchorId, nonce: n });
       } else if (item.targetView === 'achievements' && item.targetAnchorId) {
@@ -693,6 +719,13 @@ export function App() {
                   jumpRequest={bestiaryJump}
                   onJumpHandled={finishBestiaryJump}
                   onOpenCrystarium={openCrystariumFromBestiary}
+                />
+              )}
+              {activeView === 'items' && (
+                <ItemsView
+                  jumpRequest={itemsJump}
+                  onJumpHandled={finishItemsJump}
+                  onJumpToEnemy={openEnemyFromItems}
                 />
               )}
               {activeView === 'dlc' && (

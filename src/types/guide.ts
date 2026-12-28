@@ -15,6 +15,7 @@ export type ActiveView =
   | 'paradox'
   | 'crystarium'
   | 'bestiary'
+  | 'items'
   | 'dlc'
   | 'achievements';
 
@@ -205,6 +206,7 @@ export interface SearchResultItem {
     | 'paradox'
     | 'artefact'
     | 'monster'
+    | 'item'
     | 'dlc'
     | 'achievement';
   title: string;

@@ -22,6 +22,7 @@ const KIND_LABELS: Record<SearchResultItem['kind'], string> = {
   paradox: 'Paradox',
   artefact: 'Wild Artefact',
   monster: 'Monster',
+  item: 'Item & Gear',
   dlc: 'DLC',
   achievement: 'Trophy',
 };
@@ -130,7 +131,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search episodes, Fragments, shops, Mog abilities, Paradox Endings, monsters, trophies…"
+            placeholder="Search episodes, Fragments, items, weapons, shops, Paradox Endings, monsters, trophies…"
             aria-label="Search guide"
             aria-controls={results.length > 0 ? 'command-palette-results' : undefined}
             aria-activedescendant={

@@ -398,9 +398,9 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         detail: 'Saves hours of farming when maxing Chichu, Cloudburst, Yakshini, or Green Chocobo. Grade 5 Potent Crystals and Potent Generators unlock globally across Chocolina shops ONLY on clear data after finishing the main story, while Power/Mana/Vitality Crystals and Potent Orbs/Essences remain monster-drop or chocobo-race rewards (never sold).',
       },
       {
-        item: 'Izanami & Vairadanda + Elemental Protection Stock',
+        item: 'Izanami & Vajradanda + Elemental Protection Stock',
         verdict: 'Optional',
-        detail: 'Izanami and Vairadanda are strong pure-gil fallback weapons if you lack materials; elemental rings help on postgame hunts.',
+        detail: 'Izanami and Vajradanda are strong pure-gil fallback weapons if you lack materials; elemental rings help on postgame hunts.',
       },
     ],
     skipList: [
