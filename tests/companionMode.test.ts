@@ -346,6 +346,131 @@ describe('Phase 5 Live Pre-Cutoff Gates & Gate Release Invariant', () => {
       expect.arrayContaining(['bestiary-202', 'bestiary-203', 'bestiary-204']),
     );
   });
+
+  it('guards Noel’s 700 AF solo duel, Academia 500 AF northeast one-victory square, Serendipity skills + Chichu, and Advanced Moogle Hunt pickup gating', () => {
+    // 1. Dying World 700 AF: Noel solo duel (bestiary-190) blocks both the pre-duel gate and era departure
+    const ep5Sections = TIMELINE_SECTIONS.filter((s) => s.episodeId === 'ep-05');
+    const ep5Gates = indexPreCutoffGates(ep5Sections, getProgressItemLabel, true);
+    const dying = ep5Sections.find((s) => s.id === 'era-a-dying-world-700-af')!;
+    const soloIdx = dying.narrative.findIndex(
+      (b) => b.cutoff?.title === 'Noel’s solo-duel report',
+    );
+    const leaveDyingIdx = dying.narrative.findIndex(
+      (b) => b.cutoff?.title === 'Leave A Dying World 700 AF',
+    );
+    const soloSpec = ep5Gates.get(routeBeatId(dying.id, soloIdx))!;
+    const leaveDyingSpec = ep5Gates.get(routeBeatId(dying.id, leaveDyingIdx))!;
+
+    expect(evaluatePreCutoffGate(soloSpec, 'platinum', 'steam', {}, {}).safeToAdvance).toBe(false);
+    expect(
+      evaluatePreCutoffGate(soloSpec, 'platinum', 'steam', { 'bestiary-190': true }, {})
+        .safeToAdvance,
+    ).toBe(true);
+    expect(
+      evaluatePreCutoffGate(leaveDyingSpec, 'platinum', 'steam', { 'frag-011': true }, {})
+        .safeToAdvance,
+    ).toBe(false);
+    expect(
+      evaluatePreCutoffGate(
+        leaveDyingSpec,
+        'platinum',
+        'steam',
+        { 'frag-011': true, 'bestiary-190': true },
+        {},
+      ).safeToAdvance,
+    ).toBe(true);
+
+    // 2. Serendipity Ep 5: skill-03 and skill-04 are required before leaving
+    const serEp5 = ep5Sections.find((s) => s.id === 'era-serendipity-after-episode-five')!;
+    const serEp5Idx = serEp5.narrative.findIndex((b) => Boolean(b.cutoff));
+    const serEp5Spec = ep5Gates.get(routeBeatId(serEp5.id, serEp5Idx))!;
+    const serEp5Open = evaluatePreCutoffGate(serEp5Spec, 'platinum', 'steam', {}, {});
+    expect(serEp5Open.safeToAdvance).toBe(false);
+    expect(serEp5Open.remaining.map((r) => r.id)).toEqual(['skill-03', 'skill-04']);
+
+    // 3. Serendipity Ep 3B: skill-01, skill-02, and Chichu (in True 100%) are required even when skill-01 is unchecked
+    const ep3bSections = TIMELINE_SECTIONS.filter((s) => s.episodeId === 'ep-03b');
+    const ep3bGates = indexPreCutoffGates(ep3bSections, getProgressItemLabel, true);
+    const mystic = ep3bSections.find((s) => s.id === 'era-serendipity-mystic')!;
+    const mysticLeaveIdx = mystic.narrative.findIndex(
+      (b) => b.cutoff?.title === 'Leave Serendipity for Episode 4',
+    );
+    const mysticSpec = ep3bGates.get(routeBeatId(mystic.id, mysticLeaveIdx))!;
+    const mystic100 = evaluatePreCutoffGate(mysticSpec, '100%', 'steam', {}, {});
+    const chichuId = routePickupId('era-serendipity-mystic', 'chichu');
+    expect(mystic100.remaining.map((r) => r.id)).toEqual(
+      expect.arrayContaining(['skill-01', 'skill-02', chichuId]),
+    );
+
+    // 4. Academia 500 AF northeast square: winning either Tezcatlipoca (069) OR Xolotl+Miquiztli (067+068) satisfies the run
+    const ep6Sections = TIMELINE_SECTIONS.filter((s) => s.episodeId === 'ep-06');
+    const ep6Gates = indexPreCutoffGates(ep6Sections, getProgressItemLabel, true);
+    const north = ep6Sections.find((s) => s.id === 'era-academia-500-af-north-platforms')!;
+    const neIdx = north.narrative.findIndex(
+      (b) => b.cutoff?.title === 'One victory on the northeast square',
+    );
+    const neSpec = ep6Gates.get(routeBeatId(north.id, neIdx))!;
+    expect(
+      evaluatePreCutoffGate(
+        neSpec,
+        'platinum',
+        'steam',
+        { 'ach-promise-keeper': true, 'ach-obsidian-medal': true, 'frag-017': true },
+        {},
+      ).safeToAdvance,
+    ).toBe(false);
+    expect(
+      evaluatePreCutoffGate(
+        neSpec,
+        'platinum',
+        'steam',
+        {
+          'ach-promise-keeper': true,
+          'ach-obsidian-medal': true,
+          'frag-017': true,
+          'bestiary-069': true,
+        },
+        {},
+      ).safeToAdvance,
+    ).toBe(true);
+    expect(
+      evaluatePreCutoffGate(
+        neSpec,
+        'platinum',
+        'steam',
+        {
+          'ach-promise-keeper': true,
+          'ach-obsidian-medal': true,
+          'frag-017': true,
+          'bestiary-067': true,
+          'bestiary-068': true,
+        },
+        {},
+      ).safeToAdvance,
+    ).toBe(true);
+
+    // 5. Vile Peaks 200 AF: Unicorn Horn (requires ep05-st-03 Advanced Moogle Hunt) is omitted until ep05-st-03 is checked
+    const pgSections = TIMELINE_SECTIONS.filter((s) => s.episodeId === 'ep-postgame');
+    const pgGates = indexPreCutoffGates(pgSections, getProgressItemLabel, true);
+    const vp200 = pgSections.find((s) => s.id === 'era-vile-peaks-200')!;
+    const vpIdx = vp200.narrative.findIndex(
+      (b) => b.cutoff?.title === 'Leave Vile Peaks 200 AF with Falcon’s Compass',
+    );
+    const vpSpec = pgGates.get(routeBeatId(vp200.id, vpIdx))!;
+    const unicornId = routePickupId('era-vile-peaks-200', 'unicorn-horn');
+
+    const beforeAdvHunt = evaluatePreCutoffGate(vpSpec, '100%', 'steam', {}, {});
+    expect(beforeAdvHunt.remaining.some((r) => r.id === unicornId)).toBe(false);
+
+    const afterAdvHunt = evaluatePreCutoffGate(
+      vpSpec,
+      '100%',
+      'steam',
+      { 'ep05-st-03': true },
+      {},
+    );
+    expect(afterAdvHunt.remaining.some((r) => r.id === unicornId)).toBe(true);
+  });
 });
 
 describe('Phase 5 GameFAQs Content Parity, Spoiler Safety & Zero Inline Styles', () => {

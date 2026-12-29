@@ -35,6 +35,8 @@ interface RouteCutoff {
   includeStops?: readonly string[];
   /** Outcomes at risk when leaving a choice or combat loop. */
   replayChecks?: readonly string[];
+  /** Alternative outcome groups where completing any one group satisfies this run's gate. */
+  replayAnyOf?: readonly (readonly string[])[];
 }
 
 export type ActiveView =

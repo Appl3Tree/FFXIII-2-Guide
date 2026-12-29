@@ -1,4 +1,4 @@
-import { memo, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -126,6 +126,11 @@ export const TimelineStop = memo(
     const isPickupChecked = (id: string) => pickupChecks[id] === true;
     const focusReplacement = useRef<string>();
     const sectionPickups = useMemo(() => getSectionPickups(section), [section]);
+    const [pickupsOpen, setPickupsOpen] = useState(() => playstyle === '100%');
+
+    useEffect(() => {
+      if (playstyle === '100%') setPickupsOpen(true);
+    }, [playstyle]);
 
     useLayoutEffect(() => {
       if (!focusReplacement.current) return;
@@ -435,8 +440,6 @@ export const TimelineStop = memo(
     }
 
     const routePickupsDone = sectionPickups.filter((item) => isPickupChecked(item.id)).length;
-    const showPickupsOpen =
-      playstyle === '100%' && routePickupsDone < sectionPickups.length;
 
     const route = (
       <div className="crux-reading space-y-3.5 text-[15px] leading-relaxed">
@@ -464,7 +467,8 @@ export const TimelineStop = memo(
 
         {sectionPickups.length > 0 && (
           <details
-            open={showPickupsOpen || undefined}
+            open={pickupsOpen}
+            onToggle={(event) => setPickupsOpen(event.currentTarget.open)}
             className="crux-panel px-3.5 text-sm"
           >
             <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-[var(--text-primary)]">

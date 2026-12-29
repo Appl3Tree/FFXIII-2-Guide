@@ -61,10 +61,6 @@ export function recoveryForTrackable(id: string): RecoveryStatus | undefined {
 }
 
 const EPISODE_ORDER: readonly TimelineEpisodeId[] = ['ep-01', 'ep-02', 'ep-03a', 'ep-03b', 'ep-04', 'ep-05', 'ep-06', 'ep-postgame'];
-const UNLOCK_EPISODE: Readonly<Record<string, TimelineEpisodeId>> = {
-  'skill-01': 'ep-03b',
-  'ep05-st-03': 'ep-05',
-};
 
 export interface RoutePickupItem {
   id: string;
@@ -93,19 +89,30 @@ export function getSectionPickups(section: EraWalkthroughSection): readonly Rout
 
 type Checks = Readonly<Record<string, true>>;
 
-function available(requiresId: string | undefined, episode: TimelineEpisodeId, checked: Checks) {
+function available(
+  requiresId: string | undefined,
+  sectionId: string,
+  episode: TimelineEpisodeId,
+  checked: Checks,
+) {
   if (!requiresId || checked[requiresId] === true) return true;
-  const unlock = UNLOCK_EPISODE[requiresId];
-  return unlock !== undefined && EPISODE_ORDER.indexOf(episode) > EPISODE_ORDER.indexOf(unlock);
+  if (requiresId === 'skill-01') {
+    if (sectionId === 'era-serendipity-mystic') return true;
+    const rank = EPISODE_ORDER.indexOf(episode);
+    return rank > EPISODE_ORDER.indexOf('ep-03b') && episode !== 'ep-postgame';
+  }
+  return false;
 }
 
 interface GateRequirement {
   id: string;
-  kind: 'trackable' | 'pickup' | 'tipur-choice';
+  kind: 'trackable' | 'pickup' | 'tipur-choice' | 'any-group';
+  anyGroups?: readonly (readonly string[])[];
   label: string;
   detail?: string;
   recovery?: RecoveryStatus;
   requiresId?: string;
+  pickupSectionId?: string;
   target: TimelinePosition;
 }
 
@@ -155,6 +162,7 @@ export function indexPreCutoffGates(
       if (!cutoff) continue;
       const beatId = routeBeatId(section.id, beatIndex);
       const requirements = new Map<string, GateRequirement>();
+      const anyOfIds = new Set<string>(cutoff.replayAnyOf?.flat() ?? []);
       const addTrackable = (record: StopChecks, i: number, id: string) => {
         const partner = PARTNER_BY_ID[id];
         const existing = partner && requirements.get(partner);
@@ -169,9 +177,20 @@ export function indexPreCutoffGates(
       };
       const addVisit = (record: StopChecks, until: number) => {
         for (const [id, i] of record.tracked) {
-          if (i < until && record.section.narrative[i]?.kind === 'collect' && (
-            id.startsWith('frag-') || id.startsWith('wild-') || id.startsWith('adorn-') || recoveryForTrackable(id)
-          )) addTrackable(record, i, id);
+          if (i >= until || anyOfIds.has(id)) continue;
+          const entryKind = record.section.narrative[i]?.kind;
+          if (
+            (entryKind === 'collect' &&
+              (id.startsWith('frag-') ||
+                id.startsWith('wild-') ||
+                id.startsWith('skill-') ||
+                id.startsWith('adorn-') ||
+                id.startsWith('ep') ||
+                Boolean(recoveryForTrackable(id)))) ||
+            (entryKind === 'fight' && Boolean(recoveryForTrackable(id)))
+          ) {
+            addTrackable(record, i, id);
+          }
         }
         for (const pickup of getSectionPickups(record.section)) {
           if (pickup.afterId && (record.tracked.get(pickup.afterId) ?? Infinity) >= until) continue;
@@ -181,6 +200,7 @@ export function indexPreCutoffGates(
             label: redactSpoilers(pickup.label, safe),
             detail: redactSpoilers(pickup.location, safe),
             requiresId: pickup.requiresId,
+            pickupSectionId: record.section.id,
             target: { episodeId: record.section.episodeId, anchorId: pickup.anchorId },
           });
         }
@@ -217,6 +237,35 @@ export function indexPreCutoffGates(
       };
       if (beat.kind === 'decision') for (const id of beat.beforeIds ?? []) addExplicit(id, true);
       for (const id of cutoff.replayChecks ?? []) addExplicit(id, false);
+      if (cutoff.replayAnyOf?.length) {
+        const firstId = cutoff.replayAnyOf[0]?.[0];
+        let groupTarget: TimelinePosition = { episodeId: section.episodeId, anchorId: beatId };
+        if (firstId) {
+          for (let i = records.length - 1; i >= 0; i -= 1) {
+            const record = records[i]!;
+            const placement = record.tracked.get(firstId);
+            if (placement !== undefined) {
+              groupTarget = {
+                episodeId: record.section.episodeId,
+                anchorId: routeItemId(routeBeatId(record.section.id, placement), firstId),
+              };
+              break;
+            }
+          }
+        }
+        const groupLabel = cutoff.replayAnyOf
+          .map((group) => group.map((id) => label(id, safe)).join(' + '))
+          .join(' or ');
+        const groupKey = `any-group:${cutoff.replayAnyOf.map((g) => g.join('+')).join('|')}`;
+        requirements.set(groupKey, {
+          id: groupKey,
+          kind: 'any-group',
+          anyGroups: cutoff.replayAnyOf,
+          label: `${groupLabel} (win either encounter this run)`,
+          recovery: cutoff.recovery,
+          target: groupTarget,
+        });
+      }
 
       gates.set(beatId, {
         beatId, sectionId: section.id, episodeId: section.episodeId,
@@ -238,7 +287,19 @@ export function evaluatePreCutoffGate(
   const remaining = spec.requirements.filter((item) => {
     if (item.kind === 'tipur-choice') return !checked[STEPPE_REWARD_ID] && !pickupChecks[item.id];
     if (item.kind === 'pickup') {
-      return playstyle === '100%' && !pickupChecks[item.id] && available(item.requiresId, spec.episodeId, checked);
+      return (
+        playstyle === '100%' &&
+        !pickupChecks[item.id] &&
+        available(item.requiresId, item.pickupSectionId ?? spec.sectionId, spec.episodeId, checked)
+      );
+    }
+    if (item.kind === 'any-group') {
+      const groups = item.anyGroups ?? [];
+      const relevant = groups.some((group) =>
+        group.some((id) => isTrackableInPlaystyle(id, playstyle, platform)),
+      );
+      if (!relevant) return false;
+      return !groups.some((group) => group.every((id) => checked[id] === true));
     }
     if (item.recovery !== 'permanent' && !isTrackableInPlaystyle(item.id, playstyle, platform)) return false;
     const partner = PARTNER_BY_ID[item.id];
@@ -270,7 +331,7 @@ export function getStopPlaystyleGoals(
   }
   if (playstyle === '100%') {
     for (const pickup of getSectionPickups(section)) {
-      if (!available(pickup.requiresId, section.episodeId, checked)) continue;
+      if (!available(pickup.requiresId, section.id, section.episodeId, checked)) continue;
       total += 1;
       if (!pickupChecks[pickup.id]) remaining.push(pickup.id);
     }
