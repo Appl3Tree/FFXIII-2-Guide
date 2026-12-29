@@ -258,10 +258,10 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
     id: 'shop-bresha-005',
     era: 'Bresha Ruins 005 AF',
     episodeLabel: 'Episode 2',
-    summary: 'Chocolina’s first storefront at the Excavation Site ramp. Stock key survival items and starter monster food.',
+    summary: 'The Excavation Site ramp is Chocolina’s first store. Her shared stock starts with basic consumables, Iron Bangle (300 gil), Black Belt and Rune Bracelet (500 gil each), and Grade 1 Potent Droplets and Bolts (80 gil each). The local Special tab carries Gysahl Greens (300 gil).',
     buyList: [
       {
-        item: 'Wound Potions (a small stack)',
+        item: 'Wound Potions (300 gil each)',
         verdict: 'Buy',
         detail: 'Restores lost maximum HP from heavy boss hits when regular Potions and Cure fall short.',
       },
@@ -271,7 +271,7 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         detail: 'Raises your guaranteed Cait Sith to Lv. 7 quickly so Esuna is ready for Curse and early ailments.',
       },
       {
-        item: 'Meteorblaze (Serah) & Howling Soul (Noel)',
+        item: 'Meteorblaze (Serah) & Howling Soul (Noel) — 960 gil each',
         verdict: 'Optional',
         detail: 'Modest pure-gil weapon bumps if you want extra early damage, though Episode 3 weapons outclass them fast.',
       },
@@ -291,7 +291,7 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
       {
         item: 'Faerie’s Bow (Serah) & Rune Tooth (Noel)',
         verdict: 'Buy',
-        detail: 'Both grant ATB Rate +25% (require gil plus 2 Moistened Scales each, dropped by Oannes in Sunleth Waterscape 300 AF).',
+        detail: 'Both grant ATB Rate +25%. Each needs 780 gil and 2 Moistened Scales from Oannes in Sunleth 300 AF; save four scales in total if you want both.',
       },
       {
         item: 'Amazon Bow (Serah) & Survivor’s Edge (Noel)',
@@ -307,13 +307,40 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
     skipList: [
       'Plain raw-stat weapons without ATB Rate or Chain Bonus passives—faster ATB turns produce more chain, healing, and damage.',
     ],
-    shopTip: 'Do not grind endlessly for Moistened Scales here; Oannes appear naturally in Sunleth 300 AF and Chocolina shares her normal weapon stock there too.',
+    shopTip: 'Yaschas unlocks basic ailment remedies and Power Wristband/Magician’s Mark in shared stock. In 01X AF, the local Special tab has Silver Bangle (500 gil); Brawler’s Wristband and Shaman’s Mark (4,000 gil plus components each) come later, once Academia 500 AF opens.',
+  },
+  {
+    id: 'shop-oerba-200',
+    era: 'Oerba 200 AF',
+    episodeLabel: 'Episode 3A',
+    summary: 'First Delicate/Durable Power Wristband & Magician’s Mark upgrade tier, plus Oerba’s exclusive Special-tab adornments.',
+    buyList: [
+      {
+        item: 'Magician’s Mark (behind NW building by Chocolina) & Power Wristband (west street)',
+        verdict: 'Free Pickup',
+        detail: 'Loot both base accessories free in Village Proper before considering any Chocolina upgrade.',
+      },
+      {
+        item: 'Durable Power Wristband & Durable Magician’s Mark (500 gil + materials)',
+        verdict: 'Optional',
+        detail: 'Raises Strength/Magic from +10% to +12% once you hold 2 Begrimed Claws or 1 Tear of Woe; strong mid-game value for minimal gil.',
+      },
+      {
+        item: 'Oerba Special Adornments (Fairy Wings 100 gil; Pink/Purple/Crimson Flower & Gold Padlock 300 gil)',
+        verdict: 'Optional',
+        detail: 'Also look here for Red Propeller (500 gil) and Headdress of Courage, Youthful Parasol, Sentimental Parasol, White Tree and Festive Tree (300 gil each). Delicate Hypnocrown costs 4,000 gil + 2 Tear of Remorse + Hypnocrown.',
+      },
+    ],
+    skipList: [
+      'Delicate status-resist variants (325 gil) unless you specifically need lower capacity cost for a tight accessory budget.',
+    ],
+    shopTip: 'Remember that Brawler’s Wristband (+16% STR) and Shaman’s Mark (+16% MAG) are free pickups later in Academia 500 AF (and unlock in Yaschas 01X AF’s Special tab once you reach 500 AF).',
   },
   {
     id: 'shop-archylte-steppe',
     era: 'Archylte Steppe ??? AF',
-    episodeLabel: 'Episode 3B',
-    summary: 'Grab the camp’s free Grimoire Hat treasure first, then use Chocolina outside Tipur’s stairs for hunt consumables.',
+    episodeLabel: 'Episode 3B / Postgame',
+    summary: 'Grab the camp’s free Grimoire Hat sphere first, then use Chocolina’s Steppe-exclusive Special tab for Durable upgrades—especially postgame Durable Collector Catalog.',
     buyList: [
       {
         item: 'Grimoire Hat (Nomad Camp stairs sphere)',
@@ -321,15 +348,36 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         detail: 'Not sold by Chocolina—open the treasure sphere beside the camp stairs to double Potion healing for Faeryl, Gigantuars, and weather hunts.',
       },
       {
+        item: 'Durable Grimoire Hat (Special: 20,000 gil + 2 Enigmatic Fluid + Grimoire Hat)',
+        verdict: 'Optional',
+        detail: 'Adds Weak Spot while keeping Improved Potions and Kill: Libra (15,000 gil with Bargain Hunter).',
+      },
+      {
+        item: 'Durable Guardian Amulet & Durable Auric Amulet',
+        verdict: 'Optional',
+        detail: 'After reaching Augusta Tower 200 AF, each costs 4,400 gil, 3 Cobaltite and its base amulet. They add Auto-Protect or Auto-Shell alongside the Critical versions.',
+      },
+      {
+        item: 'Durable Collector Catalog (Postgame Special: 40,000 gil + 2 Phoenix Blood + 2 Sunpetal + Collector Catalog)',
+        verdict: 'Buy',
+        detail: 'Unlocks on clear data (Valhalla trigger) at Steppe Chocolina ONLY—grants Gilfinder MAX + Item Collector + Item Scavenger MAX! Toggle Bargain Hunter ON to cut it to 30,000 gil.',
+      },
+      {
+        item: 'Delicate Ribbon & Durable Hermes Sandals (Postgame Special: 10,000 / 40,000 gil)',
+        verdict: 'Optional',
+        detail: 'Steppe-exclusive clear-data Special tab crafts: Delicate Ribbon (70 cap, 10,000 gil + Tear of Woe + Ribbon—there is no Durable Ribbon in FFXIII-2) and Durable Hermes Sandals (Auto-Haste, 40,000 gil + 2 Sunpetal + Trapezohedron + Hermes Sandals).',
+      },
+      {
         item: 'Wound Potions, Remedies & Phoenix Downs',
         verdict: 'Buy',
-        detail: 'Top up before the Sanctorium hunt and later four-weather superbosses.',
+        detail: 'Top up outside Tipur’s stairs before the Sanctorium hunt and later four-weather superbosses.',
       },
     ],
     skipList: [
-      'Generic stat accessories at Chocolina while camp treasures and Steppe hunt drops cover your accessory capacity.',
+      'Crafting Durable Collector Catalog or Durable Grimoire Hat at full price before Bargain Hunter (-25%) is active.',
+      'Generic stat accessories while camp treasures and Steppe hunt drops cover your capacity.',
     ],
-    shopTip: 'Equip Grimoire Hat on your party leader whenever you rely on quick item healing through heavy Wound or Fog pressure.',
+    shopTip: 'Return to this era on clear data with Bargain Hunter ON. If you need the base Collector Catalog, win the 600 m Dahaka Stakes race at Serendipity.',
   },
   {
     id: 'shop-serendipity',
@@ -363,12 +411,12 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
       {
         item: 'Rune Feather (Serah) & Sargatanas (Noel)',
         verdict: 'Buy',
-        detail: 'ATB Rate +30% weapons—clear upgrades over Faerie’s Bow and Rune Tooth once you hold their required materials.',
+        detail: 'ATB Rate +30%. Each costs 1,520 gil + 1 Abominable Wing + 3 Tears of Woe, not gil alone. Keep the +25% weapons until the ingredients drop.',
       },
       {
         item: 'Grade 2 monster materials (Slivers / Chips)',
         verdict: 'Buy',
-        detail: 'Great for finishing mid-tier milestones on your core COM, SEN, and MED monsters before the Tower summit.',
+        detail: 'Buy Power, Mana or Vitality Slivers and Chips (400 gil each) to finish the core pack’s mid-tier nodes. Potent Slivers and Chips are not part of this restock.',
       },
       {
         item: 'Raging Arc & Blazing Spirit',
@@ -379,7 +427,34 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
     skipList: [
       'Spreading monster materials across spare bench monsters instead of focusing on your active three-slot pack.',
     ],
-    shopTip: 'Make all deck and shopping adjustments inside the safe Alley alcove by Chocolina and Miss Horizon—enemies never spawn inside that pocket.',
+    shopTip: 'The safe Alley alcove by Miss Horizon is a good place to shop. In Academia 400 and 4XX AF, check Special for Guardian and Auric Amulets (2,200 gil each) and their Delicate versions (1,100 gil plus the base amulet and materials).',
+  },
+  {
+    id: 'shop-dying-world-700',
+    era: 'A Dying World 700 AF',
+    episodeLabel: 'Episode 5',
+    summary: 'Penultimate weapon tier (+35% ATB Rate & Chain Bonus Lv. 3) plus ailment-resist accessories before Gogmagog #3.',
+    buyList: [
+      {
+        item: 'Angel’s Bow (Serah) & Nomad’s Machete (Noel) — 2,280 gil + 3 Segmented Carapace each',
+        verdict: 'Optional',
+        detail: 'ATB Rate +35% global unlock. Great mid-to-late bump if you already hold Segmented Carapaces; otherwise hold components one era for +40% ATB in Academia 500 AF.',
+      },
+      {
+        item: 'Trollspike (Serah) & Shellbreaker (Noel) — 2,280 gil + 3 Mutant Extract each',
+        verdict: 'Optional',
+        detail: 'Chain Bonus Lv. 3 weapons if you prefer burst-chain output over ATB speed.',
+      },
+      {
+        item: 'Remedies, Painkillers, Mallets & Wound Potions',
+        verdict: 'Buy',
+        detail: 'Restock at the hidden Settlement alcove or Sandy Highlands Chocolina so Hellish Breath’s transferred debuffs and Wound damage cannot stall your healer.',
+      },
+    ],
+    skipList: [
+      'Buying Pain Dampener, White Cape, or Obsidian Choker (650 gil)—all three are free spheres along the A Dying World 700 AF story path.',
+    ],
+    shopTip: 'Reveal Chocolina with Moogle Hunt in the Settlement entry street north of the map, then top off again in the Sandy Highlands right before Gogmagog #3.',
   },
   {
     id: 'shop-academia-500',
@@ -390,7 +465,7 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
       {
         item: 'Eurytos’s Bow (Serah) & Orochi (Noel)',
         verdict: 'Buy',
-        detail: 'ATB Rate +40% premier shop weapons—top picks for late-game story gauntlets, medals, and superbosses once you have the materials.',
+        detail: 'ATB Rate +40%. Each costs 5,200 gil, 2 Starblossom Seeds and 2 Superconductors before discounts. These are the late-game shop picks for fast turns.',
       },
       {
         item: 'Grade 3–4 Power/Mana/Vitality materials (Orbs/Engines [Grade 3] & Essences/Boosters [Grade 4])',
@@ -398,9 +473,9 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         detail: 'Saves hours of farming when maxing Chichu, Cloudburst, Yakshini, or Green Chocobo. Grade 5 Potent Crystals and Potent Generators unlock globally across Chocolina shops ONLY on clear data after finishing the main story, while Power/Mana/Vitality Crystals and Potent Orbs/Essences remain monster-drop or chocobo-race rewards (never sold).',
       },
       {
-        item: 'Izanami & Vajradanda + Elemental Protection Stock',
+        item: 'Fatal Barb, Fragarach, Izanami & Vajradanda',
         verdict: 'Optional',
-        detail: 'Izanami and Vajradanda are strong pure-gil fallback weapons if you lack materials; elemental rings help on postgame hunts.',
+        detail: 'Fatal Barb and Fragarach grant Chain Bonus Lv. 4 and each cost 5,200 gil + 3 Spined Horns + 2 Superconductors. Izanami and Vajradanda are 12,000 gil each with no components. Delicate/Durable Fire, Ice, Lightning and Wind rings are also added to shared stock.'
       },
     ],
     skipList: [
@@ -434,7 +509,7 @@ export const MOG_ABILITY_MILESTONES: MogAbilityMilestone[] = [
     whenUnlocked: 'Episode 3B (first Serendipity visit)',
     era: 'Serendipity ??? AF',
     howToUnlock: 'Speak to the Chocobo Mystic in the lower-left chamber off Temptation Plaza and switch the skill ON in Fragment Skills.',
-    whatItEnables: 'Ensures Mog reliably retrieves hidden field items without missing and unlocks unique field-only monster crystals like Chichu (Archylte Steppe red flowers) and Silver Chocobo (Academia 4XX hologram).',
+    whatItEnables: 'Ensures Mog reliably retrieves hidden field items without missing and unlocks all 7 unique field-only monster crystals: Chichu (COM, Steppe red flowers), Nanochu (SYN, Clearwater Marshes island), Cactuarina (MED, New Bodhum 003 AF crater), Rangda (New Bodhum 003 AF pier), Leyak (SYN, Sunleth 300 AF Animal Trail Miniflans), Silver Chocobo (SEN, Academia 4XX hologram), and Cactuarama (MED, Dying World 700 AF Black Sands).',
   },
   {
     id: 'mog-advanced-hunt',

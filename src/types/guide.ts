@@ -8,6 +8,35 @@ export type ScopeTag =
 
 export type GuidePlatform = 'steam' | 'win-store' | 'ps3' | 'xbox';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus = 'permanent' | 'gate-seal' | 'clear-save' | 'revisit';
+
+export interface BossQuickCard {
+  weakness: string;
+  immuneAbsorb: string;
+  keyDropReward: string;
+  staggerTrigger: string;
+  killMoveWarning: string;
+  safe?: Partial<Record<'weakness' | 'immuneAbsorb' | 'keyDropReward' | 'staggerTrigger' | 'killMoveWarning', string>>;
+}
+
+export interface InlineShopUnlock {
+  milestoneId: string;
+  heading?: string;
+  note?: string;
+}
+
+interface RouteCutoff {
+  title: string;
+  recovery: RecoveryStatus;
+  pointOfNoReturn?: true;
+  /** Same-visit pickups documented in a later detour stop. */
+  includeStops?: readonly string[];
+  /** Outcomes at risk when leaving a choice or combat loop. */
+  replayChecks?: readonly string[];
+}
+
 export type ActiveView =
   | 'crux'
   | 'walkthrough'
@@ -36,14 +65,32 @@ export interface StoryEpisode {
 
 export type TimelineEpisodeId = 'ep-01' | 'ep-02' | 'ep-03a' | 'ep-03b' | 'ep-04' | 'ep-05' | 'ep-06' | 'ep-postgame';
 
-export type EraWalkthroughBlock =
+export type EraWalkthroughBlock = { cutoff?: RouteCutoff } & (
   | { kind: 'prose'; text: string; spoilerText?: string }
   | { kind: 'collect'; id: string; text: string }
-  | { kind: 'fight'; title: string; realTitle?: string; text: string; tactics: string[]; enemyIds?: string[] }
+  | {
+      kind: 'fight';
+      title: string;
+      realTitle?: string;
+      text: string;
+      tactics: string[];
+      enemyIds?: string[];
+      quickCard?: BossQuickCard;
+    }
   | { kind: 'sweep'; title: string; text: string; enemyIds: string[] }
-  | { kind: 'decision'; title: string; text: string; priority: 'missable' | 'replay' | 'route'; beforeIds?: string[]; rewardId?: string }
+  | {
+      kind: 'decision';
+      title: string;
+      text: string;
+      priority: 'missable' | 'replay' | 'route';
+      beforeIds?: string[];
+      rewardId?: string;
+      recovery?: RecoveryStatus;
+    }
   | { kind: 'setup'; title: string; text: string; tips: string[]; lookup?: { label: string; href: `https://${string}` } }
-  | { kind: 'route-link'; targetId: string; targetEpisodeId: TimelineEpisodeId; label: string };
+  | { kind: 'route-link'; targetId: string; targetEpisodeId: TimelineEpisodeId; label: string }
+  | { kind: 'shop'; shop: InlineShopUnlock }
+);
 
 export interface EraWalkthroughSection {
   id: string;

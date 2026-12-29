@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { BOSS_QUICK_CARDS } from './bossQuickCards';
 
 export const ROUTE_OPENING: EraWalkthroughSection[] = [
   {
@@ -23,7 +24,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
         kind: 'prose',
         text: 'If the game detects a compatible Final Fantasy XIII save, Eternal Crystal shows up in Serah’s starting inventory. This optional save bonus is not one of the 160 Fragments.',
       },
-      { kind: 'route-link', targetId: 'era-new-bodhum-003', targetEpisodeId: 'ep-01', label: 'Wake up in New Bodhum' },
+      { kind: 'route-link', cutoff: { title: 'Prologue → New Bodhum', recovery: 'gate-seal' }, targetId: 'era-new-bodhum-003', targetEpisodeId: 'ep-01', label: 'Wake up in New Bodhum' },
     ],
   },
   {
@@ -66,7 +67,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       },
       {
         kind: 'fight',
-        title: 'Gogmagog — first fight',
+        quickCard: BOSS_QUICK_CARDS.gogmagogFirst, title: 'Gogmagog — first fight',
         text: 'Gogmagog intercepts you on the slope after Maqui, before you reach the fallen meteorite. The two-character starting deck is all you need.',
         tactics: [
           'Begin with RAV/COM so Serah drives up the chain while Noel keeps it from draining. Once it staggers at 120%, switch straight to COM/COM to cash out the damage window.',
@@ -77,8 +78,9 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'frag-009', text: 'The first Gogmagog victory awards Gogmagog Fragment Alpha and 500 CP.' },
       {
         kind: 'prose',
-        text: 'Continue downhill after Noel. Open the 300 gil sphere on the ledge and the 2 Gysahl Greens just below it; keep the Greens for chocobo jumps later. Examine the meteorite at Meteorite Impact Site to end the night.',
+        text: 'Continue downhill after Noel. Open the 300 gil sphere on the ledge and the 2 Gysahl Greens just below it; keep the Greens for chocobo jumps later.',
       },
+      { kind: 'prose', cutoff: { title: 'End the first night at the meteorite', recovery: 'gate-seal' }, text: 'Examine the meteorite at Meteorite Impact Site to end the night. Finish your night Live Triggers first; the Leaving Seal can replay the opening.' },
       { kind: 'route-link', targetId: 'era-new-bodhum-battle-rhythm', targetEpisodeId: 'ep-01', label: 'Optional: work on the green-clock streak while these encounters are weak' },
     ],
   },
@@ -135,7 +137,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       { kind: 'sweep', title: 'First exposed Tidal Shallows', text: 'Walk around the exposed metal platforms on day two to meet Sarracenia. Land a green-clock hit if you can, then aim for stagger from RAV/COM. The toad and Exoray only appear on a later open-gate visit.', enemyIds: ['bestiary-059'] },
       {
         kind: 'fight',
-        title: 'Gogmagog — rematch',
+        quickCard: BOSS_QUICK_CARDS.gogmagogSecond, title: 'Gogmagog — rematch',
         text: 'On the way back to the gate, approach the same slope above Meteorite Impact Site where Gogmagog intercepted you last night.',
         tactics: [
           'Round 2 adds Causality Barrier, a non-stagger damage shield that blocks raw COM/COM chip damage. Open with RAV/COM to anchor the chain, alternate into RAV/RAV to push rapidly to 120% Stagger, then switch to COM/COM the moment stagger drops the shield.',
@@ -153,6 +155,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       { kind: 'route-link', targetId: 'era-new-bodhum-chocobo-miles', targetEpisodeId: 'ep-01', label: 'Optional: use the chocobo return to work toward Saddle Sore' },
       {
         kind: 'decision',
+        cutoff: { title: 'Leave New Bodhum 003 AF', recovery: 'revisit' },
         title: 'Take the first story gate',
         text: 'Return to the gold Time Gate beside the meteorite. Present the Giant’s Artefact and choose “I’m ready.” to leave or “Maybe we should wait.” if you still have something to do. Regular travel back to New Bodhum remains available afterward.',
         priority: 'route',

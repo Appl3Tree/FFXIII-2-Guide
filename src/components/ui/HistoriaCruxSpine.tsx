@@ -303,7 +303,7 @@ export function HistoriaCruxSpine({
           </div>
           <TemporalProgressBar
             percent={summary.overallPercent}
-            label="Overall FFXIII-2 100% completion"
+            label="Current playstyle completion"
             size="md"
           />
         </div>

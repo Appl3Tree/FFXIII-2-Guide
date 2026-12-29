@@ -16,11 +16,13 @@ import {
 import { STORY_EPISODES, WILD_ARTEFACTS } from '../../data/episodes';
 import { STEPPE_REWARD_ID } from '../../data/rewardChecks';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { TIPUR_CHOICE_ID, useCompanionPickups, useCompanionState } from '../../lib/companionStorage';
 import { redactSpoilers } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/timelineRoute';
 import type { ActiveView, GuidePlatform, StoryEpisode, TimelineEpisodeId } from '../../types/guide';
 import { EraHorizonBanner } from '../svg/EraHorizonBanner';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
+import { PlaystyleSelect } from '../ui/PlaystyleSelect';
 import { GameEmblem } from '../ui/GameEmblem';
 import {
   FragmentCrystalIcon,
@@ -100,7 +102,9 @@ export function HistoriaCruxHubView({
   onNavigateView,
   onJumpSteppeChoice,
 }: HistoriaCruxHubViewProps) {
-  const { state, isChecked, toggleChecked, updatePreferences } = useGuideProgress();
+  const { state, user, isChecked, toggleChecked, updatePreferences } = useGuideProgress();
+  const { playstyle, focusMode, currentLabel, nextCutoff } = useCompanionState();
+  const { checks: pickupChecks } = useCompanionPickups(user?.uid ?? null);
   const { activeEpisodeId, spoilerSafe, theme, routeBookmark, reviewedCutoffs } = state.preferences;
   const selectedPlatform: GuidePlatform = state.preferences.platform ?? 'steam';
   const [wildPanelOpen, setWildPanelOpen] = useState(false);
@@ -315,7 +319,7 @@ export function HistoriaCruxHubView({
             <div aria-hidden="true" className="crux-hud-line-left w-full" />
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
               <span>
-                Total Sync{' '}
+                Playstyle Sync{' '}
                 <strong className="tabular-nums text-[var(--text-primary)]">
                   {summary.overallDone}/{summary.overallTotal}
                 </strong>
@@ -417,6 +421,16 @@ export function HistoriaCruxHubView({
         {/* Open Borderless Main-Menu Title Emblem Lockup */}
         <GameEmblem />
 
+        <section aria-label="Playstyle and companion" className="crux-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+          <PlaystyleSelect playstyle={playstyle} />
+          {focusMode && currentLabel && (
+            <div className="space-y-1 text-xs text-[var(--text-secondary)]">
+              <p><strong>Last focused stop:</strong> {redactSpoilers(currentLabel, true)}</p>
+              {nextCutoff && <p><strong>Cutoff watch:</strong> {redactSpoilers(nextCutoff, true)}</p>}
+            </div>
+          )}
+        </section>
+
         {/* Floating Translucent Bevelled Active Historia Crux Era Strip */}
         <div className="crux-era-strip overflow-hidden">
           <EraHorizonBanner
@@ -505,7 +519,7 @@ export function HistoriaCruxHubView({
         {/* Floating Translucent Chamfered 6-Cell Completion Telemetry Strip */}
         <div
           role="region"
-          aria-label="Completion overview"
+          aria-label="Catalog totals (all playstyles)"
           className="crux-telemetry-strip overflow-hidden"
         >
           <div className="grid grid-cols-2 gap-px bg-[var(--border-crux-subtle)] sm:grid-cols-3 xl:grid-cols-6">
@@ -790,15 +804,16 @@ export function HistoriaCruxHubView({
               <div className="callout-gold space-y-1.5 px-3.5 py-2.5 text-xs leading-relaxed text-slate-800 dark:text-slate-200">
                 <p className="flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-wide text-amber-900 dark:text-amber-300">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Tipur&apos;s Sunny Live Trigger (Ep. 3B)
+                  Permanent — Gone Forever
                 </p>
                 <p>
-                  Every Fragment, Enemy Report, and Trophy can be recovered via Time Reversal —
-                  nothing locks 100% completion. Tipur&apos;s Sunny Archylte Steppe Live Trigger is
-                  the lone one-time conversation, setting his optional cosmetic cube (
-                  <em>Mog&apos;s Clock</em> vs. <em>Dragon Hide Backpack</em>). Save before speaking
-                  to Tipur.
+                  No Fragment, Enemy Report, or Trophy is permanently lost. Tipur&apos;s Sunny Live Trigger
+                  (Ep. 3B) is the one-time conversation for <em>Mog&apos;s Clock</em> or{' '}
+                  <em>Dragon Hide Backpack</em>. Save before speaking to Tipur.
                 </p>
+                {pickupChecks[TIPUR_CHOICE_ID] && !steppeRewardRecorded && (
+                  <p className="font-semibold">Choice confirmed on this device; record the cube after Faeryl.</p>
+                )}
               </div>
             </div>
 

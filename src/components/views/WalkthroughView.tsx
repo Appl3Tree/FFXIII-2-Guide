@@ -12,17 +12,36 @@ import {
   type SetStateAction,
 } from 'react';
 import {
+  AlertTriangle,
   ArrowDownRight,
   ArrowLeft,
   Bookmark,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Crosshair,
+  Sun,
+  SunMedium,
 } from 'lucide-react';
 import { HistoriaCruxGateIcon, MogClockDialIcon } from '../ui/GameIcons';
 import { STORY_EPISODES } from '../../data/episodes';
+import { ALL_STEP_IDS, PLAYSTYLE_META } from '../../data/progressIds';
 import { STEPPE_REWARD_ID } from '../../data/rewardChecks';
 import { loadEpisodeSections } from '../../data/walkthrough/loader';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import {
+  computeNextCutoffCallout,
+  getStopPlaystyleGoals,
+  indexPreCutoffGates,
+  type StopGoalCounts,
+} from '../../lib/companionRoute';
+import {
+  TIPUR_CHOICE_ID,
+  updateCompanion,
+  useCompanionPickups,
+  useCompanionState,
+} from '../../lib/companionStorage';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import {
   indexTimelineSections,
@@ -32,6 +51,8 @@ import {
 } from '../../lib/timelineRoute';
 import type { EraWalkthroughSection, TimelineEpisodeId } from '../../types/guide';
 import { EraHorizonBanner } from '../svg/EraHorizonBanner';
+import { RecoveryBadge } from '../ui/CompanionRoutePanels';
+import { PlaystyleSelect } from '../ui/PlaystyleSelect';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 import { TimelineStop } from '../ui/TimelineStop';
@@ -45,7 +66,7 @@ const CruxGraph = lazy(() =>
 const LABELS = () => import('../../lib/labels');
 
 const ACTION =
-  'inline-flex min-h-10 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-cyan-400 dark:hover:bg-[#1b153e]';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-[var(--bg-surface-tint)] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:border-cyan-400 dark:hover:bg-[#1b153e]';
 const OPTION_CLASS = 'bg-white text-slate-900 dark:bg-[#130f26] dark:text-slate-100';
 const EPISODES = STORY_EPISODES;
 
@@ -108,39 +129,25 @@ function EpisodeRail({
 
 const RouteLedger = memo(function RouteLedger({
   stops,
-  idsBySection,
-  checked,
+  goalsByStop,
   spoilerSafe,
   activeStopId,
   onSelectStop,
 }: {
   stops: EraWalkthroughSection[] | undefined;
-  idsBySection: ReadonlyMap<string, ReadonlySet<string>> | undefined;
-  checked: Readonly<Record<string, true>>;
+  goalsByStop: ReadonlyMap<string, StopGoalCounts>;
   spoilerSafe: boolean;
   activeStopId: string | undefined;
   onSelectStop: (section: EraWalkthroughSection) => void;
 }) {
-  const entries = useMemo(() => {
-    if (!stops) return [];
-    return stops.map((item) => {
-      const ids = idsBySection?.get(item.id);
-      let done = 0;
-      if (ids) {
-        for (const id of ids) {
-          if (Object.prototype.hasOwnProperty.call(checked, id)) done += 1;
-        }
-      }
-      return {
-        item,
-        title: titleOf(item, spoilerSafe),
-        done,
-        total: ids?.size ?? 0,
-      };
-    });
-  }, [stops, idsBySection, checked, spoilerSafe]);
+  const entries = useMemo(() => stops?.map((item) => ({
+    item,
+    title: titleOf(item, spoilerSafe),
+    done: goalsByStop.get(item.id)?.done ?? 0,
+    total: goalsByStop.get(item.id)?.total ?? 0,
+  })), [stops, goalsByStop, spoilerSafe]);
 
-  if (!stops) return null;
+  if (!entries) return null;
 
   return (
     <nav aria-label="Timeline stops" className="divide-y divide-[#ebe6f4] dark:divide-violet-300/10">
@@ -198,8 +205,19 @@ export function WalkthroughView({
   returnPoint,
   setReturnPoint,
 }: WalkthroughViewProps) {
-  const { state, isChecked, toggleChecked, setNote, getAuthGeneration, updatePreferences } =
-    useGuideProgress();
+  const {
+    state,
+    user,
+    isChecked,
+    toggleChecked,
+    setCheckedMany,
+    setNote,
+    getAuthGeneration,
+    updatePreferences,
+  } = useGuideProgress();
+  const { playstyle, focusMode } = useCompanionState();
+  const { checks: pickupChecks, setPickup } = useCompanionPickups(user?.uid ?? null);
+  const wakeLock = useWakeLock();
   const generation = getAuthGeneration();
   const writeNote = useCallback(
     (key: string, value: string) => setNote(key, value, generation),
@@ -219,6 +237,10 @@ export function WalkthroughView({
   const [graphMessage, setGraphMessage] = useState('');
   const [dockOpen, setDockOpen] = useState(false);
   const [activeArea, setActiveArea] = useState<string>();
+  const [focusSelection, setFocusSelection] = useState<{
+    episode: TimelineEpisodeId;
+    stopId: string;
+  }>();
   const heading = useRef<HTMLElement>(null);
   const routeContent = useRef<HTMLDivElement>(null);
   const dock = useRef<HTMLButtonElement>(null);
@@ -228,11 +250,18 @@ export function WalkthroughView({
   const targetEpisodeId = jumpRequest?.episodeId ?? activeEpisodeId;
   const route = loaded?.episode === activeEpisodeId ? loaded : undefined;
   const index = useMemo(() => route && indexTimelineSections(route.sections), [route]);
+  const cutoffGates = useMemo(
+    () => (route ? indexPreCutoffGates(route.sections, route.label, spoilerSafe) : undefined),
+    [route, spoilerSafe],
+  );
   const visibleStops = useMemo(() => {
     if (!route) return undefined;
     return scope === 'all'
       ? route.sections
-      : route.sections.filter((section) => Boolean(section.optional) === (scope === 'detours'));
+      : route.sections.filter((section) =>
+          Boolean(section.optional) === (scope === 'detours') ||
+          section.narrative.some((beat) => beat.cutoff?.pointOfNoReturn || beat.cutoff?.recovery === 'permanent'),
+        );
   }, [route, scope]);
   const episodeIndex = EPISODES.findIndex((entry) => entry.id === activeEpisodeId);
   const episode = EPISODES[episodeIndex]!;
@@ -284,8 +313,20 @@ export function WalkthroughView({
     setDockOpen(false);
     if (!route) return;
     const id = request.anchorId;
-    if (id && route && scope !== 'all' && !document.getElementById(id)) {
+    const anchorSection = id
+      ? route.sections.find(
+          (section) =>
+            section.id === id ||
+            id.startsWith(`${section.id}-beat-`) ||
+            id.startsWith(`${section.id}-pickup-`),
+        )
+      : undefined;
+    if (anchorSection && !visibleStops?.includes(anchorSection)) {
       setScope('all');
+      return;
+    }
+    if (anchorSection && focusMode && focusSelection?.stopId !== anchorSection.id) {
+      setFocusSelection({ episode: activeEpisodeId, stopId: anchorSection.id });
       return;
     }
     const frame = window.requestAnimationFrame(() => {
@@ -318,20 +359,22 @@ export function WalkthroughView({
     return () => window.cancelAnimationFrame(frame);
   }, [
     activeEpisodeId,
+    focusMode,
+    focusSelection?.stopId,
     index,
     jumpRequest,
     onJumpHandled,
     pendingJump,
     route,
-    scope,
     setReturnPoint,
     setScope,
     updatePreferences,
+    visibleStops,
   ]);
 
   useEffect(() => {
     const content = routeContent.current;
-    if (!route || !content) return;
+    if (!route || !content || focusMode) return;
     const stops = content.querySelectorAll('article[id]');
     const masthead =
       document.querySelector('[data-crux-sticky-nav]') ??
@@ -362,7 +405,7 @@ export function WalkthroughView({
       window.cancelAnimationFrame(frame);
       resize.disconnect();
     };
-  }, [route, scope]);
+  }, [route, scope, focusMode]);
 
   useEffect(() => {
     const rail = ledger.current;
@@ -374,42 +417,60 @@ export function WalkthroughView({
     else if (row.bottom > bounds.bottom) rail.scrollTop += row.bottom - bounds.bottom + 8;
   }, [activeArea]);
 
-  const { total, completed, rewards, collectedRewards } = useMemo(() => {
-    let t = 0;
-    let c = 0;
-    let r = 0;
-    let cr = 0;
-    for (const id of index?.firstTrackPlacement.keys() ?? []) {
-      const done = Object.prototype.hasOwnProperty.call(state.checked, id);
-      if (id.startsWith('adorn-')) {
-        r += 1;
-        if (done) cr += 1;
-      } else {
-        t += 1;
-        if (done) c += 1;
+  const { total, completed, goalsByStop } = useMemo(() => {
+    const byStop = new Map<string, StopGoalCounts>();
+    let total = 0;
+    let completed = 0;
+    if (route && index) {
+      for (const section of route.sections) {
+        const goals = getStopPlaystyleGoals(section, index.idsBySection.get(section.id)!, playstyle, selectedPlatform, state.checked, pickupChecks);
+        byStop.set(section.id, goals);
+        total += goals.total;
+        completed += goals.done;
       }
     }
-    return { total: t, completed: c, rewards: r, collectedRewards: cr };
-  }, [index, state.checked]);
+    return { total, completed, goalsByStop: byStop };
+  }, [route, index, playstyle, selectedPlatform, state.checked, pickupChecks]);
 
-  const activeSection =
-    visibleStops?.find((item) => item.id === activeArea) ?? visibleStops?.[0];
+  const nextUnchecked = visibleStops?.find((item) => !item.optional && goalsByStop.get(item.id)?.remaining.length)
+    ?? visibleStops?.find((item) => goalsByStop.get(item.id)?.remaining.length);
 
-  const nextUnchecked = useMemo(() => {
-    if (!visibleStops || !index) return undefined;
-    const isIncomplete = (item: EraWalkthroughSection) => {
-      const ids = index.idsBySection.get(item.id);
-      if (!ids) return false;
-      for (const id of ids) {
-        if (!Object.prototype.hasOwnProperty.call(state.checked, id)) return true;
-      }
-      return false;
-    };
-    return (
-      visibleStops.find((item) => !item.optional && isIncomplete(item)) ??
-      visibleStops.find(isIncomplete)
-    );
-  }, [visibleStops, index, state.checked]);
+  const focusedStop = useMemo(() => {
+    if (!visibleStops?.length) return undefined;
+    if (focusSelection?.episode === activeEpisodeId) {
+      const chosen = visibleStops.find((item) => item.id === focusSelection.stopId);
+      if (chosen) return chosen;
+    }
+    return nextUnchecked ?? visibleStops[0];
+  }, [visibleStops, focusSelection, activeEpisodeId, nextUnchecked]);
+
+  const activeSection = focusMode
+    ? focusedStop
+    : (visibleStops?.find((item) => item.id === activeArea) ?? visibleStops?.[0]);
+
+  const focusedIndex =
+    focusedStop && visibleStops
+      ? visibleStops.findIndex((item) => item.id === focusedStop.id)
+      : -1;
+
+  const focusedRemaining = focusedStop ? goalsByStop.get(focusedStop.id)?.remaining : undefined;
+  const focusedMilestones = focusedRemaining?.filter((id) => ALL_STEP_IDS.includes(id));
+  const needsIndividualChecks = focusedRemaining?.length !== focusedMilestones?.length;
+  const hasFollowingStop = focusedIndex + 1 < (visibleStops?.length ?? 0) || episodeIndex + 1 < EPISODES.length;
+  const noteCutoff = useMemo(
+    () => computeNextCutoffCallout(cutoffGates, visibleStops, activeSection?.id, playstyle, selectedPlatform, state.checked, pickupChecks),
+    [cutoffGates, visibleStops, activeSection?.id, playstyle, selectedPlatform, state.checked, pickupChecks],
+  );
+  const tipurPending = !isChecked(STEPPE_REWARD_ID) && !pickupChecks[TIPUR_CHOICE_ID];
+  const nextTitle = noteCutoff?.title ?? (tipurPending ? 'Tipur’s Sunny Live Trigger (Episode 3B)' : 'No unchecked cutoff ahead in this episode');
+
+  useEffect(() => {
+    if (!activeSection) return;
+    updateCompanion({
+      currentLabel: `${episode.episodeCode} · ${titleOf(activeSection, true)}`,
+      nextCutoff: redactSpoilers(nextTitle, true),
+    });
+  }, [activeSection, episode.episodeCode, nextTitle]);
 
   const navigate = useCallback(
     (next: TimelineEpisodeId, anchorId?: string, origin?: TimelinePosition) => {
@@ -497,10 +558,29 @@ export function WalkthroughView({
   const selectLedgerStop = useCallback(
     (item: EraWalkthroughSection) => {
       if (!item.optional) setReturnPoint(undefined);
+      if (focusMode) {
+        setFocusSelection({ episode: activeEpisodeId, stopId: item.id });
+      }
       navigate(activeEpisodeId, item.id);
     },
-    [activeEpisodeId, navigate, setReturnPoint],
+    [activeEpisodeId, focusMode, navigate, setReturnPoint],
   );
+
+  function advanceFocusStop(complete: boolean) {
+    if (!visibleStops || (complete && needsIndividualChecks)) return;
+    if (complete && focusedMilestones?.length) setCheckedMany(focusedMilestones, true);
+    setReturnPoint(undefined);
+    const next = visibleStops[focusedIndex + 1];
+    if (next) navigate(activeEpisodeId, next.id);
+    else if (episodeIndex + 1 < EPISODES.length) selectEpisode(EPISODES[episodeIndex + 1]!.id);
+  }
+
+  const toggleFocusMode = useCallback(() => {
+    if (!focusMode && activeSection) {
+      setFocusSelection({ episode: activeEpisodeId, stopId: activeSection.id });
+    }
+    updateCompanion({ focusMode: !focusMode });
+  }, [focusMode, activeSection, activeEpisodeId]);
 
   return (
     <div className="crux-timeline space-y-5 [&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+4rem)] xl:[&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+1rem)]">
@@ -558,8 +638,7 @@ export function WalkthroughView({
               <EpisodeRail current={activeEpisodeId} onSelect={selectEpisode} />
               <RouteLedger
                 stops={visibleStops}
-                idsBySection={index?.idsBySection}
-                checked={state.checked}
+                goalsByStop={goalsByStop}
                 spoilerSafe={spoilerSafe}
                 activeStopId={activeSection?.id}
                 onSelectStop={selectLedgerStop}
@@ -613,13 +692,8 @@ export function WalkthroughView({
                   <strong className="font-mono tabular-nums text-[var(--text-primary)]">
                     {completed}/{total}
                   </strong>{' '}
-                  route goals ({total ? Math.floor((completed / total) * 100) : 0}%)
-                  {rewards > 0 && (
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {' '}
-                      · Cosmetics {collectedRewards}/{rewards}
-                    </span>
-                  )}
+                  {PLAYSTYLE_META[playstyle].shortLabel} route checks
+                  {total > 0 && ` (${Math.floor((completed / total) * 100)}%)`}
                 </p>
 
                 <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 font-medium text-[var(--text-primary)]">
@@ -636,41 +710,119 @@ export function WalkthroughView({
               </div>
               <TemporalProgressBar
                 percent={total ? (completed / total) * 100 : 0}
-                label={`${episode.episodeCode} route completion`}
+                label={`${episode.episodeCode} ${PLAYSTYLE_META[playstyle].shortLabel} completion`}
                 size="sm"
               />
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {bookmark && (
+            {/* Companion Mode: Playstyle Selector + Focus Mode + Keep Screen Awake */}
+            <div className="space-y-3 border-t border-[var(--border-crux-subtle)] pt-3">
+              <PlaystyleSelect playstyle={playstyle} />
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  aria-pressed={focusMode}
+                  onClick={toggleFocusMode}
+                  className={`${ACTION} ${
+                    focusMode
+                      ? '!border-fuchsia-700 !bg-fuchsia-600/16 !text-fuchsia-950 dark:!border-cyan-400 dark:!bg-cyan-400/18 dark:!text-cyan-100'
+                      : ''
+                  }`}
+                >
+                  <Crosshair size={15} aria-hidden="true" />
+                  Focus / Current Step
+                </button>
+
+                <button
+                  type="button"
+                  aria-pressed={wakeLock.enabled}
+                  disabled={!wakeLock.supported}
+                  title={
+                    wakeLock.supported
+                      ? 'Prevent phone or tablet screen from sleeping while playing'
+                      : 'Screen Wake Lock is not supported in this browser'
+                  }
+                  onClick={() => wakeLock.setEnabled((prev) => !prev)}
+                  className={`${ACTION} disabled:cursor-not-allowed disabled:opacity-60 ${
+                    wakeLock.status === 'active'
+                      ? '!border-emerald-700 !bg-emerald-500/16 !text-emerald-950 dark:!border-emerald-400 dark:!text-emerald-200'
+                      : ''
+                  }`}
+                >
+                  {wakeLock.status === 'active' ? (
+                    <Sun size={15} aria-hidden="true" />
+                  ) : (
+                    <SunMedium size={15} aria-hidden="true" />
+                  )}
+                  Keep Screen Awake
+                </button>
+
+                {bookmark && (
+                  <button
+                    type="button"
+                    className={ACTION}
+                    onClick={() => {
+                      setReturnPoint(undefined);
+                      navigate(bookmark.episodeId, bookmark.anchorId);
+                    }}
+                  >
+                    <Bookmark size={15} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                    Resume bookmark
+                  </button>
+                )}
                 <button
                   type="button"
                   className={ACTION}
-                  onClick={() => {
-                    setReturnPoint(undefined);
-                    navigate(bookmark.episodeId, bookmark.anchorId);
-                  }}
+                  aria-expanded={graphOpen}
+                  aria-controls="crux-schematic"
+                  onClick={() => setGraphOpen((open) => !open)}
                 >
-                  <Bookmark size={15} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                  Resume bookmark
+                  <HistoriaCruxGateIcon size={15} /> Gate schematic
                 </button>
+                {activeEpisodeId === 'ep-03b' && (
+                  <button type="button" className={ACTION} onClick={showChoice}>
+                    {isChecked(STEPPE_REWARD_ID)
+                      ? 'One-time Steppe choice recorded'
+                      : 'One-time Steppe choice'}
+                  </button>
+                )}
+              </div>
+
+              {(!wakeLock.supported || wakeLock.enabled) && (
+                <p role="status" className="text-xs text-[var(--text-secondary)]">
+                  {!wakeLock.supported ? 'Screen wake lock is unavailable in this browser.'
+                    : wakeLock.status === 'active' ? 'The screen will stay awake while this tab is visible.'
+                    : wakeLock.status === 'error' ? 'Wake lock was declined. Turn it off and on to retry.'
+                    : 'Waiting for a screen wake lock.'}
+                </p>
               )}
-              <button
-                type="button"
-                className={ACTION}
-                aria-expanded={graphOpen}
-                aria-controls="crux-schematic"
-                onClick={() => setGraphOpen((open) => !open)}
-              >
-                <HistoriaCruxGateIcon size={15} /> Gate schematic
-              </button>
-              {activeEpisodeId === 'ep-03b' && (
-                <button type="button" className={ACTION} onClick={showChoice}>
-                  {isChecked(STEPPE_REWARD_ID)
-                    ? 'One-time Steppe choice recorded'
-                    : 'One-time Steppe choice'}
-                </button>
-              )}
+
+              <section aria-label="Next Missable Cutoff" className={`space-y-2 px-3.5 py-2.5 text-xs ${noteCutoff || tipurPending ? 'callout-gold' : 'callout-crystal'}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div aria-live="polite" className="min-w-0 space-y-1">
+                    <p className="crux-eyebrow flex items-center gap-1.5">
+                      {noteCutoff || tipurPending ? <AlertTriangle size={14} aria-hidden="true" /> : <CheckCircle2 size={14} aria-hidden="true" />}
+                      Next Missable Cutoff
+                    </p>
+                    <p className="font-semibold">{nextTitle}{noteCutoff && ` · ${noteCutoff.detail}`}</p>
+                    {(noteCutoff || tipurPending) && <RecoveryBadge status={noteCutoff?.recovery ?? 'permanent'} />}
+                  </div>
+                  {(noteCutoff || tipurPending) && (
+                    <button type="button" className={ACTION} onClick={() => {
+                      if (noteCutoff) navigate(noteCutoff.target.episodeId, noteCutoff.target.anchorId);
+                      else showChoice();
+                    }}>
+                      Jump to cutoff <ChevronRight size={14} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+                {tipurPending && noteCutoff && noteCutoff.recovery !== 'permanent' && (
+                  <button type="button" className="crux-inline-btn min-h-11 font-semibold text-rose-800 underline dark:text-rose-300" onClick={showChoice}>
+                    Permanent choice still unconfirmed: Tipur (Episode 3B)
+                  </button>
+                )}
+              </section>
             </div>
 
             <div id="crux-schematic" hidden={!graphOpen}>
@@ -747,10 +899,14 @@ export function WalkthroughView({
             </div>
           </header>
 
-          {route && index && visibleStops ? (
+          {route && index && cutoffGates && visibleStops ? (
             <div
               ref={routeContent}
-              className="ml-2.5 space-y-5 border-l-2 border-violet-600/45 pl-4 dark:border-cyan-400/35 sm:pl-6"
+              className={
+                focusMode
+                  ? 'space-y-4'
+                  : 'ml-2.5 space-y-5 border-l-2 border-violet-600/45 pl-4 dark:border-cyan-400/35 sm:pl-6'
+              }
             >
               {visibleStops.length === 0 && (
                 <p role="status" className="crux-panel p-4 text-sm">
@@ -764,25 +920,61 @@ export function WalkthroughView({
                   </button>
                 </p>
               )}
-              {visibleStops.map((item) => (
+              {focusMode && focusedStop && (
+                <p className="crux-eyebrow">Focus Mode · Step {focusedIndex + 1} of {visibleStops.length}</p>
+              )}
+              {(focusMode && focusedStop ? [focusedStop] : visibleStops).map((item) => (
                 <TimelineStop
                   key={item.id}
                   section={item}
                   active={activeSection?.id === item.id}
+                  focused={focusMode}
                   safe={spoilerSafe}
                   platform={selectedPlatform}
+                  playstyle={playstyle}
                   hideCompleted={hideCompleted}
                   label={route.label}
                   checked={state.checked}
-                  trackIds={index.idsBySection.get(item.id)!}
+                  pickupChecks={pickupChecks}
                   onCheck={toggleChecked}
+                  onCheckPickup={setPickup}
                   gateLinks={index.latestBeforeGate}
+                  cutoffGates={cutoffGates}
                   saved={routeBookmark === `${activeEpisodeId}:${item.id}`}
                   onSave={toggleBookmark}
                   onRouteLink={linkToStop}
                   onPrerequisite={jumpToPrerequisite}
                 />
               ))}
+              {focusMode && focusedStop && (
+                <nav aria-label="Focus mode step controls" className="crux-panel-strong sticky bottom-2 z-20 flex flex-wrap gap-2 px-3 py-2 text-xs shadow-lg">
+                  {needsIndividualChecks && (
+                    <p id="focus-checks-note" className="basis-full text-[var(--text-secondary)]">
+                      Check the items and outcomes you earned, or move on without marking them.
+                    </p>
+                  )}
+                  <button type="button" className={ACTION} disabled={focusedIndex <= 0} onClick={() => {
+                    const previous = visibleStops[focusedIndex - 1];
+                    if (previous) navigate(activeEpisodeId, previous.id);
+                  }}>
+                    ← Prev
+                  </button>
+                  {needsIndividualChecks && hasFollowingStop && (
+                    <button type="button" className={ACTION} onClick={() => advanceFocusStop(false)}>
+                      Next without marking →
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="crux-chamfer-cta inline-flex min-h-11 flex-1 items-center justify-center border border-fuchsia-900/50 bg-gradient-to-r from-fuchsia-800 via-violet-800 to-sky-800 px-4 py-2 text-center font-display text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none dark:border-cyan-300/60 dark:from-fuchsia-400 dark:via-violet-300 dark:to-cyan-300 dark:text-[#070614]"
+                    disabled={needsIndividualChecks || (!hasFollowingStop && !focusedMilestones?.length)}
+                    aria-describedby={needsIndividualChecks ? 'focus-checks-note' : undefined}
+                    onClick={() => advanceFocusStop(true)}
+                  >
+                    Complete Step &amp; Advance →
+                  </button>
+                </nav>
+              )}
             </div>
           ) : failed === activeEpisodeId ? (
             <div role="alert" className="crux-panel space-y-2 p-5">
@@ -846,8 +1038,7 @@ export function WalkthroughView({
           )}
           <RouteLedger
             stops={visibleStops}
-            idsBySection={index?.idsBySection}
-            checked={state.checked}
+            goalsByStop={goalsByStop}
             spoilerSafe={spoilerSafe}
             activeStopId={activeSection?.id}
             onSelectStop={selectLedgerStop}

@@ -57,6 +57,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     const era = clean(stop.era);
     const track = stop.narrative.map((beat, i) => {
       if (beat.kind === 'route-link') return clean(beat.label);
+      if (beat.kind === 'shop') return clean(beat.shop.heading ?? 'Chocolina shop stock and recommended buys');
       const direction = clean(beat.text);
       if (beat.kind === 'prose' || beat.kind === 'collect') return direction;
       const name = beat.kind === 'fight' && !spoilerSafe ? beat.realTitle ?? beat.title : clean(beat.title);

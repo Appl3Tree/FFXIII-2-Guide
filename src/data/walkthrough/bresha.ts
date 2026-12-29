@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { BOSS_QUICK_CARDS } from './bossQuickCards';
 
 export const ROUTE_BRESHA: EraWalkthroughSection[] = [
   {
@@ -19,6 +20,7 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
         ],
         enemyIds: ['bestiary-149'],
       },
+      { kind: 'shop', shop: { milestoneId: 'shop-bresha-005', note: 'The first shop is just beyond the holding-cell scenes, at the Excavation Site ramp.' } },
       { kind: 'collect', id: 'adorn-silver-gear', text: 'Check if the Paradox Alpha results awarded Silver Gear. If a prompt was missed, use Scars to replay this battle; it does not affect the story.' },
       { kind: 'collect', id: 'ach-time-traveler', text: 'Time Traveler unlocks after the arrival fight and its final Cinematic Action, before the detention sequence.' },
       {
@@ -111,6 +113,7 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
     narrative: [
       {
         kind: 'decision',
+        cutoff: { title: 'Control Device or full-power Atlas?', recovery: 'gate-seal' },
         title: 'Divert to the Control Device, not to Atlas',
         text: 'Use the north tunnel exit. When the hand strikes the path again, turn east to trigger the discussion. “What does Mog think?” is the funny answer, not a fighting commitment. Ignore the nearby marker at Atlas himself and follow the north marker into the tunnels to disable him. Facing him before using the device starts the full-strength Paradox fight (900% Stagger, massive offense, and broad physical/magic/elemental resistances); save that endgame challenge for a replay.',
         priority: 'route',
@@ -145,10 +148,10 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'frag-045', text: 'Completing the third Control Device Tile Trial awards Delicate Crystal (200 CP). The puzzle itself does not yet weaken Atlas.' },
       {
         kind: 'fight',
-        title: 'Atlas — weakened',
+        quickCard: BOSS_QUICK_CARDS.atlasWeakened, title: 'Atlas — weakened',
         text: 'Examine the Control Device a second time after the rift to activate it. After the scene confirms the hit, return past Chocolina to the east end of Echoes of the Past and approach the giant. Spend the rift CP and set the deck before entering that clearing.',
         tactics: [
-          'Weakened by the Control Device, Atlas keeps 156,000 HP but drops from full-strength 900% Stagger down to 200% Stagger, loses most of his Strength/Magic, and gains Fire and Ice weaknesses. Open in RAV/COM/RAV (or RAV/COM/SEN with Pulsework Knight if the punches sting), drive quickly to 200% Stagger, then burst with COM/COM and your strongest attacker.',
+          'Weakened by the Control Device, Atlas starts at 15,600 HP out of 156,000 and drops from full-strength 900% Stagger down to 200% Stagger, loses most of his Strength/Magic, and gains Fire and Ice weaknesses. Open in RAV/COM/RAV (or RAV/COM/SEN with Pulsework Knight if the punches sting), drive quickly to 200% Stagger, then burst with COM/COM and your strongest attacker.',
           'Guard his heavy punch combos with SEN/SEN/MED or SEN/SEN/SEN. His yell inflicts Curse—shift immediately to a Medic paradigm for Cait Sith’s Esuna (or use a Remedy) so you keep momentum, and use a Wound Potion if lost max HP makes regular healing fall short.',
           'After dropping his HP, follow four finishing prompts: right then Circle/B, then right followed by Cross/A three times. A perfect sequence gives the Fragment Crystal adornment, a Cinematic Bonus, not a collectible Fragment. Check this report for the weakened Atlas only.',
         ],
@@ -190,7 +193,7 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
       },
       { kind: 'route-link', targetId: 'era-bresha-005-vita-lyrica', targetEpisodeId: 'ep-03b', label: 'After learning Moogle Throw: open Morris’s locked passage and finish Vita Lyrica' },
       { kind: 'route-link', targetId: 'era-bresha-005-silver-petal', targetEpisodeId: 'ep-postgame', label: 'Later: return the Silver Petal to Jed' },
-      { kind: 'collect', id: 'ep02-st-03', text: 'Return to the gold gate in the southern Echoes of the Past cavern where you found the Rune Bracelet. Use the Reunion Artefact to open Sunleth Waterscape 300 AF. In the Historia Crux, choose Bresha Ruins 005 AF again without closing its gate; this route plays Yaschas first.' },
+      { kind: 'collect', cutoff: { title: 'Open the Sunleth Shining Gate', recovery: 'revisit' }, id: 'ep02-st-03', text: 'Return to the gold gate in the southern Echoes of the Past cavern where you found the Rune Bracelet. Use the Reunion Artefact to open Sunleth Waterscape 300 AF. In the Historia Crux, choose Bresha Ruins 005 AF again without closing its gate; this route plays Yaschas first.' },
       { kind: 'route-link', targetId: 'era-new-bodhum-003-af-graviton-core', targetEpisodeId: 'ep-02', label: 'First short return: use Moogle Hunt in New Bodhum’s Tidal Shallows' },
       {
         kind: 'fight',
@@ -210,11 +213,12 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
         kind: 'fight',
         title: 'Amanojaku and Notsugo — optional return encounter',
         text: 'Watch for these two spooks together on the way through the Echoes of the Past exterior or southwest tunnels after the same re-entry.',
-        tactics: ['Use fire on Amanojaku and ice on Notsugo. Concentrate both characters on one at a time; get rid of the support caster, Amanojaku, first. Only check each report after beating that foe.'],
+        tactics: ['Use fire on Amanojaku and ice on Notsugo. Concentrate both characters on one at a time; get rid of the support caster, Amanojaku, first. Only check each report after beating that foe. An Amanojaku crystal gives Enfire at Lv. 1, Enfrost at Lv. 2 and Enthunder at Lv. 20; raise one to Lv. 20 to infuse all three onto another Synergist.'],
         enemyIds: ['bestiary-037', 'bestiary-038'],
       },
       {
         kind: 'prose',
+        cutoff: { title: 'Leave Bresha Ruins for Yaschas Massif', recovery: 'revisit' },
         text: 'Use the Eclipse Artefact on the gold gate among the central pillars, near the Wild Artefact lesson. Select Yaschas Massif 010 AF. Do not close Bresha just to go back: Scars, found on the next leg, is for replaying the battles, not ordinary travel.',
       },
       { kind: 'route-link', targetId: 'era-yaschas-010', targetEpisodeId: 'ep-03a', label: 'Enter Yaschas Massif 010 AF' },
@@ -227,6 +231,7 @@ export const ROUTE_BRESHA: EraWalkthroughSection[] = [
       { kind: 'prose', text: 'On the first convenient trip to the Historia Crux after learning Moogle Hunt, select New Bodhum 003 AF without closing its gate. Follow the eastern spur of Winding Way into Tidal Shallows by the Meteorite Impact Site.' },
       { kind: 'collect', id: 'frag-118', text: 'Stand on the raised square metal platform at the west side of the shallows. Use Moogle Hunt and interact with Graviton Core Alpha for 500 CP. No Academy quest is required.' },
       { kind: 'sweep', title: 'New encounters in the reopened shallows', text: 'On foot, search the flooded paths south of the platform for Tabasco Toad and the north end for Exoray. Exoray can also appear in Beachfront. The first visit’s Sarracenia is a different report.', enemyIds: ['bestiary-026', 'bestiary-061'] },
+      { kind: 'setup', cutoff: { title: 'Leave the Tidal Shallows return', recovery: 'revisit' }, title: 'Improved Moogle Throw: Cactuarina and Rangda', text: 'On a later return, enable Mog’s Manifestation from the Serendipity Mystic; the ordinary throw alone does not find these crystals.', tips: ['Cactuarina (MED): at Meteorite Impact Site, aim into the shadow just north of the Time Gate, inside the crater. Re-aim if Mog brings back something else.', 'Rangda (SAB): stand at the end of the wooden pier by NORA House and throw east, straight out into the ocean. Neither crystal is a field battle or an Enemy Report.'] },
       { kind: 'route-link', targetId: 'era-bresha-005-after-atlas', targetEpisodeId: 'ep-02', label: 'Return to the two Bresha story gates' },
     ],
   },

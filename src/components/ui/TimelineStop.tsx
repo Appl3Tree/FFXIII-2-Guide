@@ -1,22 +1,43 @@
-import { memo, useLayoutEffect, useRef } from 'react';
+import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import {
   ArrowRight,
   Bookmark,
   CircleAlert,
   ListChecks,
+  Package,
 } from 'lucide-react';
 import {
   FragmentCrystalIcon,
   LibraReticleIcon,
   MogClockDialIcon,
 } from './GameIcons';
+import { isTrackableInPlaystyle } from '../../data/progressIds';
+import { STEPPE_REWARD_ID } from '../../data/rewardChecks';
+import {
+  evaluatePreCutoffGate,
+  getSectionPickups,
+  recoveryForTrackable,
+  type PreCutoffGateSpec,
+} from '../../lib/companionRoute';
+import { TIPUR_CHOICE_ID } from '../../lib/companionStorage';
 import { redactSpoilers } from '../../lib/spoiler';
 import {
   routeBeatId,
   routeItemId,
   type TimelinePosition,
 } from '../../lib/timelineRoute';
-import type { EraWalkthroughBlock, EraWalkthroughSection, GuidePlatform } from '../../types/guide';
+import type {
+  EraWalkthroughBlock,
+  EraWalkthroughSection,
+  GuidePlatform,
+  PlaystyleMode,
+} from '../../types/guide';
+import {
+  BossQuickCardPanel,
+  InlineShopPanel,
+  PreCutoffGate,
+  RecoveryBadge,
+} from './CompanionRoutePanels';
 import { CruxCheckbox } from './CruxCheckbox';
 import { SpoilerText } from './SpoilerText';
 import { WalkthroughDossier } from './WalkthroughDossier';
@@ -24,16 +45,20 @@ import { WalkthroughDossier } from './WalkthroughDossier';
 interface TimelineStopProps {
   section: EraWalkthroughSection;
   active: boolean;
+  focused?: boolean;
   safe: boolean;
   platform: GuidePlatform;
+  playstyle: PlaystyleMode;
   hideCompleted: boolean;
   label: (id: string, spoilerSafe: boolean) => string;
   checked: Readonly<Record<string, true>>;
-  trackIds: ReadonlySet<string>;
+  pickupChecks: Readonly<Record<string, true>>;
   onCheck: (id: string) => void;
+  onCheckPickup: (pickupId: string, done: boolean) => void;
   saved: boolean;
   onSave: (sectionId: string, saved: boolean) => void;
   gateLinks: ReadonlyMap<string, ReadonlyMap<string, TimelinePosition>>;
+  cutoffGates: ReadonlyMap<string, PreCutoffGateSpec>;
   onRouteLink: (position: TimelinePosition, from: string) => void;
   onPrerequisite: (position: TimelinePosition, from: string) => void;
 }
@@ -79,21 +104,28 @@ export const TimelineStop = memo(
   function TimelineStop({
     section,
     active,
+    focused = false,
     safe,
     platform,
+    playstyle,
     hideCompleted,
     label,
     checked: checkedState,
+    pickupChecks,
     onCheck,
+    onCheckPickup,
     saved,
     onSave,
     gateLinks,
+    cutoffGates,
     onRouteLink,
     onPrerequisite,
   }: TimelineStopProps) {
     const clean = (value: string) => redactSpoilers(value, safe);
     const isChecked = (id: string) => checkedState[id] === true;
+    const isPickupChecked = (id: string) => pickupChecks[id] === true;
     const focusReplacement = useRef<string>();
+    const sectionPickups = useMemo(() => getSectionPickups(section), [section]);
 
     useLayoutEffect(() => {
       if (!focusReplacement.current) return;
@@ -117,32 +149,42 @@ export const TimelineStop = memo(
       const descId = direction ? `${anchorId}-direction` : undefined;
       const title = label(id, safe);
       const actual = label(id, false);
+      const recovery = recoveryForTrackable(id);
+      const inPlaystyle = isTrackableInPlaystyle(id, playstyle, platform);
       const titleNode = (
         <div
-          className={`font-semibold ${
+          className={`flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold ${
             checked
               ? 'text-slate-500 dark:text-slate-400'
               : 'text-slate-950 dark:text-violet-50'
           }`}
         >
-          {title !== actual && (id.startsWith('bestiary-') || id.startsWith('adorn-')) ? (
-            <SpoilerText safe={title} real={actual} spoilerSafe={safe} />
-          ) : (
-            title
+          <span>
+            {title !== actual && (id.startsWith('bestiary-') || id.startsWith('adorn-')) ? (
+              <SpoilerText safe={title} real={actual} spoilerSafe={safe} />
+            ) : (
+              title
+            )}
+          </span>
+          {recovery && <RecoveryBadge status={recovery} />}
+          {!inPlaystyle && (
+            <span className="crux-stamp text-[10px] opacity-80">
+              {id === 'ach-master-of-time' ? 'PS3 only' : `Optional in ${playstyle === 'story' ? 'Story' : 'Platinum'}`}
+            </span>
           )}
           {checked &&
             (hideCompleted ? (
               <button
                 id={undoId}
                 type="button"
-                className="crux-inline-btn ml-2 px-1 text-xs font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300"
+                className="crux-inline-btn px-1 text-xs font-semibold text-emerald-800 underline underline-offset-4 dark:text-emerald-300"
                 aria-label={`Undo check for ${title}`}
                 onClick={toggle}
               >
                 Completed · Undo
               </button>
             ) : (
-              <span className="crux-stamp crux-stamp-emerald ml-2 text-[10px]">
+              <span className="crux-stamp crux-stamp-emerald text-[10px]">
                 Done
               </span>
             ))}
@@ -252,6 +294,7 @@ export const TimelineStop = memo(
                   clean(beat.title)
                 )}
               </h4>
+              {beat.quickCard && <BossQuickCardPanel card={beat.quickCard} safe={safe} />}
               <p className="text-[var(--text-primary)]">{clean(beat.text)}</p>
               <Lines lines={beat.tactics} clean={clean} />
               {beat.enemyIds?.length ? (
@@ -292,20 +335,50 @@ export const TimelineStop = memo(
           );
         case 'decision': {
           const tone = DECISIONS[beat.priority];
-          const unchecked = beat.beforeIds?.filter((id) => !isChecked(id));
+          const hasAutoGate = cutoffGates.has(beatId);
+          const unchecked = !hasAutoGate ? beat.beforeIds?.filter((id) => !isChecked(id)) : undefined;
           const links = gateLinks.get(beatId);
+          const decisionRecovery =
+            beat.recovery ??
+            beat.cutoff?.recovery ??
+            (beat.priority === 'missable'
+              ? 'permanent'
+              : beat.priority === 'replay'
+                ? 'gate-seal'
+                : undefined);
+          const isTipur = beat.priority === 'missable' && beat.rewardId === STEPPE_REWARD_ID;
+          const tipurConfirmed =
+            isTipur && (isChecked(STEPPE_REWARD_ID) || isPickupChecked(TIPUR_CHOICE_ID));
+
           return (
             <section className={`space-y-2 px-4 py-3.5 text-sm ${tone.calloutClass}`}>
-              <p>
+              <p className="flex flex-wrap items-center gap-1.5">
                 <span className={`${tone.stampClass} text-[10px]`}>
                   <CircleAlert size={12} aria-hidden="true" /> {tone.label}
                 </span>
+                {decisionRecovery && <RecoveryBadge status={decisionRecovery} />}
               </p>
               <h4 className="font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-lg">
                 {clean(beat.title)}
               </h4>
               <p className="text-slate-800 dark:text-slate-200">{clean(beat.text)}</p>
-              {beat.rewardId && (
+              {isTipur && (isChecked(STEPPE_REWARD_ID) ? (
+                <p className="font-semibold">Tipur’s cosmetic reward is recorded below.</p>
+              ) : (
+                <div className="flex items-center gap-2 rounded-[2px] border border-rose-700/35 bg-[var(--bg-surface)] px-2.5 py-1 dark:border-rose-400/35">
+                  <CruxCheckbox
+                    id={`check-${TIPUR_CHOICE_ID}`}
+                    checked={tipurConfirmed}
+                    onChange={() => onCheckPickup(TIPUR_CHOICE_ID, !tipurConfirmed)}
+                    ariaLabel="Confirm Tipur’s Sunny Live Trigger choice completed"
+                    accent="gold"
+                  />
+                  <label htmlFor={`check-${TIPUR_CHOICE_ID}`} className="cursor-pointer text-xs font-semibold">
+                    I chose a reward in Tipur’s Sunny Live Trigger.
+                  </label>
+                </div>
+              ))}
+              {beat.rewardId && !isTipur && (
                 <p className="font-semibold text-slate-900 dark:text-violet-100" aria-live="polite">
                   {isChecked(beat.rewardId)
                     ? 'Choice reward recorded'
@@ -344,6 +417,8 @@ export const TimelineStop = memo(
             </section>
           );
         }
+        case 'shop':
+          return <InlineShopPanel shop={beat.shop} safe={safe} />;
         case 'route-link':
           return (
             <button
@@ -359,16 +434,120 @@ export const TimelineStop = memo(
       }
     }
 
+    const routePickupsDone = sectionPickups.filter((item) => isPickupChecked(item.id)).length;
+    const showPickupsOpen =
+      playstyle === '100%' && routePickupsDone < sectionPickups.length;
+
     const route = (
       <div className="crux-reading space-y-3.5 text-[15px] leading-relaxed">
         {section.narrative.map((beat, index) => {
           const beatId = routeBeatId(section.id, index);
+          const gateSpec = cutoffGates.get(beatId);
+          const evaluatedGate = gateSpec
+            ? evaluatePreCutoffGate(
+                gateSpec,
+                playstyle,
+                platform,
+                checkedState,
+                pickupChecks,
+              )
+            : undefined;
           return (
-            <div key={beatId} id={beatId} className="crux-anchor">
+            <div key={beatId} id={beatId} className="crux-anchor space-y-3">
+              {evaluatedGate && (
+                <PreCutoffGate gate={evaluatedGate} onPrerequisite={onPrerequisite} />
+              )}
               {body(beat, beatId)}
             </div>
           );
         })}
+
+        {sectionPickups.length > 0 && (
+          <details
+            open={showPickupsOpen || undefined}
+            className="crux-panel px-3.5 text-sm"
+          >
+            <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-[var(--text-primary)]">
+              <Package
+                size={16}
+                className="mr-1.5 inline text-amber-700 dark:text-amber-300"
+                aria-hidden="true"
+              />
+              Route Pickups, Spheres &amp; Gate Seals{' '}
+              <span className="ml-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
+                [{routePickupsDone}/{sectionPickups.length}]
+              </span>
+              {playstyle === '100%' && (
+                <span className="crux-stamp crux-stamp-gold ml-2 text-[10px]">
+                  True 100% Gate
+                </span>
+              )}
+            </summary>
+            <div className="space-y-1.5 border-t border-[var(--border-crux-subtle)] pb-3.5 pt-3">
+              <p className="text-xs text-[var(--text-secondary)]">
+                Field pickups are saved on this device. Only check items you picked up in-game.
+              </p>
+              {sectionPickups.map((pickup) => {
+                const done = isPickupChecked(pickup.id);
+                const lockedNote =
+                  pickup.requiresId && !isChecked(pickup.requiresId)
+                    ? pickup.requiresId === 'skill-01'
+                      ? 'Requires Mog’s Manifestation (Serendipity)'
+                      : 'Requires Advanced Moogle Hunt (Ep. 5)'
+                    : undefined;
+                return (
+                  <div
+                    key={pickup.id}
+                    id={pickup.anchorId}
+                    className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-crux-subtle)] px-2.5 py-1.5 ${
+                      done
+                        ? 'bg-emerald-500/[0.07] dark:bg-emerald-400/[0.07]'
+                        : 'bg-[var(--bg-surface-tint)] dark:bg-[#0b091c]'
+                    }`}
+                  >
+                    {(!done || !hideCompleted) && (
+                      <CruxCheckbox
+                        id={`check-${pickup.anchorId}`}
+                        checked={done}
+                        onChange={() => onCheckPickup(pickup.id, !done)}
+                        ariaLabel={`Confirm route pickup ${clean(pickup.label)}`}
+                        accent="gold"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1 py-0.5">
+                      <div
+                        className={`flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold ${
+                          done
+                            ? 'text-slate-500 line-through dark:text-slate-400'
+                            : 'text-[var(--text-primary)]'
+                        }`}
+                      >
+                        <span>{clean(pickup.label)}</span>
+                        {lockedNote && (
+                          <span className="crux-stamp text-[10px] no-underline">
+                            {lockedNote}
+                          </span>
+                        )}
+                        {done && hideCompleted && (
+                          <button
+                            type="button"
+                            className="crux-inline-btn px-1 text-xs font-semibold text-emerald-800 no-underline underline-offset-4 dark:text-emerald-300"
+                            onClick={() => onCheckPickup(pickup.id, false)}
+                          >
+                            Completed · Undo
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        {clean(pickup.location)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        )}
       </div>
     );
 
@@ -417,7 +596,7 @@ export const TimelineStop = memo(
           </button>
         </header>
 
-        {section.optional ? (
+        {section.optional && !focused ? (
           <details className="space-y-3">
             <summary className="min-h-11 w-fit cursor-pointer py-2.5 text-sm font-semibold text-violet-900 dark:text-violet-200">
               Optional route:{' '}
@@ -434,25 +613,5 @@ export const TimelineStop = memo(
         )}
       </article>
     );
-  },
-  (previous, next) => {
-    for (const key in previous) {
-      const field = key as keyof TimelineStopProps;
-      if (field !== 'checked' && previous[field] !== next[field]) return false;
-    }
-    if (previous.checked === next.checked) return true;
-    for (const id of next.trackIds) {
-      if (previous.checked[id] !== next.checked[id]) return false;
-    }
-    for (const beat of next.section.narrative) {
-      if (beat.kind !== 'decision') continue;
-      if (beat.rewardId && previous.checked[beat.rewardId] !== next.checked[beat.rewardId]) {
-        return false;
-      }
-      for (const id of beat.beforeIds ?? []) {
-        if (previous.checked[id] !== next.checked[id]) return false;
-      }
-    }
-    return true;
   },
 );

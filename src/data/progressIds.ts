@@ -1,4 +1,6 @@
-import { REWARD_CHECKS } from './rewardChecks';
+import type { GuidePlatform, PlaystyleMode } from '../types/guide';
+import { REWARD_CHECKS, STEPPE_REWARD_ID } from './rewardChecks';
+import { ALL_ROUTE_PICKUP_IDS } from './routePickups';
 
 // Lightweight ID-only index for header progress telemetry & lean initial bundle splitting.
 export const ALL_STEP_IDS: string[] = ["ep01-st-01","ep01-st-02","ep01-st-03","ep02-st-01","ep02-st-02","ep02-st-03","ep03a-st-01","ep03a-st-02","ep03a-st-03","ep03b-st-01","ep03b-st-02","ep03b-st-03","ep04-st-01","ep04-st-02","ep04-st-03","ep05-st-01","ep05-st-02","ep05-st-03","ep06-st-01","ep06-st-02","eppg-st-01","eppg-st-02","eppg-st-03","eppg-st-04"];
@@ -12,6 +14,47 @@ export const SHARED_ACHIEVEMENT_IDS: string[] = ["ach-early-riser","ach-time-tra
 export const ALL_ACHIEVEMENT_IDS: string[] = ["ach-master-of-time","ach-early-riser","ach-time-traveler","ach-future-espier","ach-past-gazer","ach-threat-facer","ach-sooth-seeker","ach-promise-keeper","ach-trigger-finger","ach-anomalous","ach-epic-finisher","ach-saddle-sore","ach-serendipitous","ach-choco-boco-holic","ach-clock-stopper","ach-fragmented","ach-defragmented","ach-scarlet-medal","ach-cerulean-medal","ach-obsidian-medal","ach-staggering","ach-quick-draw","ach-wild-thing","ach-no-retreat","ach-strategist","ach-budding-hunter","ach-supreme-being","ach-big-game-hunter","ach-giants-fist","ach-beast-tamer","ach-fair-fighter","ach-chronosavior"];
 
 export const DLC_CLEAR_IDS = ['dlc-sazh', 'dlc-lightning', 'dlc-snow', 'dlc-omega', 'dlc-op132', 'dlc-nabaat', 'dlc-ultros', 'dlc-pupu', 'dlc-gilgamesh', 'dlc-valfodr'];
+
+export const STORY_STEP_IDS: readonly string[] = ALL_STEP_IDS.filter(
+  (id) => !id.startsWith('eppg-'),
+);
+
+export const STORY_MANDATORY_WILD_IDS: readonly string[] = [
+  'wild-01',
+  'wild-02',
+  'wild-03',
+  'wild-04',
+  'wild-05',
+  'wild-06',
+];
+
+export const ALL_REWARD_CHECK_IDS: readonly string[] = Object.keys(REWARD_CHECKS);
+
+export const PLAYSTYLE_META: Readonly<
+  Record<
+    PlaystyleMode,
+    { label: string; shortLabel: string; description: string }
+  >
+> = {
+  story: {
+    label: 'Story / Casual · Zero Missables',
+    shortLabel: 'Story / Casual',
+    description:
+      'Main storyline milestones (20) + key Wild Artefacts (6) + Tipur’s lone permanent cosmetic choice. Permanent missables and Points of No Return stay visible.',
+  },
+  platinum: {
+    label: 'Platinum / Trophies',
+    shortLabel: 'Platinum / Trophies',
+    description:
+      'All 160 Fragments, 10 Wild Artefacts, 9 Endings, 14 Skills, 212 Base Bestiary entries, 24 route milestones, and every platform Achievement/Trophy.',
+  },
+  '100%': {
+    label: 'True 100%',
+    shortLabel: 'True 100%',
+    description:
+      'Full Platinum/100% completion plus all 22 DLC Enemy Reports, 10 DLC clears, 27 Live Trigger & Cinematic adornments, and checkable route pickups.',
+  },
+};
 
 export const ALL_TRACKABLE_IDS_LIGHT: string[] = [
   ...ALL_STEP_IDS,
@@ -36,7 +79,7 @@ const CORE_100_TOTAL =
   BASE_BESTIARY_IDS_LIGHT.length +
   SHARED_ACHIEVEMENT_IDS.length;
 
-function countChecked(ids: string[], checked: Record<string, true>): number {
+function countChecked(ids: readonly string[], checked: Readonly<Record<string, true>>): number {
   let n = 0;
   for (const id of ids) {
     if (Object.prototype.hasOwnProperty.call(checked, id)) n += 1;
@@ -44,7 +87,132 @@ function countChecked(ids: string[], checked: Record<string, true>): number {
   return n;
 }
 
-export function getProgressSummary(checked: Record<string, true>) {
+export interface PlaystyleProgressSummary {
+  playstyle: PlaystyleMode;
+  done: number;
+  total: number;
+  percent: number;
+  pickupsDone: number;
+  pickupsTotal: number;
+  cosmeticsDone: number;
+  cosmeticsTotal: number;
+  dlcClearsDone: number;
+  dlcClearsTotal: number;
+}
+
+export function getPlaystyleProgressSummary(
+  checked: Readonly<Record<string, true>>,
+  playstyle: PlaystyleMode,
+  platform: GuidePlatform = 'steam',
+  companionPickups: Readonly<Record<string, true>> = {},
+  base = getProgressSummary(checked),
+): PlaystyleProgressSummary {
+  const pickupsDone = countChecked(ALL_ROUTE_PICKUP_IDS, companionPickups);
+  const pickupsTotal = ALL_ROUTE_PICKUP_IDS.length;
+  const cosmeticsDone = countChecked(ALL_REWARD_CHECK_IDS, checked);
+  const cosmeticsTotal = ALL_REWARD_CHECK_IDS.length;
+  const dlcClearsDone = countChecked(DLC_CLEAR_IDS, checked);
+  const dlcClearsTotal = DLC_CLEAR_IDS.length;
+
+  if (playstyle === 'story') {
+    const storyStepsDone = countChecked(STORY_STEP_IDS, checked);
+    const storyWildDone = countChecked(STORY_MANDATORY_WILD_IDS, checked);
+    const steppeDone = Object.prototype.hasOwnProperty.call(checked, STEPPE_REWARD_ID) ? 1 : 0;
+    const done = storyStepsDone + storyWildDone + steppeDone;
+    const total = STORY_STEP_IDS.length + STORY_MANDATORY_WILD_IDS.length + 1;
+    return {
+      playstyle,
+      done,
+      total,
+      percent: total > 0 ? (done / total) * 100 : 0,
+      pickupsDone,
+      pickupsTotal,
+      cosmeticsDone: steppeDone,
+      cosmeticsTotal: 1,
+      dlcClearsDone: 0,
+      dlcClearsTotal: 0,
+    };
+  }
+
+  const platBonusTotal = platform === 'ps3' ? 1 : 0;
+  const platBonusDone =
+    platform === 'ps3' && Object.prototype.hasOwnProperty.call(checked, 'ach-master-of-time')
+      ? 1
+      : 0;
+
+  if (playstyle === 'platinum') {
+    const done = base.overallDone + platBonusDone;
+    const total = base.overallTotal + platBonusTotal;
+    return {
+      playstyle,
+      done,
+      total,
+      percent: total > 0 ? (done / total) * 100 : 0,
+      pickupsDone,
+      pickupsTotal,
+      cosmeticsDone,
+      cosmeticsTotal,
+      dlcClearsDone: 0,
+      dlcClearsTotal: 0,
+    };
+  }
+
+  // True 100%: Core + PS3 platinum (on PS3) + DLC Bestiary (22) + DLC Clears (10) + Cosmetics (27) + Route Pickups
+  const done =
+    base.overallDone +
+    platBonusDone +
+    base.bestiaryDlcDone +
+    dlcClearsDone +
+    cosmeticsDone +
+    pickupsDone;
+  const total =
+    base.overallTotal +
+    platBonusTotal +
+    base.bestiaryDlcTotal +
+    dlcClearsTotal +
+    cosmeticsTotal +
+    pickupsTotal;
+
+  return {
+    playstyle,
+    done,
+    total,
+    percent: total > 0 ? (done / total) * 100 : 0,
+    pickupsDone,
+    pickupsTotal,
+    cosmeticsDone,
+    cosmeticsTotal,
+    dlcClearsDone,
+    dlcClearsTotal,
+  };
+}
+
+const STORY_INCLUDED_BY_ID: Readonly<Record<string, true>> = Object.fromEntries(
+  [...STORY_STEP_IDS, ...STORY_MANDATORY_WILD_IDS, STEPPE_REWARD_ID].map((id) => [id, true]),
+);
+
+const PLATINUM_EXCLUDED_BY_ID: Readonly<Record<string, true>> = Object.fromEntries(
+  [...DLC_BESTIARY_IDS_LIGHT, ...DLC_CLEAR_IDS, ...ALL_REWARD_CHECK_IDS].map((id) => [id, true]),
+);
+
+export function isTrackableInPlaystyle(
+  id: string,
+  playstyle: PlaystyleMode,
+  platform: GuidePlatform = 'steam',
+): boolean {
+  if (playstyle === 'story') {
+    return STORY_INCLUDED_BY_ID[id] === true;
+  }
+  if (playstyle === 'platinum') {
+    if (id === 'ach-master-of-time') return platform === 'ps3';
+    if (id.startsWith('pickup-')) return false;
+    return PLATINUM_EXCLUDED_BY_ID[id] !== true;
+  }
+  if (id === 'ach-master-of-time') return platform === 'ps3';
+  return true;
+}
+
+export function getProgressSummary(checked: Readonly<Record<string, true>>) {
   const stepsDone = countChecked(ALL_STEP_IDS, checked);
   const fragmentsDone = countChecked(ALL_FRAGMENT_IDS, checked);
   const wildDone = countChecked(ALL_WILD_IDS, checked);

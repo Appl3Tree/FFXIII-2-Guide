@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { BOSS_QUICK_CARDS } from './bossQuickCards';
 
 export const ROUTE_ECHOES: EraWalkthroughSection[] = [
   {
@@ -8,6 +9,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
     era: 'Yaschas Massif — 010 AF',
     title: 'Through the eclipse to the research camp',
     narrative: [
+      { kind: 'shop', shop: { milestoneId: 'shop-yaschas-010', note: 'Chocolina is at the lit exit on the north side of The Pass of Paddra.' } },
       { kind: 'collect', id: 'ach-future-espier', text: 'Future Espier unlocks on your first arrival in Yaschas Massif 010 AF through the Eclipse Gate.' },
       {
         kind: 'prose',
@@ -35,7 +37,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       },
       {
         kind: 'fight',
-        title: 'Aloeidai',
+        quickCard: BOSS_QUICK_CARDS.aloeidai, title: 'Aloeidai',
         text: 'Come back to the barrier near Chocolina at the north end of the Pass. Speaking to the researcher immediately left of the shop starts the fight. Set RAV/COM/MED, COM/COM/RAV and SEN/SEN/MED first; swap the monster to a Sentinel for a triple guard only if you have one slotted.',
         tactics: [
           'Aloeidai opens with party-wide Deprotect and Deshell and is immune to Poison, Deprotect, and Deshell—if you bring a Saboteur, use Debrave, Defaith, or Slow instead. Clear the opening debuffs with Cait Sith’s Esuna and build swiftly to its low 150% Stagger with RAV/COM/RAV or RAV/COM/MED. After the first stagger ends, Causality Barrier blocks chip damage until a second stagger shatters the shield.',
@@ -74,7 +76,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
         kind: 'prose',
         text: 'Before moving on to Oerba, reselect Yaschas Massif 010 AF without closing it. Take a yellow chocobo into the Pass and run-jump from the east onto the high ledge at the north edge of the searchlight basin, near Chocolina’s first position. Open the cube for the Fruit of Fenrir and keep it for Bridget in 01X AF; the other sphere on the ledge holds a Unicorn Horn. Leave via the Historia Crux when ready.',
       },
-      { kind: 'route-link', targetId: 'era-oerba-200', targetEpisodeId: 'ep-03a', label: 'Continue through the Hollow Gate to Oerba' },
+      { kind: 'route-link', cutoff: { title: 'Leave Yaschas Massif 010 AF for Oerba', recovery: 'revisit' }, targetId: 'era-oerba-200', targetEpisodeId: 'ep-03a', label: 'Continue through the Hollow Gate to Oerba' },
     ],
   },
   {
@@ -84,6 +86,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
     era: 'Oerba — 200 AF',
     title: 'Three rifts and the schoolhouse roof',
     narrative: [
+      { kind: 'shop', shop: { milestoneId: 'shop-oerba-200', note: 'In Village Proper, loot the free stat accessories before paying for upgrades.' } },
       { kind: 'collect', id: 'frag-103', text: 'At the arrival gate in The Ashensand, turn back to its southeast side and use Moogle Hunt. Open the revealed sphere for Giant Egg (300 CP) before crossing the first gap.' },
       { kind: 'sweep', title: 'Frag Leech along The Ashensand', text: 'Take a field encounter on the approach to the first gap, or look for Frag Leech on the beach below the wide village stairs before the schoolhouse.', enemyIds: ['bestiary-140'] },
       {
@@ -160,7 +163,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'adorn-yellow-propeller', text: 'Mark Yellow Propeller if the gate sequence awarded it after both comedic replies. Check Adornments to confirm.' },
       { kind: 'collect', id: 'frag-120', text: 'Before moving on, choose Oerba 200 AF again if the gate put you in the Crux. Mount a yellow chocobo near the village tree. Run up the sand bank against the low stone wall southeast of the tree and hold Jump to glide onto the low roof beside Chocolina. Dismount and use Moogle Hunt where Mog reacts for Graviton Core Gamma (500 CP).' },
       { kind: 'route-link', targetId: 'era-oerba-200-wild-return', targetEpisodeId: 'ep-03b', label: 'Later, after Moogle Throw: return for the ledge Wild Artefact' },
-      { kind: 'route-link', targetId: 'era-yaschas-01x', targetEpisodeId: 'ep-03a', label: 'Visit Yaschas Massif 01X AF' },
+      { kind: 'route-link', cutoff: { title: 'Leave Oerba 200 AF', recovery: 'revisit' }, targetId: 'era-yaschas-01x', targetEpisodeId: 'ep-03a', label: 'Visit Yaschas Massif 01X AF' },
     ],
   },
   {
@@ -231,6 +234,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       },
       {
         kind: 'decision',
+        cutoff: { title: 'Leave Yaschas Massif 01X AF', recovery: 'revisit' },
         title: 'Use the south gate, not the blue gate',
         text: 'The western blue crystal gate spends a Wild Artefact on Augusta Tower 300 AF, a branch needed later. Open it now if you like, or keep a spare until the Tower detour in Episode 4. For the current story go to the gold gate at the far south dead end, below the bridge, and answer “Yes”. Your Mysterious Artefact becomes the Illusionary Artefact and opens the route.',
         priority: 'route',
@@ -258,6 +262,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       },
       {
         kind: 'prose',
+        cutoff: { title: 'Leave the first throne visit', recovery: 'gate-seal' },
         text: 'Examine the spacetime distortion to the east and choose Yes to go back to the regular Historia Crux. The first Void visit is not a permanent node. Continue at Sunleth Waterscape 300 AF if you opened it in Bresha; if not, the Reunion Artefact goes in the gold gate in Bresha 005 AF’s southern tunnel cavern.',
       },
       { kind: 'route-link', targetId: 'era-sunleth-300-first', targetEpisodeId: 'ep-03b', label: 'Start the Sunleth branch and learn Moogle Throw' },

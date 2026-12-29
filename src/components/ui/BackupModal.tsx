@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Download, RotateCcw, Upload } from 'lucide-react';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { clearCompanionPickups } from '../../lib/companionStorage';
 import { MAX_IMPORT_BYTES } from '../../lib/storage';
 import { ModalShell } from './ModalShell';
 
@@ -101,7 +102,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       const itemsLabel = res.checkedCount === 1 ? 'item' : 'items';
       const notesLabel = res.notesCount === 1 ? 'note' : 'notes';
       setStatusMsg(
-        `Restored ${res.checkedCount} completed ${itemsLabel} and ${res.notesCount} ${notesLabel}.`,
+        `Restored ${res.checkedCount} completed ${itemsLabel} and ${res.notesCount} ${notesLabel}. Device-only pickup checks are unchanged.`,
       );
     } catch (err) {
       if (gen !== importGenRef.current) return;
@@ -117,6 +118,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     setResetGeneration(undefined);
     try {
       resetProgress(resetGeneration);
+      clearCompanionPickups(user?.uid ?? null);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'No progress was cleared.');
       setStatusMsg(null);

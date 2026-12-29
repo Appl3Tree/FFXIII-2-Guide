@@ -56,6 +56,7 @@ export const ROUTE_ERAS_EAST: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'wild-10', text: 'Examine the Wild Artefact that appears where Lex stood. The Iridium Ring hand-in makes it appear; it does not put the artefact straight into your inventory.' },
       {
         kind: 'decision',
+        cutoff: { title: 'Open the next Crystal Gate', recovery: 'revisit' },
         title: 'Open the Yaschas Massif 110 AF gate when you have a spare artefact',
         text: 'The blue gate is in the small northeast clearing of Echoes of the Past, on the branch northwest of the old Atlas battlefield that was blocked in 005 AF. Pick up the Unicorn Horn east of it. You can spend any Wild Artefact here to open Yaschas Massif 110 AF now, or save it for a still-unopened story gate and open 110 AF when you return for Ronan’s Old Device.',
         priority: 'route',

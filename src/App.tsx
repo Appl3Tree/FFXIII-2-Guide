@@ -23,10 +23,11 @@ import type {
   WalkthroughJump,
 } from './components/views/WalkthroughView';
 import { STORY_EPISODES } from './data/episodes';
-import { getProgressSummary } from './data/progressIds';
+import { getPlaystyleProgressSummary, getProgressSummary } from './data/progressIds';
 import { STEPPE_REWARD_ID } from './data/rewardChecks';
 import { loadEpisodeSections } from './data/walkthrough/loader';
 import { useGuideProgress } from './hooks/useGuideProgress';
+import { useCompanionPickups, usePlaystyle } from './lib/companionStorage';
 import { routeBeatId } from './lib/timelineRoute';
 import type {
   ActiveView,
@@ -160,11 +161,17 @@ export function App() {
   const nonceRef = useRef(0);
   const navGenRef = useRef(0);
 
-  const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
   const spoilerSafe = state.preferences.spoilerSafe;
   const theme = state.preferences.theme;
   const activeEpisodeId = state.preferences.activeEpisodeId;
   const selectedPlatform: GuidePlatform = state.preferences.platform ?? 'steam';
+  const playstyle = usePlaystyle();
+  const { checks: pickupChecks } = useCompanionPickups(user?.uid ?? null);
+  const summary = useMemo(() => {
+    const catalog = getProgressSummary(state.checked);
+    const { done, total, percent } = getPlaystyleProgressSummary(state.checked, playstyle, selectedPlatform, pickupChecks, catalog);
+    return { ...catalog, overallDone: done, overallTotal: total, overallPercent: percent };
+  }, [state.checked, playstyle, selectedPlatform, pickupChecks]);
   const activeEpisodeCode = useMemo(
     () => STORY_EPISODES.find((ep) => ep.id === activeEpisodeId)?.episodeCode ?? 'Episode 1',
     [activeEpisodeId],

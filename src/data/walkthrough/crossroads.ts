@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { BOSS_QUICK_CARDS } from './bossQuickCards';
 
 export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
   {
@@ -10,11 +11,12 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
     narrative: [
       { kind: 'prose', text: 'Take the Reunion Artefact to the Shining Gate in the southern Echoes of the Past tunnels of Bresha Ruins 005 AF, then select Sunleth Waterscape 300 AF. The already-used arrival gate, with red-orange sparks, is a Scorched Gate for returning to the Historia Crux. A yellow-gold Shining Gate needs its own named Artefact; a blue Crystal Gate spends one interchangeable Wild Artefact.' },
       { kind: 'collect', id: 'ach-past-gazer', text: 'Past Gazer unlocks as the opening scenes start the Sunleth Waterscape branch.' },
+      { kind: 'shop', shop: { milestoneId: 'shop-yaschas-010', note: 'Sunleth 300 AF: Oannes drops two Moistened Scales per successful drop. Get four total for both weapons. Frost, Spark and Zephyr Rings enter shared stock; return to the local Special tab later for Blaze, Icicle, Fulmen and Gale Rings.' } },
       { kind: 'setup', title: 'Build a deck before following Serah', text: 'You control Noel on the Lush Woodland Path after the opening. Spend CP and set the pack now, before the Assembly Area cutscene.', tips: [
         'Use the Cait Sith from Bresha as your MED and a trained Pulsework Knight or other SEN if you caught one. A COM such as the tutorial Hoplite supplies the third slot for damage; RAV/RAV/COM builds chain and COM/COM/COM spends it.',
         'RAV/COM/MED sustains the party; SEN/SEN with your SEN monster is the hard guard. Without a SEN monster, use SEN/SEN/MED. Carry Antidotes if your Medic has not learned Esuna, and Wound Potions for reduced maximum HP.',
       ] },
-      { kind: 'fight', title: 'First giant flan battle', realTitle: 'Royal Ripeness', text: 'Follow Serah from the Lush Woodland Path through Forest Crossroads to the Assembly Area waypoint. Snow fights as a guest, not as a Paradigm Pack slot.', enemyIds: ['bestiary-082'], tactics: [
+      { kind: 'fight', quickCard: BOSS_QUICK_CARDS.royalFirst, title: 'First giant flan battle', realTitle: 'Royal Ripeness', text: 'Follow Serah from the Lush Woodland Path through Forest Crossroads to the Assembly Area waypoint. Snow fights as a guest, not as a Paradigm Pack slot.', enemyIds: ['bestiary-082'], tactics: [
         'This standard form has 102,160 HP, is weak to Wind, absorbs Fire, and accepts Deprotect and Deshell. Clear its opening party Poison with Esuna or Antidotes, weave Aero spells with a Commando stabilizing the chain so the small flans’ healing cannot undo your work, and drive to 200% Stagger.',
         'The mid-battle Square (PS3) / X (Xbox) prompt grants Protect. Watch for the flan raising both arms high—that is the telegraph for its heavy slam, so shift immediately to SEN/SEN/SEN (or SEN/SEN/MED without a Sentinel monster) and mend Wound damage before max HP drops too low.',
         'For Crystal Heart, follow the finishing prompts: left stick up, Square, mash Square, mash Circle, left stick right (Xbox: up, X, mash X, mash B, right). The bonus is one of the five for Trigger Finger; the fight itself has no Fragment reward.',
@@ -23,6 +25,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'decision', title: 'Answer the first Sunleth Live Trigger', priority: 'replay', text: 'In the scene after the first fight, choose “Let’s defeat the flan!” for one of the reward responses. On the Overgrown Forest leg choose “Feel like a song?” as well for Pumpkin Head; answering both with at least one normal answer yields Blue Flower. These are optional adornments, not Fragments.' },
       { kind: 'prose', text: 'At Base of the Crystal, speak to Snow for the map. Leave the Shining Gate at the northwest end alone for now. Take the west path south, open the 625 gil sphere, then stop before the Undergrown Path vine.' },
       { kind: 'sweep', title: 'Before the vine at Base of the Crystal', text: 'After the first flan fight, take field packs around the 625 gil sphere for Ceratosaur, Flanbanero, Flandit and Oannes. Then swing across the vine.', enemyIds: ['bestiary-023', 'bestiary-071', 'bestiary-074', 'bestiary-099'] },
+      { kind: 'setup', title: 'Infusion donors to pick up along this route', text: 'When backtracking to Bresha 005 AF after Atlas, tame an Amanojaku (SYN) if you want one donor for Enfire, Enfrost and Enthunder; Lv. 20 covers all three.', tips: ['On the Steppe return, set Rainy and look around the Clearwater Marshes pools for Caterchipillar (MED). At Lv. 33 it is the only natural source of the infusible Resist Elements +30% passive. Leave Battlemania off for ordinary encounters.'] },
       { kind: 'decision', title: 'Pass the main flan marker without touching it', priority: 'route', text: 'As you pass the Assembly Area after the vine, keep to the outside of the clearing. The marker still points at the full-power flan; engaging would start a much harder fight, not the weakened story battle. Stay on the path south to Forest Crossroads. Both the White Hole Gem and Black Hole Gem are needed first.' },
       { kind: 'prose', text: 'At Forest Crossroads, leave the northwest Shining Gate for later. Take the southwest fork and jump the tree stumps to start the Animal Trail ride. If you went southeast to Chocolina on Lush Woodland Path first, return to this fork for the ride.' },
       { kind: 'setup', title: 'Aim Mog before the beast moves again', text: 'The ride teaches Moogle Throw. Hold L1 (PS3) / LB (Xbox), aim the arc, then press R1 / RB. Put the end of the arc just past a floating target so the throw passes close to it.', tips: [
@@ -36,7 +39,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'fight', title: 'Miniflan guarding the Combat Artefact', text: 'Walk up to the group of five Miniflan on solid ground at the end of the Isle of Arboreal Embrace path. Prepare before stepping into the group.', enemyIds: ['bestiary-076'], tactics: [
         'Use COM/COM with your damage monster against one at a time, or build quick staggers with Wind spells. Avoid Fire on the local flans if their Enemy Intel shows absorption.',
       ] },
-      { kind: 'decision', title: 'Open the Bow Isle gate to the story Coliseum', priority: 'route', beforeIds: ['wild-02'], text: 'Take the Combat Artefact from the victory and retrace Bumpy Bough to Bow Isle. Before taking the Shining Gate, check the Wild Artefact you could pick up from the Animal Trail ride. If you missed it, you can ride the beast again. Select the newly opened story Coliseum, not the separate DLC arena.' },
+      { kind: 'decision', cutoff: { title: 'Leave Bow Isle for the story Coliseum', recovery: 'revisit' }, title: 'Open the Bow Isle gate to the story Coliseum', priority: 'route', beforeIds: ['wild-02'], text: 'Take the Combat Artefact from the victory and retrace Bumpy Bough to Bow Isle. Before taking the Shining Gate, check the Wild Artefact you could pick up from the Animal Trail ride. If you missed it, you can ride the beast again. Select the newly opened story Coliseum, not the separate DLC arena.' },
       { kind: 'route-link', targetId: 'era-coliseum-story', targetEpisodeId: 'ep-03b', label: 'Coliseum: meet the Arbiter' },
     ],
   },
@@ -50,7 +53,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'prose', text: 'Head down the steps from the arrival gate and walk into the middle of the arena. This audience has no battle; there is no need to unlock or clear downloadable fights.' },
       { kind: 'collect', id: 'frag-003', text: 'Approach the Arbiter of Time in the center. The end of the scene awards White Hole Gem, the Coliseum half of the story requirement.' },
       { kind: 'prose', text: 'Throw Mog beyond the arena edge at the five floating spheres from west around to northeast: Potent Chips, Power Chips, Power Slivers, Power Droplets and Power Bolts. On the way out, use Moogle Hunt beside the gate at the top of the steps and open the sphere for the Map of the Coliseum.' },
-      { kind: 'prose', text: 'Return to the Historia Crux and select Sunleth Waterscape 300 AF. The other story gate is at Base of the Crystal and takes the Thundering Artefact.' },
+      { kind: 'prose', cutoff: { title: 'Leave the story Coliseum', recovery: 'revisit' }, text: 'Return to the Historia Crux and select Sunleth Waterscape 300 AF. The other story gate is at Base of the Crystal and takes the Thundering Artefact.' },
       { kind: 'route-link', targetId: 'era-sunleth-300-overgrown', targetEpisodeId: 'ep-03b', label: 'Sunleth: find the Thundering Artefact' },
     ],
   },
@@ -75,7 +78,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
         'Oannes in this era drop Moistened Scales. Faerie’s Bow for Serah and Rune Tooth for Noel each take two scales plus gil. Buy and equip them if you have the materials; do not grind for them just to open the gate.',
         'If you have not logged Oannes, check encounters in the Overgrown Forest or around the Assembly Area. It is weak to Lightning; keep a healer in reserve for its stronger magic.',
       ] },
-      { kind: 'prose', text: 'Cross Forest Crossroads, skirt the large flan again and use the Undergrown Path vine to reach Base of the Crystal. Open the northwest Shining Gate with the Thundering Artefact and select The Archylte Steppe in the Historia Crux.' },
+      { kind: 'prose', cutoff: { title: 'Leave the forest for the Archylte Steppe', recovery: 'revisit' }, text: 'Cross Forest Crossroads, skirt the large flan again and use the Undergrown Path vine to reach Base of the Crystal. Open the northwest Shining Gate with the Thundering Artefact and select The Archylte Steppe in the Historia Crux.' },
       { kind: 'route-link', targetId: 'era-archylte-steppe-story', targetEpisodeId: 'ep-03b', label: 'Archylte Steppe: Tipur’s hunts' },
     ],
   },
@@ -87,6 +90,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
     title: 'Nomad Camp and the Sanctorium hunt',
     narrative: [
       { kind: 'prose', text: 'From the arrival gate in the Plains of Eternity, head north through the opening into Nomad Camp. Open the free Grimoire Hat and 600 gil treasure spheres right beside the stairs—Grimoire Hat is a free camp pickup rather than a Chocolina purchase, and its doubled Potion healing pays off immediately against Faeryl and later Steppe hunts. Then speak to Tipur inside the main building for the Map of the Steppe, and speak to him again to accept his Goblin Fragment mission.' },
+      { kind: 'shop', shop: { milestoneId: 'shop-archylte-steppe', note: 'Chocolina is outside Tipur’s stairs. On the first visit, prioritize the free Grimoire Hat and healing items; the postgame recipes appear here later.' } },
       { kind: 'sweep', title: 'Cloudy south of Nomad Camp', text: 'In the initial Cloudy weather, take ordinary field fights near the red waystone in Plains of Eternity for Silver Lobo and Vouivre. Neither spawns in Tipur’s marked mission.', enemyIds: ['bestiary-013', 'bestiary-063'] },
       { kind: 'fight', title: 'Tipur’s Goblin hunt', text: 'Head south from camp to the yellow exclamation mark in the Plains of Eternity, just beyond the red Cactuar Waystone. Engage when “Target located!” pops up: three Goblins, a Miniflan and a Chocobo.', enemyIds: ['bestiary-089', 'bestiary-076', 'bestiary-118'], tactics: [
         'Thin out the small enemies first so you take fewer simultaneous hits. Go from RAV/RAV/COM to concentrated Commando damage; use RAV/COM/SEN if the Chocobo is battering one character. Keep the reward Chocobo crystal rather than consuming it in an infusion.',
@@ -97,13 +101,13 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'sweep', title: 'Meet the Chieftain on the wool loop', text: 'Now that the Goblin Fragment is in hand, look for a random Goblin group with its Chieftain south or southeast of camp while it is still Cloudy. The fixed hunt does not include it.', enemyIds: ['bestiary-090'] },
       { kind: 'collect', id: 'frag-105', text: 'Return to Myta at the main building with Rough, Thick and Fluffy Wool and hand them over for Woolly Stone.' },
       { kind: 'prose', text: 'Speak to Myta again and go upstairs to the hunter beside Tipur. Accept the Weather Control Device explanation. Viewed at the controls, left/right are Up/Up for Cloudy (Windy), Up/Down for Rainy, Down/Up for Stormy, Down/Down for Sunny.' },
-      { kind: 'decision', title: 'Choose the cosmetic before leaving Tipur', priority: 'missable', rewardId: 'adorn-steppe-reward', text: 'Save before using the weather device if the adornment matters. Put both levers down to make Faeryl appear, then talk to Tipur while it is Sunny. Choose “What do you think, Mog?” (PS3 Cross / Xbox A / PC Enter by default) for Mog’s Clock. Any of “Is it connected to the flan at Sunleth?”, “Let’s kill it and find out.” or “It’s a paradox.” gives Dragon Hide Backpack. Do not skip this conversation or you can miss both cosmetics; the cube appears after victory. The guide-listed alternate “It’s really hungry!” is not on the first-visit menu. Closing the Steppe with The Calm does not reliably reset this storyline, so choose now rather than counting on a replay. Neither reward affects Fragments, Bestiary or trophies.' },
+      { kind: 'decision', cutoff: { title: 'Tipur’s Sunny Live Trigger', recovery: 'permanent' }, title: 'Choose the cosmetic before leaving Tipur', priority: 'missable', rewardId: 'adorn-steppe-reward', text: 'Save before using the weather device if the adornment matters. Put both levers down to make Faeryl appear, then talk to Tipur while it is Sunny. Choose “What do you think, Mog?” (PS3 Cross / Xbox A / PC Enter by default) for Mog’s Clock. Any of “Is it connected to the flan at Sunleth?”, “Let’s kill it and find out.” or “It’s a paradox.” gives Dragon Hide Backpack. Do not skip this conversation or you can miss both cosmetics; the cube appears after victory. The guide-listed alternate “It’s really hungry!” is not on the first-visit menu. Closing the Steppe with The Calm does not reliably reset this storyline, so choose now rather than counting on a replay. Neither reward affects Fragments, Bestiary or trophies.' },
       { kind: 'sweep', title: 'Sunny Plains: defeat both Cactuar forms', text: 'Before changing the levers, the tall grass south of camp in Plains of Eternity has Triffid, Flowering Cactuar and regular Cactuar. Stop Flowering Cactuar before it uses Adieu. In one fight finish a regular Cactuar before it grows. In another, stop attacking until Grow turns it into Giant Cactuar, then defeat that form for a separate entry. Return later if these fights are too hard now.', enemyIds: ['bestiary-049', 'bestiary-109', 'bestiary-105', 'bestiary-106'] },
       { kind: 'setup', title: 'Make the path safe before approaching the Sanctorium', text: 'Follow the exact weather sequence: Sunny (Down/Down) spawns Faeryl alongside Long Gui so you can trigger and answer Tipur’s conversation, then switch to Stormy (Down/Up) to clear Long Gui off the road while leaving Faeryl ready to fight. Do not approach the enormous shelled creature in Sunny weather.', tips: [
         'Spend the hunt CP before leaving camp. Set RAV/COM/SEN for a safe start, RAV/RAV/COM for stagger and COM/COM/COM for damage. Use SEN/SEN/SEN if your pack has a SEN and RAV/COM/MED for recovery; add a character Medic only if you actually unlocked the role.',
         'Blizzard and Thunder exploit Faeryl’s Ice and Lightning weakness; set Serah as leader to queue them manually and avoid Fire or Wind. Pack Wound Potions and Phoenix Downs, and equip the camp’s free Grimoire Hat on your leader for much stronger Potions.',
       ] },
-      { kind: 'fight', title: 'The Sanctorium hunt', realTitle: 'Faeryl', text: 'From Nomad Camp take the eastward route to the waypoint at the dead end of the Sanctorium. Approach the winged target only after the weather change removes Long Gui.', enemyIds: ['bestiary-125'], tactics: [
+      { kind: 'fight', quickCard: BOSS_QUICK_CARDS.faeryl, title: 'The Sanctorium hunt', realTitle: 'Faeryl', text: 'From Nomad Camp take the eastward route to the waypoint at the dead end of the Sanctorium. Approach the winged target only after the weather change removes Long Gui.', enemyIds: ['bestiary-125'], tactics: [
         'Start with RAV/COM/SEN, then chain with RAV/RAV/COM. Faeryl is weak to Ice and Lightning, absorbs Fire and Wind, and is immune to Deprotect and Deshell—skip Saboteur turns and push straight to its 150% Stagger before bursting in COM/COM/COM.',
         'Its opening charge, post-stagger charge, flame breath, and Black Hole pull are hard telegraphs: shift immediately to SEN/SEN/SEN (or SEN/SEN/MED without a Sentinel monster) for Megaton Charge and the Dragon Breath that follows Black Hole. Recover HP and mend Wound damage with Wound Potions before rebuilding the chain.',
       ] },
@@ -112,7 +116,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'prose', text: 'For supplies, look up to the southern ledge where Faeryl stood and throw Mog at the sphere for eight Power Slivers.' },
       { kind: 'collect', id: 'ep03b-st-02', text: 'After the victory and opening the choice reward in the Sanctorium, mark the Archylte Steppe story hunt complete.' },
       { kind: 'route-link', targetId: 'era-archylte-steppe-marsh', targetEpisodeId: 'ep-03b', label: 'Optional now: cross to Clearwater Marshes for the Wild Artefact' },
-      { kind: 'prose', text: 'If deferring the marsh, take Return to Historia Crux or use the Scorched Gate in Plains of Eternity. Select Sunleth Waterscape 300 AF.' },
+      { kind: 'prose', cutoff: { title: 'Leave the Steppe after Faeryl', recovery: 'revisit', includeStops: ['era-archylte-steppe-marsh'] }, text: 'If deferring the marsh, take Return to Historia Crux or use the Scorched Gate in Plains of Eternity. Select Sunleth Waterscape 300 AF.' },
       { kind: 'route-link', targetId: 'era-sunleth-300-return', targetEpisodeId: 'ep-03b', label: 'With both Gems: return to Sunleth' },
     ],
   },
@@ -128,11 +132,12 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'sweep', title: 'Cloudy Grave Ridge on foot', text: 'Sweep the open ridge on the near side of the ravine before using the gold waystone. Vodianoi can appear with Samovira. Take one Debris fight here as well.', enemyIds: ['bestiary-043', 'bestiary-046', 'bestiary-165'] },
       { kind: 'sweep', title: 'Cloudy Stonestump trenches', text: 'For an optional detour before warping, go southwest from camp into Stonestump Wastelands. Check the open ground for Barbed Specter, Pulsework Gladiator, Testudo and Scutari. Look under the bridge in the southern trenches for Cloudburst; focus it before it can self-destruct. The Cloudy hunt later takes you back here with a stronger party.', enemyIds: ['bestiary-048', 'bestiary-154', 'bestiary-156', 'bestiary-157', 'bestiary-163'] },
       { kind: 'collect', id: 'frag-145', text: 'Examine the revealed gold Waystone in northwest Grave Ridge. The first warp gives Forest Crystal and drops you in Clearwater Marshes, across the ravine. You need neither a chocobo nor Anti-Grav Jump for this route.' },
+      { kind: 'setup', title: 'Improved Moogle Throw: Nanochu', text: 'After enabling Mog’s Manifestation from the Mystic, return to Clearwater Marshes. From the gold Waystone crossing, look for the patch of land in the middle pools. Throw Mog onto the central island near its rocks or the tree jutting out over the ledge; adjust until he returns with Nanochu.', tips: ['Nanochu is a unique Synergist with Pack Mentality. Decide whether to raise it for buffs or infuse the passive into a compatible pack; that consumes the donor.'] },
       { kind: 'decision', title: 'Stay clear of harder marsh encounters', priority: 'route', text: 'Head straight for the far-west cliff rather than fighting through the pools. If you cannot safely reach it now, return through the Historia Crux and come back via the same Waystone later; Anti-Grav Jump is another later crossing option. Do not try to jump down to the artefact shelf.' },
       { kind: 'collect', id: 'wild-08', text: 'At the far-west edge of Clearwater Marshes, look down over the cliff to the narrow ledge below. Throw Mog down beside the floating Wild Artefact and wait for the pickup. No Improved Moogle Throw is required.' },
       { kind: 'sweep', title: 'Cloudy Clearwater field reports', text: 'Between the far-west ledge and the north-side red waystone, walk around the central pools for Hedge Frog and a Gancanagh pack that already includes its Ace. This goblin does not promote itself the way some of the other Steppe goblins do. Skip the fights if the first crossing is rough.', enemyIds: ['bestiary-021', 'bestiary-097', 'bestiary-098'] },
       { kind: 'collect', id: 'frag-146', text: 'Walk back toward the central water, then north to the phased red Cactuar on the north side of the marsh. Reveal it with Moogle Hunt and examine it to receive Amber Crystal and warp back to Nomad Camp.' },
-      { kind: 'prose', text: 'The blue Crystal Gate in Grave Ridge does not accept a Wild Artefact while sealed. Later, beat all three green-statue Gigantuars to remove the seal, then spend a Wild Artefact there for Vile Peaks 200 AF. Leave that route and the other weather hunts for the Steppe return. Go back through the Historia Crux to Sunleth Waterscape 300 AF.' },
+      { kind: 'prose', cutoff: { title: 'Leave Clearwater Marshes', recovery: 'revisit' }, text: 'The blue Crystal Gate in Grave Ridge does not accept a Wild Artefact while sealed. Later, beat all three green-statue Gigantuars to remove the seal, then spend a Wild Artefact there for Vile Peaks 200 AF. Leave that route and the other weather hunts for the Steppe return. Go back through the Historia Crux to Sunleth Waterscape 300 AF.' },
       { kind: 'route-link', targetId: 'era-archylte-statues', targetEpisodeId: 'ep-postgame', label: 'Optional: unseal the Grave Ridge gate and reach Vile Peaks 200 AF' },
       { kind: 'route-link', targetId: 'era-sunleth-300-return', targetEpisodeId: 'ep-03b', label: 'Sunleth: resolve the Assembly Area battle' },
     ],
@@ -144,10 +149,11 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
     era: 'Sunleth Waterscape 300 AF',
     title: 'Back to the Assembly Area with both Gems',
     narrative: [
+      { kind: 'setup', title: 'Improved Moogle Throw: Leyak', text: 'On a return after enabling Mog’s Manifestation at Serendipity, board the Animal Trail beast from Warpwood. From its head, throw Mog toward the little Miniflan group as it moves past. If you miss, ride from the other end and try that group again.', tips: ['Leyak is a Synergist with Endless Blessings. No battle or Enemy Report is involved in the pickup.'] },
       { kind: 'setup', title: 'Equip for the weakened-flan fight', text: 'Confirm you have both Black Hole Gem and White Hole Gem before crossing from Forest Crossroads into the Assembly Area. If either is missing, use its story route first.', tips: [
         'Use Serah’s Saboteur if she has Deprotect or Deshell, a COM to hold the chain and a RAV with Aero if learned. Bring the same Medic and Sentinel options as for the first battle; Antidotes and Wound Potions still help.',
       ] },
-      { kind: 'fight', title: 'Assembly Area return battle', realTitle: 'Mutantomato', text: 'With both Gems in hand, follow the Assembly Area waypoint to the smaller flan. This is the weakened encounter, not the earlier full-power rematch.', enemyIds: ['bestiary-081'], tactics: [
+      { kind: 'fight', quickCard: BOSS_QUICK_CARDS.mutantomato, title: 'Assembly Area return battle', realTitle: 'Mutantomato', text: 'With both Gems in hand, follow the Assembly Area waypoint to the smaller flan. This is the weakened encounter, not the earlier full-power rematch.', enemyIds: ['bestiary-081'], tactics: [
         'Apply Deprotect and Deshell if learned. Use Wind and avoid Fire. Leave its Pouty Pudding buffs alone: do not spend turns on Dispel. Heal against Belch’s Poison and guard heavy slams.',
         'Build to 250% with RAV/RAV/COM, then use your strongest damage paradigm. If Noel has Launch, let him juggle the staggered flan rather than giving it more turns.',
       ] },
@@ -158,7 +164,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
         'Keep RAV/COM/SEN and a healing shift ready for Calautidon’s hard hits. Do not wait for a conventional stagger; keep doing damage and heal after the tank takes a hit.',
         'Use Lightning on Sahagin Prince. Keep a COM supplying chain duration, then push to stagger and finish before it gets more turns.',
       ] },
-      { kind: 'prose', text: 'Walk south to Forest Crossroads and take the northwest path to the Shining Gate. Examine it and confirm Yes: the Mysterious Artefact becomes the Restoration Artefact. Take the new Void Beyond node in the Historia Crux; it is not the Coliseum node.' },
+      { kind: 'prose', cutoff: { title: 'Leave Sunleth for the Void Beyond', recovery: 'revisit' }, text: 'Walk south to Forest Crossroads and take the northwest path to the Shining Gate. Examine it and confirm Yes: the Mysterious Artefact becomes the Restoration Artefact. Take the new Void Beyond node in the Historia Crux; it is not the Coliseum node.' },
       { kind: 'route-link', targetId: 'era-void-beyond-episode-three', targetEpisodeId: 'ep-03b', label: 'The Void Beyond: finish both Episode 3 branches' },
     ],
   },
@@ -170,7 +176,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
     title: 'The second visit to the throne',
     narrative: [
       { kind: 'prose', text: 'At the Throne of the Goddess, follow the story scene, then look at the out-of-reach cubes along the southern edge by the throne. Throw Mog to the cube on the left for Prediction (replays the story Coliseum), and to the cube on the right for The Calm (closes the Steppe but does not reliably reset Tipur’s story choice). The nearby sphere has six Potent Chips; use Moogle Hunt in the northeast corner for the hidden gil sphere.' },
-      { kind: 'prose', text: 'Leave through the spacetime distortion to the east. Academia 400 AF and the open Serendipity entrance follow completion of both Episode 3 branches and both throne visits. If the casino door is still locked or Academia is absent, finish Yaschas Massif 01X AF’s Illusionary Artefact gate and its Void Beyond visit. Otherwise take the Serendipity node before entering Academia.' },
+      { kind: 'prose', cutoff: { title: 'Leave the second throne visit', recovery: 'gate-seal' }, text: 'Leave through the spacetime distortion to the east. Academia 400 AF and the open Serendipity entrance follow completion of both Episode 3 branches and both throne visits. If the casino door is still locked or Academia is absent, finish Yaschas Massif 01X AF’s Illusionary Artefact gate and its Void Beyond visit. Otherwise take the Serendipity node before entering Academia.' },
       { kind: 'route-link', targetId: 'era-serendipity-mystic', targetEpisodeId: 'ep-03b', label: 'Serendipity: unlock the first Fragment Skills' },
     ],
   },
@@ -182,6 +188,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
     title: 'The Mystic and the Racing Reception',
     narrative: [
       { kind: 'prose', text: 'Pick up the Casino Ticket in the sphere by the gate and speak to Catlin at the entrance to Temptation Plaza for the map and another ticket. Behind the plaza’s large spinning wheel, west of the entrance by the left-hand building, open the cube for The Fall Gate Seal, used to replay Yaschas Massif 01X AF.' },
+      { kind: 'shop', shop: { milestoneId: 'shop-serendipity', heading: 'Serendipity Prize Exchange & Recommended Buys' } },
       { kind: 'collect', id: 'skill-01', text: 'Enter the Chocobo Mystic’s Chamber through the lower-left door off Temptation Plaza and speak to the Mystic. Turn on Mog’s Manifestation in the newly available Fragment Skills menu to enable Improved Moogle Throw.' },
       { kind: 'collect', id: 'skill-02', text: 'The same first conversation gives Haggler. Turn it on under Fragment Skills for 10% more gil when selling to Chocolina; it is not the later purchase discount.' },
       { kind: 'collect', id: 'frag-132', text: 'Leave the Mystic, go to the northern Racing Reception building, and examine the little chocobo chick at the far west counter for Chocochick Down. No race, coin purchase or wager is required.' },
@@ -194,7 +201,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
         'From Nomad Camp walk south past the red Crimson Crystal Waystone into Plains of Eternity. Throw Mog into the small patch of red flowers south of the statue; repeat if he brings back a different item. Chichu is the unique COM crystal here.',
         'Spend your spare Power Slivers on Chichu if you want to use it now. An existing leveled COM is fine. Save a Wild Artefact for the mandatory Augusta Tower 300 AF detour and one for the Yaschas Massif 100 AF core route, if not already opened.',
       ] },
-      { kind: 'route-link', targetId: 'era-academia-400', targetEpisodeId: 'ep-04', label: 'Episode 4: enter Academia 400 AF' },
+      { kind: 'route-link', cutoff: { title: 'Leave Serendipity for Episode 4', recovery: 'revisit' }, targetId: 'era-academia-400', targetEpisodeId: 'ep-04', label: 'Episode 4: enter Academia 400 AF' },
     ],
   },
 ];

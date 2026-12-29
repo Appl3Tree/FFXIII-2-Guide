@@ -4,6 +4,7 @@ import { FRAGMENT_SKILLS, PARADOX_ENDINGS, SECRET_ENDING } from '../../data/para
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import { ParadoxScopeFlowSvg } from '../svg/ParadoxScopeFlowSvg';
+import { RecoveryBadge } from '../ui/CompanionRoutePanels';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
 import {
   FragmentCrystalIcon,
@@ -76,7 +77,8 @@ export function ParadoxView({
           </h2>
           <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
             Each Paradox Ending awards a Fragment. The separate post-credits scene requires all 160
-            Fragments and Paradox Scope ON. All replays run on your existing save via Time Reversal.
+            Fragments and Paradox Scope ON. Use Time Reversal for the eight alternate endings,
+            and keep Academia 500 AF open for the post-credits replay.
           </p>
         </div>
 
@@ -121,13 +123,16 @@ export function ParadoxView({
                         spoilerSafe={spoilerSafe}
                       />
                     </h3>
-                    <span
-                      className={`crux-stamp text-[10px] ${
-                        p.paradoxScopeRequired ? 'crux-stamp-magenta' : 'crux-stamp-cyan'
-                      }`}
-                    >
-                      {scopeLabel}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <RecoveryBadge status="gate-seal" />
+                      <span
+                        className={`crux-stamp text-[10px] ${
+                          p.paradoxScopeRequired ? 'crux-stamp-magenta' : 'crux-stamp-cyan'
+                        }`}
+                      >
+                        {scopeLabel}
+                      </span>
+                    </div>
                   </div>
                   <p className="font-mono text-xs font-medium text-violet-800 dark:text-cyan-300">
                     Gate: {redactSpoilers(p.gateToClose, spoilerSafe)}
@@ -161,14 +166,17 @@ export function ParadoxView({
                 accent="gold"
               />
               <div className="min-w-0 flex-1 space-y-1 pt-0.5 text-xs sm:text-[13px]">
-                <h3 className="flex items-center gap-2 font-display text-xl font-bold text-slate-950 dark:text-amber-200">
-                  <FragmentCrystalIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-                  <SpoilerText
-                    safe={SECRET_ENDING.titleSafe}
-                    real={SECRET_ENDING.titleReal}
-                    spoilerSafe={spoilerSafe}
-                  />
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 font-display text-xl font-bold text-slate-950 dark:text-amber-200">
+                    <FragmentCrystalIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <SpoilerText
+                      safe={SECRET_ENDING.titleSafe}
+                      real={SECRET_ENDING.titleReal}
+                      spoilerSafe={spoilerSafe}
+                    />
+                  </h3>
+                  <RecoveryBadge status="clear-save" />
+                </div>
                 <p className="leading-relaxed text-slate-800 dark:text-slate-200">
                   {redactSpoilers(SECRET_ENDING.requirement, spoilerSafe)}
                 </p>
