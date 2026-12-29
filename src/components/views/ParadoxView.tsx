@@ -63,13 +63,13 @@ export function ParadoxView({
 
       {/* 8 Paradox Endings + Secret Ending */}
       <section className="crux-frame overflow-hidden">
-        <div className="space-y-1.5 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
+        <div className="space-y-1.5 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Alternate Timelines</p>
-          <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50">
-            <GitBranch className="h-6 w-6 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+            <GitBranch className="h-5 w-5 text-fuchsia-700 dark:text-fuchsia-400" aria-hidden="true" />
             8 Paradox Endings &amp; Secret Ending ({endingsDone}/9)
           </h2>
-          <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
             Each Paradox Ending awards a Fragment. The separate post-credits scene requires all 160
             Fragments and Paradox Scope ON. All replays run on your existing save via Time Reversal.
           </p>
@@ -104,10 +104,10 @@ export function ParadoxView({
                 <div className="min-w-0 flex-1 space-y-1.5 pt-0.5 text-xs sm:text-[13px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3
-                      className={`font-display text-xl font-bold leading-snug ${
+                      className={`font-display text-base font-bold leading-snug tracking-[0.02em] ${
                         done
                           ? 'text-slate-500 line-through dark:text-slate-400'
-                          : 'text-slate-950 dark:text-fuchsia-100'
+                          : 'text-[var(--text-primary)]'
                       }`}
                     >
                       <SpoilerText
@@ -117,16 +117,14 @@ export function ParadoxView({
                       />
                     </h3>
                     <span
-                      className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
-                        p.paradoxScopeRequired
-                          ? 'border-amber-500/45 bg-amber-500/12 text-amber-900 dark:text-amber-300'
-                          : 'border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-300'
+                      className={`crux-stamp text-[10px] ${
+                        p.paradoxScopeRequired ? 'crux-stamp-magenta' : 'crux-stamp-cyan'
                       }`}
                     >
                       {scopeLabel}
                     </span>
                   </div>
-                  <p className="font-era text-xs font-semibold text-violet-800 dark:text-violet-300">
+                  <p className="font-mono text-xs font-medium text-violet-800 dark:text-cyan-300">
                     Gate: {redactSpoilers(p.gateToClose, spoilerSafe)}
                   </p>
                   <p className="leading-relaxed text-slate-800 dark:text-slate-200">
@@ -180,10 +178,10 @@ export function ParadoxView({
 
       {/* All 14 Fragment Skills */}
       <section className="crux-panel overflow-hidden">
-        <div className="space-y-1 border-b border-[#ebe6f4] p-5 dark:border-violet-300/12 sm:p-6">
+        <div className="space-y-1 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Serendipity Mystic</p>
-          <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50 sm:text-3xl">
-            <Wand2 className="h-5 w-5 text-violet-700 dark:text-violet-400" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+            <Wand2 className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
             All 14 Fragment Skills ({skillsDone}/14)
           </h2>
         </div>
@@ -208,15 +206,15 @@ export function ParadoxView({
                 <div className="min-w-0 flex-1 space-y-1 pt-0.5 text-xs sm:text-[13px]">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span
-                      className={`font-display text-lg font-bold ${
+                      className={`font-display text-[15px] font-bold tracking-[0.02em] ${
                         done
                           ? 'text-slate-500 line-through dark:text-slate-400'
-                          : 'text-slate-950 dark:text-violet-100'
+                          : 'text-[var(--text-primary)]'
                       }`}
                     >
                       {sk.name}
                     </span>
-                    <span className="font-era text-[11px] font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+                    <span className="crux-stamp crux-stamp-gold text-[10px]">
                       {sk.mustHaveFor}
                     </span>
                   </div>

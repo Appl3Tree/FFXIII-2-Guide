@@ -34,6 +34,7 @@ import {
 import type { EraWalkthroughSection, TimelineEpisodeId } from '../../types/guide';
 import { EraHorizonBanner } from '../svg/EraHorizonBanner';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 import { TimelineStop } from '../ui/TimelineStop';
 import { ViewBoundary } from '../ui/ViewBoundary';
 
@@ -45,7 +46,7 @@ const CruxGraph = lazy(() =>
 const LABELS = () => import('../../lib/labels');
 
 const ACTION =
-  'inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border border-[#ddd6eb] bg-white px-3 text-left text-sm font-semibold text-slate-800 hover:border-violet-500/55 hover:bg-violet-50/60 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-100 dark:hover:border-amber-400/45 dark:hover:bg-[#1d173d]';
+  'inline-flex min-h-10 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-cyan-400 dark:hover:bg-[#1b153e]';
 const OPTION_CLASS = 'bg-white text-slate-900 dark:bg-[#130f26] dark:text-slate-100';
 const EPISODES = STORY_EPISODES;
 
@@ -92,10 +93,10 @@ function EpisodeRail({
             key={episode.id}
             aria-current={active ? 'step' : undefined}
             onClick={() => onSelect(episode.id)}
-            className={`min-h-10 shrink-0 rounded-[3px] border px-3 font-era text-xs font-bold uppercase tracking-wide focus-visible:outline-offset-[-2px] ${
+            className={`min-h-10 shrink-0 rounded-[2px] border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] focus-visible:outline-offset-[-2px] ${
               active
-                ? 'border-amber-600/60 bg-amber-500/14 text-amber-950 dark:border-amber-400/60 dark:bg-amber-400/16 dark:text-amber-200'
-                : 'border-[#ddd6eb] bg-white text-slate-700 hover:border-violet-500/45 hover:bg-violet-50/50 dark:border-violet-300/18 dark:bg-[#0e0b1f] dark:text-slate-300 dark:hover:bg-[#15112c]'
+                ? 'border-fuchsia-700 bg-fuchsia-600/14 text-fuchsia-950 dark:border-cyan-400 dark:bg-cyan-400/16 dark:text-cyan-200'
+                : 'border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-violet-600 hover:text-[var(--text-primary)] dark:hover:border-cyan-400/60'
             }`}
           >
             {episode.episodeCode}
@@ -174,10 +175,10 @@ const RouteLedger = memo(function RouteLedger({
             </span>
             {total > 0 ? (
               <span
-                className={`shrink-0 font-era text-[11px] tabular-nums ${
+                className={`shrink-0 font-mono text-[10.5px] font-medium tabular-nums ${
                   isCurrent
-                    ? 'text-slate-600 dark:text-slate-300'
-                    : 'text-slate-500 dark:text-slate-400'
+                    ? 'text-fuchsia-800 dark:text-cyan-300'
+                    : 'text-[var(--text-muted)]'
                 }`}
               >
                 {done}/{total}
@@ -511,7 +512,7 @@ export function WalkthroughView({
       {/* Compact Episode & Stop Dock (< 1280px so 1024-1279px laptops keep a generous reading column) */}
       <div
         ref={dockContainer}
-        className="crux-route-dock sticky top-[var(--crux-header-height,4rem)] z-20 flex min-h-12 items-center gap-2 border-b border-[#ebe6f4] bg-[#f7f5fb] py-1.5 dark:border-violet-300/12 dark:bg-[#060510] xl:hidden"
+        className="crux-route-dock sticky top-[var(--crux-header-height,4rem)] z-20 flex min-h-12 items-center gap-2 border-b border-[var(--border-crux-subtle)] bg-[var(--bg-canvas)] py-1.5 xl:hidden"
         onBlur={(event) => {
           if (dockOpen && !event.currentTarget.contains(event.relatedTarget)) setDockOpen(false);
         }}
@@ -595,40 +596,50 @@ export function WalkthroughView({
 
             <div className="space-y-4 p-4 sm:p-6">
             <div className="space-y-1.5">
-              <p className="crux-eyebrow">{episode.episodeCode}</p>
-              <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-slate-950 dark:text-violet-50 sm:text-4xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="crux-eyebrow">Active Timeline</p>
+                <span className="crux-stamp crux-stamp-magenta">{episode.episodeCode}</span>
+              </div>
+              <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.02em] text-[var(--text-primary)] sm:text-3xl">
                 {spoilerSafe ? episode.safeTitle : episode.realTitle}
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
+              <p className="font-mono text-xs text-[var(--text-secondary)]">
                 {redactSpoilers(episode.erasVisited, spoilerSafe)}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebe6f4] pt-3 text-sm dark:border-violet-300/12">
-              <p className="text-slate-700 dark:text-slate-300">
-                <strong className="tabular-nums text-slate-950 dark:text-violet-100">
-                  {completed}/{total}
-                </strong>{' '}
-                route goals ({total ? Math.floor((completed / total) * 100) : 0}%)
-                {rewards > 0 && (
-                  <span className="text-slate-600 dark:text-slate-400">
-                    {' '}
-                    · Cosmetics {collectedRewards}/{rewards}
-                  </span>
-                )}
-              </p>
+            <div className="space-y-2 border-t border-[var(--border-crux-subtle)] pt-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[var(--text-secondary)]">
+                  <strong className="font-mono tabular-nums text-[var(--text-primary)]">
+                    {completed}/{total}
+                  </strong>{' '}
+                  route goals ({total ? Math.floor((completed / total) * 100) : 0}%)
+                  {rewards > 0 && (
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {' '}
+                      · Cosmetics {collectedRewards}/{rewards}
+                    </span>
+                  )}
+                </p>
 
-              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                <input
-                  type="checkbox"
-                  className="size-4 accent-violet-700"
-                  checked={hideCompleted}
-                  onChange={(event) =>
-                    updatePreferences({ hideCompleted: event.target.checked })
-                  }
-                />
-                Hide completed
-              </label>
+                <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 font-medium text-[var(--text-primary)]">
+                  <input
+                    type="checkbox"
+                    className="size-4 accent-violet-700"
+                    checked={hideCompleted}
+                    onChange={(event) =>
+                      updatePreferences({ hideCompleted: event.target.checked })
+                    }
+                  />
+                  Hide completed
+                </label>
+              </div>
+              <TemporalProgressBar
+                percent={total ? (completed / total) * 100 : 0}
+                label={`${episode.episodeCode} route completion`}
+                size="sm"
+              />
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -740,7 +751,7 @@ export function WalkthroughView({
           {route && index && visibleStops ? (
             <div
               ref={routeContent}
-              className="ml-2 space-y-6 border-l-2 border-[#ddd6eb] pl-4 dark:border-violet-300/20 sm:pl-6"
+              className="ml-2.5 space-y-5 border-l-2 border-violet-600/45 pl-4 dark:border-cyan-400/35 sm:pl-6"
             >
               {visibleStops.length === 0 && (
                 <p role="status" className="crux-panel p-4 text-sm">
@@ -825,7 +836,7 @@ export function WalkthroughView({
         >
           <div>
             <p className="crux-eyebrow">Route Ledger</p>
-            <h3 className="mt-1 font-display text-xl font-bold text-slate-950 dark:text-violet-50">
+            <h3 className="mt-1 font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)]">
               Timeline Stops
             </h3>
           </div>

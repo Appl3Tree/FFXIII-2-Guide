@@ -22,6 +22,7 @@ import type {
   TimelineEpisodeId,
 } from '../../types/guide';
 import { HistoriaCruxCrest } from '../svg/HistoriaCruxCrest';
+import { TemporalProgressBar } from './TemporalProgressBar';
 
 export interface SpineProgressSummary {
   overallDone: number;
@@ -106,7 +107,6 @@ export function HistoriaCruxSpine({
   const achDone = isPs3 ? summary.ps3AchievementsDone : summary.achievementsDone;
   const achTotal = isPs3 ? summary.ps3AchievementsTotal : summary.achievementsTotal;
   const overallPercentFloored = Math.floor(summary.overallPercent);
-  const progressWidth = `${Math.min(100, Math.max(0, summary.overallPercent))}%`;
 
   const compendiumItems: readonly {
     id: ActiveView;
@@ -184,17 +184,17 @@ export function HistoriaCruxSpine({
     const code = EPISODE_SHORT_CODE[ep.id];
 
     const dotClass = isActive
-      ? 'bg-amber-500 ring-2 ring-amber-500/30 dark:bg-amber-400 dark:ring-amber-400/35'
+      ? 'bg-fuchsia-600 ring-2 ring-cyan-500/45 dark:bg-fuchsia-400 dark:ring-cyan-400/50'
       : isComplete
-        ? 'bg-emerald-500 dark:bg-emerald-400'
-        : 'bg-violet-400/50 dark:bg-violet-300/45';
+        ? 'bg-emerald-600 ring-2 ring-emerald-500/25 dark:bg-emerald-400 dark:ring-emerald-400/30'
+        : 'bg-violet-600/65 ring-1 ring-violet-500/35 dark:bg-violet-300/65 dark:ring-cyan-400/30';
 
     return (
       <li key={ep.id} className="relative">
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute top-1/2 h-[9px] w-[9px] -translate-y-1/2 rounded-full ${
-            isBranch ? '-left-[17px]' : '-left-[19px]'
+          className={`pointer-events-none absolute top-1/2 h-[8px] w-[8px] -translate-y-1/2 rounded-full ${
+            isBranch ? '-left-[16.5px]' : '-left-[18.5px]'
           } ${dotClass}`}
         />
         <button
@@ -204,19 +204,19 @@ export function HistoriaCruxSpine({
           title={`${ep.episodeCode}: ${title} (${done}/${total})`}
           className={`group flex w-full items-center justify-between gap-2 rounded-[2px] px-2 py-1.5 text-left transition-colors ${
             isActive
-              ? 'bg-violet-700/[0.08] text-slate-950 dark:bg-amber-400/[0.09] dark:text-violet-50'
-              : 'text-slate-700 hover:bg-violet-700/[0.05] hover:text-slate-950 dark:text-slate-300 dark:hover:bg-violet-300/[0.07] dark:hover:text-violet-50'
+              ? 'border border-fuchsia-600/35 bg-fuchsia-600/[0.09] text-[var(--text-primary)] dark:border-cyan-400/40 dark:bg-fuchsia-500/[0.13] dark:text-violet-50'
+              : 'border border-transparent text-[var(--text-secondary)] hover:bg-violet-700/[0.06] hover:text-[var(--text-primary)] dark:hover:bg-violet-400/[0.09] dark:hover:text-violet-50'
           }`}
         >
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline gap-1.5">
               <span
-                className={`shrink-0 font-era text-[10px] font-bold uppercase tracking-[0.08em] ${
+                className={`shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.04em] ${
                   isActive
-                    ? 'text-violet-700 dark:text-amber-400'
+                    ? 'text-fuchsia-800 dark:text-cyan-300'
                     : isComplete
-                      ? 'text-emerald-700 dark:text-emerald-400'
-                      : 'text-slate-500 dark:text-violet-300/70'
+                      ? 'text-emerald-800 dark:text-emerald-400'
+                      : 'text-[var(--text-muted)]'
                 }`}
               >
                 {code}
@@ -225,12 +225,12 @@ export function HistoriaCruxSpine({
             </span>
           </span>
           <span
-            className={`shrink-0 font-era text-[10px] font-semibold tabular-nums ${
+            className={`shrink-0 font-mono text-[10px] font-medium tabular-nums ${
               isComplete
-                ? 'text-emerald-700 dark:text-emerald-400'
+                ? 'text-emerald-800 dark:text-emerald-400'
                 : isActive
-                  ? 'text-violet-800 dark:text-amber-300'
-                  : 'text-slate-500 dark:text-slate-400'
+                  ? 'text-fuchsia-800 dark:text-fuchsia-300'
+                  : 'text-[var(--text-muted)]'
             }`}
           >
             {done}/{total}
@@ -242,29 +242,29 @@ export function HistoriaCruxSpine({
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[var(--bg-spine)] text-[var(--text-primary)]">
-      {/* Top 2px Historia Crux astrolabe hairline */}
+      {/* Top 2px Historia Crux Temporal Rift Hairline */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-violet)] to-[var(--accent-magenta)]"
+        className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[var(--accent-magenta)] via-[var(--accent-violet)] to-[var(--accent-cyan)]"
       />
 
       {/* Brand Block */}
-      <div className="shrink-0 border-b border-[#ddd6eb] px-3.5 py-3.5 dark:border-violet-300/14">
+      <div className="shrink-0 border-b border-[var(--border-crux-subtle)] px-3.5 py-3.5">
         <div className="flex items-center justify-between gap-1.5">
           <BrandHeading
-            className={`min-w-0 flex-1 font-display font-bold leading-tight tracking-[0.02em] text-slate-950 dark:text-violet-50 ${
-              onCloseDrawer ? 'text-[14px]' : 'text-[16px]'
+            className={`min-w-0 flex-1 font-display font-bold leading-tight tracking-[0.04em] text-[var(--text-primary)] ${
+              onCloseDrawer ? 'text-[12px]' : 'text-[12.5px]'
             }`}
           >
             <button
               type="button"
               onClick={() => onNavigate('crux')}
-              className="group inline-flex max-w-full items-center gap-2 rounded-[3px] text-left transition-colors hover:text-violet-800 dark:hover:text-amber-200"
+              className="group inline-flex max-w-full items-center gap-2 rounded-[2px] text-left transition-colors hover:text-violet-800 dark:hover:text-cyan-300"
             >
-              <HistoriaCruxCrest size={onCloseDrawer ? 30 : 36} />
+              <HistoriaCruxCrest size={onCloseDrawer ? 32 : 36} />
               <span className="min-w-0">
-                <span className="block whitespace-nowrap">FINAL FANTASY XIII-2</span>
-                <span className="mt-0.5 block font-era text-[10px] font-bold uppercase tracking-[0.2em] text-violet-700 dark:text-amber-400/90">
+                <span className="block whitespace-nowrap">FF XIII-2 GUIDE</span>
+                <span className="mt-0.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fuchsia-800 dark:text-cyan-400">
                   HISTORIA CRUX
                 </span>
               </span>
@@ -277,43 +277,35 @@ export function HistoriaCruxSpine({
               data-drawer-initial-focus
               onClick={onCloseDrawer}
               aria-label="Close navigation menu"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#ddd6eb] bg-white text-slate-600 transition-colors hover:border-violet-500/60 hover:text-slate-950 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-200 dark:hover:border-amber-400/50 dark:hover:text-violet-50"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-fuchsia-600 hover:text-[var(--text-primary)] dark:hover:border-cyan-400"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Overall 100% completion linear bar */}
+        {/* Overall 100% completion luminous temporal segmented bar */}
         <div className="mt-3">
-          <div className="flex items-center justify-between gap-2 font-era text-[10px] font-bold uppercase tracking-[0.12em]">
-            <span className="tabular-nums text-slate-600 dark:text-violet-200/75">
-              {summary.overallDone}/{summary.overallTotal} Complete
+          <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em]">
+            <span className="tabular-nums text-[var(--text-secondary)]">
+              {summary.overallDone}/{summary.overallTotal} Synced
             </span>
-            <span className="tabular-nums text-violet-800 dark:text-amber-400">
+            <span className="tabular-nums text-fuchsia-800 dark:text-cyan-300">
               {overallPercentFloored}%
             </span>
           </div>
-          <div
-            role="progressbar"
-            aria-label="Overall FFXIII-2 100% completion"
-            aria-valuenow={overallPercentFloored}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="mt-1.5 h-[3px] w-full overflow-hidden bg-violet-950/12 dark:bg-violet-300/15"
-          >
-            <div
-              className="h-full bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-violet)] to-[var(--accent-magenta)] transition-[width] duration-300"
-              style={{ width: progressWidth }}
-            />
-          </div>
+          <TemporalProgressBar
+            percent={summary.overallPercent}
+            label="Overall FFXIII-2 100% completion"
+            size="md"
+          />
         </div>
       </div>
 
       {/* Scrollable Spine Interior: Compendium Nav + Live Time Gates Rail */}
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         <div>
-          <p className="px-2 pb-1.5 font-era text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-violet-300/60">
+          <p className="px-2 pb-1.5 font-display text-[9.5px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
             Compendium
           </p>
           <nav aria-label="Guide sections" className="space-y-0.5">
@@ -325,18 +317,18 @@ export function HistoriaCruxSpine({
                   type="button"
                   aria-current={item.active ? 'page' : undefined}
                   onClick={() => onNavigate(item.id)}
-                  className={`flex w-full items-center justify-between gap-2 border-l-2 px-2.5 py-2 text-left font-era text-[12.5px] font-bold tracking-[0.02em] transition-colors focus-visible:outline-offset-[-2px] ${
+                  className={`flex w-full items-center justify-between gap-2 border-l-2 px-2.5 py-2 text-left font-display text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors focus-visible:outline-offset-[-2px] ${
                     item.active
-                      ? 'border-violet-700 bg-violet-700/[0.08] text-slate-950 dark:border-amber-400 dark:bg-amber-400/[0.09] dark:text-violet-50'
-                      : 'border-transparent text-slate-700 hover:border-violet-500/40 hover:bg-violet-700/[0.04] hover:text-slate-950 dark:text-slate-300 dark:hover:border-violet-300/35 dark:hover:bg-violet-300/[0.06] dark:hover:text-violet-50'
+                      ? 'border-fuchsia-700 bg-violet-700/[0.1] text-[var(--text-primary)] dark:border-cyan-400 dark:bg-fuchsia-500/[0.14] dark:text-violet-50'
+                      : 'border-transparent text-[var(--text-secondary)] hover:border-violet-600/55 hover:bg-violet-700/[0.05] hover:text-[var(--text-primary)] dark:hover:border-cyan-400/50 dark:hover:bg-violet-400/[0.08] dark:hover:text-violet-50'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <Icon
                       className={`h-3.5 w-3.5 shrink-0 ${
                         item.active
-                          ? 'text-violet-700 dark:text-amber-400'
-                          : 'text-slate-500 dark:text-violet-300/65'
+                          ? 'text-fuchsia-700 dark:text-cyan-400'
+                          : 'text-[var(--text-muted)]'
                       }`}
                       aria-hidden="true"
                     />
@@ -344,10 +336,10 @@ export function HistoriaCruxSpine({
                   </span>
                   {item.badge && (
                     <span
-                      className={`shrink-0 font-era text-[10.5px] font-semibold tabular-nums ${
+                      className={`shrink-0 font-mono text-[10px] font-medium tabular-nums ${
                         item.active
-                          ? 'text-violet-800 dark:text-amber-300'
-                          : 'text-slate-500 dark:text-violet-300/65'
+                          ? 'text-fuchsia-800 dark:text-cyan-300'
+                          : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {item.badge}
@@ -360,19 +352,19 @@ export function HistoriaCruxSpine({
         </div>
 
         {/* Live Vertical Time Gates Rail */}
-        <div className="mt-4 border-t border-[#ddd6eb] pt-3.5 dark:border-violet-300/14">
+        <div className="mt-4 border-t border-[var(--border-crux-subtle)] pt-3.5">
           <div className="flex items-center justify-between gap-2 px-2 pb-2">
-            <p className="font-era text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-violet-300/60">
+            <p className="font-display text-[9.5px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
               Time Gates
             </p>
-            <span className="font-era text-[10px] font-semibold tabular-nums text-slate-500 dark:text-violet-300/65">
+            <span className="font-mono text-[10px] font-medium tabular-nums text-[var(--text-muted)]">
               {summary.stepsDone}/{summary.stepsTotal}
             </span>
           </div>
 
           <ol
             aria-label="Historia Crux Time Gates"
-            className="relative ml-2 space-y-0.5 border-l border-violet-500/30 pl-3.5 dark:border-violet-300/25"
+            className="relative ml-2 space-y-0.5 border-l border-violet-600/45 pl-3.5 dark:border-cyan-400/35"
           >
             {TIME_GATE_RAIL.map((node) =>
               node.kind === 'single' ? (
@@ -381,11 +373,11 @@ export function HistoriaCruxSpine({
                 <li key="branch-ep-03" className="relative py-0.5">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -left-[14px] top-1/2 h-px w-[24px] bg-violet-500/30 dark:bg-violet-300/25"
+                    className="pointer-events-none absolute -left-[14px] top-1/2 h-px w-[24px] bg-violet-600/45 dark:bg-cyan-400/35"
                   />
                   <ol
                     aria-label="Episode 3 branching gates"
-                    className="relative ml-2.5 space-y-0.5 border-l border-violet-500/30 pl-3 dark:border-violet-300/25"
+                    className="relative ml-2.5 space-y-0.5 border-l border-sky-700/50 pl-3 dark:border-cyan-400/45"
                   >
                     {node.episodes.map((ep) => renderEpisodeRow(ep, true))}
                   </ol>
@@ -397,16 +389,16 @@ export function HistoriaCruxSpine({
       </div>
 
       {/* Pinned Bottom Utility Strip */}
-      <div className="shrink-0 border-t border-[#ddd6eb] bg-[var(--bg-spine)] px-3 py-2.5 dark:border-violet-300/16">
+      <div className="shrink-0 border-t border-[var(--border-crux-subtle)] bg-[var(--bg-spine)] px-3 py-2.5">
         <button
           type="button"
           aria-pressed={spoilerSafe}
           onClick={onToggleSpoiler}
           title="Toggle story spoiler redaction"
-          className={`flex h-8 w-full items-center justify-between gap-2 rounded-[3px] border px-2.5 font-era text-[11px] font-bold tracking-[0.04em] transition-colors ${
+          className={`flex h-9 w-full items-center justify-between gap-2 rounded-[2px] border px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] transition-colors ${
             spoilerSafe
-              ? 'border-fuchsia-600/40 bg-fuchsia-500/10 text-fuchsia-950 hover:bg-fuchsia-500/15 dark:border-fuchsia-400/40 dark:text-fuchsia-200 dark:hover:bg-fuchsia-400/15'
-              : 'border-amber-600/45 bg-amber-500/12 text-amber-950 hover:bg-amber-500/18 dark:border-amber-400/45 dark:text-amber-200 dark:hover:bg-amber-400/18'
+              ? 'border-fuchsia-700/50 bg-fuchsia-600/10 text-fuchsia-950 hover:bg-fuchsia-600/16 dark:border-fuchsia-400/45 dark:text-fuchsia-200 dark:hover:bg-fuchsia-400/18'
+              : 'border-amber-700/55 bg-amber-500/14 text-amber-950 hover:bg-amber-500/20 dark:border-amber-400/50 dark:text-amber-200 dark:hover:bg-amber-400/20'
           }`}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -419,8 +411,8 @@ export function HistoriaCruxSpine({
           </span>
           <span
             aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              spoilerSafe ? 'bg-fuchsia-600 dark:bg-fuchsia-400' : 'bg-amber-600 dark:bg-amber-400'
+            className={`h-2 w-2 rounded-full ${
+              spoilerSafe ? 'bg-fuchsia-700 dark:bg-fuchsia-400' : 'bg-amber-700 dark:bg-amber-400'
             }`}
           />
         </button>
@@ -430,23 +422,23 @@ export function HistoriaCruxSpine({
             type="button"
             onClick={onToggleTheme}
             aria-label={`${theme === 'dark' ? 'Cosmic Dark' : 'Astral Light'} — switch to ${theme === 'dark' ? 'Astral Light' : 'Cosmic Dark'} mode`}
-            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-[3px] border border-[#ddd6eb] bg-white px-2 font-era text-[11px] font-bold text-slate-800 transition-colors hover:border-violet-500/60 hover:bg-violet-50/70 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-100 dark:hover:border-amber-400/50 dark:hover:bg-[#15112c]"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-2 font-mono text-[10.5px] font-medium text-[var(--text-primary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/70 dark:hover:border-cyan-400 dark:hover:bg-[#18133a]"
           >
             {theme === 'dark' ? (
-              <Moon className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+              <Moon className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
             ) : (
-              <Sun className="h-3.5 w-3.5 shrink-0 text-violet-700" aria-hidden="true" />
+              <Sun className="h-3.5 w-3.5 shrink-0 text-fuchsia-700" aria-hidden="true" />
             )}
-            <span className="truncate">{theme === 'dark' ? 'Cosmic Dark' : 'Astral Light'}</span>
+            <span className="truncate">{theme === 'dark' ? 'Void Dark' : 'Astral Light'}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenBackup}
             aria-label="Backup and restore progress"
-            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-[3px] border border-[#ddd6eb] bg-white px-2 font-era text-[11px] font-bold text-slate-800 transition-colors hover:border-violet-500/60 hover:bg-violet-50/70 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-100 dark:hover:border-amber-400/50 dark:hover:bg-[#15112c]"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-2 font-mono text-[10.5px] font-medium text-[var(--text-primary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/70 dark:hover:border-cyan-400 dark:hover:bg-[#18133a]"
           >
-            <Download className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-fuchsia-300" aria-hidden="true" />
             <span>Backup</span>
           </button>
         </div>

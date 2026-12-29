@@ -63,7 +63,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
     <section aria-labelledby="crux-graph-title" className="crux-frame space-y-3 rounded-[3px] p-4 sm:p-5">
       <div>
         <p className="crux-eyebrow">Time-Gate Schematic</p>
-        <h3 id="crux-graph-title" className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-violet-50">
+        <h3 id="crux-graph-title" className="mt-1 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl">
           Historia Crux Gate Connections
         </h3>
       </div>
@@ -147,7 +147,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
                   y="16"
                   className="fill-slate-800 dark:fill-slate-200"
                   fontSize="16.5"
-                  fontFamily='"Inter", system-ui, sans-serif'
+                  fontFamily="var(--font-sans)"
                   fontWeight="600"
                 >
                   {title}
@@ -189,7 +189,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
                   className={isMerge ? 'fill-fuchsia-950 dark:fill-fuchsia-50' : 'fill-slate-900 dark:fill-slate-50'}
                   fontSize="17"
                   fontWeight="700"
-                  fontFamily='"Exo 2", "Inter", sans-serif'
+                  fontFamily="var(--font-display)"
                 >
                   {label(node)}
                 </text>
@@ -200,7 +200,7 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
                   className={isMerge ? 'fill-fuchsia-800 dark:fill-fuchsia-200' : 'fill-violet-800 dark:fill-violet-200'}
                   fontSize="13.5"
                   fontWeight="500"
-                  fontFamily='"Inter", system-ui, sans-serif'
+                  fontFamily="var(--font-sans)"
                 >
                   {node.era}
                 </text>

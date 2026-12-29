@@ -6,6 +6,7 @@ import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import type { FragmentEntry } from '../../types/guide';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
 import { SpoilerText } from '../ui/SpoilerText';
+import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 
 export interface FragmentJump {
   anchorId?: string;
@@ -61,16 +62,16 @@ const FragmentRow = memo(function FragmentRow({
         accent="gold"
       />
       <div className="min-w-0 flex-1 space-y-1 pt-0.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-era text-xs font-bold tabular-nums text-violet-800 dark:text-violet-300">
+            <span className="font-mono text-xs font-medium tabular-nums text-fuchsia-800 dark:text-cyan-300">
               #{fragment.padded}
             </span>
             <h3
-              className={`font-display text-lg font-bold leading-snug ${
+              className={`font-display text-[15px] font-bold leading-snug tracking-[0.02em] ${
                 done
                   ? 'text-slate-500 line-through dark:text-slate-400'
-                  : 'text-slate-950 dark:text-violet-50'
+                  : 'text-[var(--text-primary)]'
               }`}
             >
               <SpoilerText
@@ -80,7 +81,7 @@ const FragmentRow = memo(function FragmentRow({
               />
             </h3>
           </div>
-          <p className="font-era text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+          <p className="crux-stamp crux-stamp-cyan text-[10px]">
             {fragment.displayCat} · {fragment.displayEra}
           </p>
         </div>
@@ -226,25 +227,30 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Fragment Ledger</p>
-            <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
-              <Sparkles className="h-6 w-6 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+              <Sparkles className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" aria-hidden="true" />
               All 160 Fragments ({collectedCount}/160)
             </h2>
-            <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">
+            <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
               Grouped across all 13 in-game Fragment Categories. Collecting all 160 unlocks{' '}
               <strong>Defragmented</strong>, the <strong>Clock Master</strong> skill, and the
               post-credits Secret Ending.
             </p>
           </div>
-          <div className="rounded-[3px] border border-amber-500/35 bg-amber-500/[0.06] px-4 py-2.5 text-right">
-            <span className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+          <div className="rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-4 py-2.5 text-right">
+            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Defragmented
             </span>
-            <p className="font-display text-3xl font-bold tabular-nums leading-none text-amber-900 dark:text-amber-300">
+            <p className="mt-0.5 font-mono text-2xl font-medium tabular-nums leading-none text-fuchsia-800 dark:text-cyan-300">
               {pct}%
             </p>
           </div>
         </div>
+        <TemporalProgressBar
+          percent={(collectedCount / 160) * 100}
+          label="160 Fragments collected"
+          size="md"
+        />
 
         {/* Category Pills */}
         <div

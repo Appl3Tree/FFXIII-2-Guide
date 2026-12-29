@@ -128,7 +128,7 @@ export function ArchylteWeatherSvg({
       <div>
         <h3
           id="archylte-weather-svg-title"
-          className="font-display text-xl font-bold text-slate-950 dark:text-violet-50"
+          className="font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)]"
         >
           Archylte Steppe Weather Lever Guide
         </h3>
@@ -168,7 +168,7 @@ export function ArchylteWeatherSvg({
                   className="fill-slate-800 dark:fill-slate-200"
                   fontSize="12"
                   fontWeight="700"
-                  fontFamily='"Exo 2", "Inter", sans-serif'
+                  fontFamily="var(--font-display)"
                 >
                   WEATHER CONTROL DEVICE
                 </text>
@@ -177,7 +177,7 @@ export function ArchylteWeatherSvg({
                   y="44"
                   className="fill-slate-600 dark:fill-slate-400"
                   fontSize="11.5"
-                  fontFamily='"Inter", system-ui, sans-serif'
+                  fontFamily="var(--font-sans)"
                 >
                   Big Game Hunter (4 Bosses) + 3 Statues
                 </text>
@@ -189,7 +189,7 @@ export function ArchylteWeatherSvg({
                 className="fill-slate-800 dark:fill-slate-200"
                 fontSize="12"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
                 letterSpacing="0.06em"
               >
                 WEATHER CONTROL DEVICE — BIG GAME HUNTER (4 BOSSES) + 3 GIGANTUAR STATUES
@@ -239,7 +239,7 @@ export function ArchylteWeatherSvg({
                       className={card.titleFill}
                       fontSize="15.5"
                       fontWeight="700"
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {card.title}
                     </text>
@@ -250,7 +250,7 @@ export function ArchylteWeatherSvg({
                       className={active ? 'fill-slate-900 dark:fill-white' : card.titleFill}
                       fontSize="11"
                       fontWeight={active ? '700' : '500'}
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {active ? '● SELECTED' : 'Tap to inspect'}
                     </text>
@@ -271,7 +271,7 @@ export function ArchylteWeatherSvg({
                       className="fill-slate-900 dark:fill-slate-100"
                       fontSize="11.5"
                       fontWeight="700"
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {card.levers}
                     </text>
@@ -287,7 +287,7 @@ export function ArchylteWeatherSvg({
                       className="fill-amber-900 dark:fill-amber-200"
                       fontSize="13"
                       fontWeight="700"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Boss: {card.boss}
                     </text>
@@ -296,7 +296,7 @@ export function ArchylteWeatherSvg({
                       y="111"
                       className="fill-slate-800 dark:fill-slate-200"
                       fontSize="12.5"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Key: {card.rare}
                     </text>
@@ -305,7 +305,7 @@ export function ArchylteWeatherSvg({
                       y="132"
                       className="fill-slate-600 dark:fill-slate-300"
                       fontSize="12"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Note: {card.extra}
                     </text>
@@ -325,7 +325,7 @@ export function ArchylteWeatherSvg({
                       className={card.titleFill}
                       fontSize="15"
                       fontWeight="700"
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {card.title}
                     </text>
@@ -346,7 +346,7 @@ export function ArchylteWeatherSvg({
                       className="fill-slate-900 dark:fill-slate-100"
                       fontSize="10"
                       fontWeight="700"
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {card.levers}
                     </text>
@@ -357,7 +357,7 @@ export function ArchylteWeatherSvg({
                       className="fill-amber-900 dark:fill-amber-200"
                       fontSize="11"
                       fontWeight="700"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Boss: {card.boss}
                     </text>
@@ -366,7 +366,7 @@ export function ArchylteWeatherSvg({
                       y="109"
                       className="fill-slate-800 dark:fill-slate-200"
                       fontSize="10.5"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Key: {card.rare}
                     </text>
@@ -375,7 +375,7 @@ export function ArchylteWeatherSvg({
                       y="132"
                       className="fill-slate-600 dark:fill-slate-300"
                       fontSize="10"
-                      fontFamily='"Inter", system-ui, sans-serif'
+                      fontFamily="var(--font-sans)"
                     >
                       Note: {card.extra}
                     </text>
@@ -385,7 +385,7 @@ export function ArchylteWeatherSvg({
                       className={active ? 'fill-slate-900 dark:fill-white' : card.titleFill}
                       fontSize="9.5"
                       fontWeight={active ? '700' : '500'}
-                      fontFamily='"Exo 2", "Inter", sans-serif'
+                      fontFamily="var(--font-display)"
                     >
                       {active ? '● SELECTED' : 'Click to inspect'}
                     </text>

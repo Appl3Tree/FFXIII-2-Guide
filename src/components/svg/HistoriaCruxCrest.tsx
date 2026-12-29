@@ -41,14 +41,14 @@ export const HistoriaCruxCrest = memo(function HistoriaCruxCrest({
     >
       <defs>
         <linearGradient id={ringGradId} x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="var(--accent-gold)" />
+          <stop offset="0%" stopColor="var(--accent-magenta)" />
           <stop offset="52%" stopColor="var(--accent-violet)" />
-          <stop offset="100%" stopColor="var(--accent-magenta)" />
+          <stop offset="100%" stopColor="var(--accent-cyan)" />
         </linearGradient>
         <linearGradient id={orbitGradId} x1="10" y1="82" x2="90" y2="18" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="var(--accent-crystal)" />
+          <stop offset="0%" stopColor="var(--accent-cyan)" />
           <stop offset="50%" stopColor="var(--accent-violet)" />
-          <stop offset="100%" stopColor="var(--accent-gold)" />
+          <stop offset="100%" stopColor="var(--accent-magenta)" />
         </linearGradient>
       </defs>
 
@@ -125,27 +125,27 @@ export const HistoriaCruxCrest = memo(function HistoriaCruxCrest({
         cx="50"
         cy="50"
         r="24"
-        className="fill-white/95 stroke-violet-500/40 dark:fill-[#0e0b1f] dark:stroke-violet-300/35"
+        className="fill-white/95 stroke-violet-600/50 dark:fill-[#0f0c24] dark:stroke-cyan-400/45"
         strokeWidth="1.25"
       />
 
-      {/* XIII-2 serif display numeral */}
+      {/* XIII-2 Orbitron display numeral */}
       <text
         x="50"
-        y="55.5"
+        y="54.5"
         textAnchor="middle"
-        className="fill-slate-900 dark:fill-violet-50"
-        fontFamily='"Cormorant Garamond", Georgia, serif'
+        className="fill-[#191433] dark:fill-[#f5f2ff]"
+        fontFamily="var(--font-display)"
         fontWeight="700"
-        fontSize="16.5"
-        letterSpacing="0.06em"
+        fontSize="12.5"
+        letterSpacing="0.04em"
       >
         XIII-2
       </text>
 
       {/* Orbital time-gate nodes */}
-      <circle cx="17" cy="67" r="2.6" className="fill-sky-600 dark:fill-sky-400" />
-      <circle cx="83" cy="33" r="2.6" className="fill-fuchsia-600 dark:fill-fuchsia-400" />
+      <circle cx="17" cy="67" r="3" className="fill-sky-600 dark:fill-cyan-400" />
+      <circle cx="83" cy="33" r="3" className="fill-fuchsia-700 dark:fill-fuchsia-400" />
     </svg>
   );
 });

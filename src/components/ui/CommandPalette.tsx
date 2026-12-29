@@ -199,11 +199,11 @@ export function CommandPalette({
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 font-era text-[11px] font-semibold text-slate-700 dark:bg-crux-800 dark:text-violet-200">
+                      <span className="crux-stamp text-[10px]">
                         {KIND_LABELS[item.kind]}
                       </span>
                       {item.isMissable && (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-rose-50 px-2 py-0.5 font-era text-[11px] font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
+                        <span className="crux-stamp crux-stamp-rose text-[10px]">
                           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                           Missable
                         </span>

@@ -18,7 +18,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, { failed: boolean
     return (
       <section
         role="alert"
-        className={`crux-panel space-y-3 rounded-xl p-4 text-sm text-slate-800 dark:text-slate-200${
+        className={`crux-panel space-y-3 p-4 text-sm text-[var(--text-primary)]${
           this.props.floating ? ' fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl' : ''
         }`}
       >
@@ -30,7 +30,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, { failed: boolean
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className="min-h-11 rounded-lg bg-violet-700 px-3.5 text-sm font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
+            className="min-h-11 rounded-[2px] border border-violet-800 bg-violet-700 px-3.5 font-display text-xs font-bold uppercase tracking-[0.05em] text-white hover:bg-violet-800 dark:border-cyan-400 dark:bg-cyan-400 dark:text-[#070614] dark:hover:bg-cyan-300"
             onClick={() => window.location.reload()}
           >
             Reload guide
@@ -38,7 +38,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, { failed: boolean
           {this.props.onDismiss && (
             <button
               type="button"
-              className="min-h-11 rounded-lg border border-[#7c7295] bg-white px-3.5 text-sm font-semibold text-slate-900 hover:bg-violet-50/70 dark:border-violet-300/35 dark:bg-crux-800 dark:text-violet-100 dark:hover:bg-crux-700"
+              className="min-h-11 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-3.5 font-mono text-xs font-medium uppercase text-[var(--text-primary)] hover:bg-[var(--bg-surface-tint)]"
               onClick={this.props.onDismiss}
             >
               Dismiss

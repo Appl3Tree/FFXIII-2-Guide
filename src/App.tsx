@@ -118,9 +118,9 @@ function ScrollToTopButton() {
         window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       }}
       aria-label="Scroll back to top"
-      className="fixed bottom-5 right-5 z-30 inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-[#ddd6eb] bg-white px-3 py-2 font-era text-xs font-bold uppercase tracking-[0.08em] text-slate-900 shadow-lg hover:border-violet-500/60 hover:bg-violet-50 dark:border-violet-300/25 dark:bg-[#15112c] dark:text-violet-100 dark:hover:border-amber-400/50"
+      className="fixed bottom-5 right-5 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-strong)] px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-lg transition-colors hover:border-fuchsia-600 hover:bg-violet-50 dark:hover:border-cyan-400 dark:hover:bg-[#1c1642]"
     >
-      <ArrowUp className="h-3.5 w-3.5 text-violet-700 dark:text-amber-400" aria-hidden="true" />
+      <ArrowUp className="h-3.5 w-3.5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
       Top
     </button>
   );
@@ -471,12 +471,12 @@ export function App() {
               : 'Synced';
 
   const syncBtnClass = hasSyncIssue
-    ? 'border-rose-500/45 bg-rose-500/12 text-rose-900 dark:text-rose-200'
+    ? 'border-rose-600/60 bg-rose-500/12 text-rose-900 dark:border-rose-400/55 dark:text-rose-200'
     : syncStatus === 'conflict' || syncStatus === 'loading-cloud'
-      ? 'border-amber-500/45 bg-amber-500/12 text-amber-900 dark:text-amber-200'
+      ? 'border-amber-600/60 bg-amber-500/12 text-amber-950 dark:border-amber-400/55 dark:text-amber-200'
       : user
-        ? 'border-emerald-500/45 bg-emerald-500/12 text-emerald-900 dark:text-emerald-200'
-        : 'border-[#ddd6eb] bg-white text-slate-800 hover:bg-violet-50/70 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-100 dark:hover:bg-[#15112c]';
+        ? 'border-emerald-600/60 bg-emerald-500/12 text-emerald-950 dark:border-emerald-400/55 dark:text-emerald-200'
+        : 'border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-violet-50/80 dark:hover:border-cyan-400 dark:hover:bg-[#18133a]';
 
   const handleSpineNavigate = useCallback(
     (next: ActiveView) => {
@@ -533,7 +533,7 @@ export function App() {
         {/* Persistent Left Historia Crux Navigation Spine (Desktop >= 1024px) */}
         <aside
           aria-label="Historia Crux navigation spine"
-          className="hidden border-r border-[#ddd6eb] bg-[var(--bg-spine)] dark:border-violet-300/16 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
+          className="hidden border-r border-[var(--border-crux)] bg-[var(--bg-spine)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
         >
           <HistoriaCruxSpine
             isDesktop
@@ -554,14 +554,14 @@ export function App() {
 
         {/* Right Workspace Column */}
         <div className="flex min-h-screen min-w-0 flex-col">
-          {/* Single slim sticky 52px Top Telemetry Bar */}
+          {/* Persistent Sticky Historia Crux Telemetry Bar */}
           <header
             ref={headerRef}
             data-crux-sticky-nav
-            className="sticky top-0 z-30 border-b border-[#ddd6eb] bg-[var(--bg-canvas)] dark:border-violet-300/16 dark:bg-[#070514]"
+            className="sticky top-0 z-30 border-b border-[var(--border-crux)] bg-[var(--bg-header)]"
           >
-            <div className="mx-auto flex min-h-[52px] w-full max-w-[1160px] items-center justify-between gap-2 px-4 py-1.5 sm:px-7">
-              <div className="flex min-w-0 items-center gap-2.5">
+            <div className="mx-auto flex min-h-[58px] w-full max-w-[1160px] items-center justify-between gap-2 px-3.5 py-1.5 sm:px-7">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                 <button
                   ref={menuBtnRef}
                   type="button"
@@ -569,22 +569,40 @@ export function App() {
                   aria-label="Open navigation menu"
                   aria-expanded={drawerOpen}
                   aria-controls="historia-crux-drawer"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-[#ddd6eb] bg-white text-slate-800 transition-colors hover:border-violet-500/60 hover:bg-violet-50/70 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-100 dark:hover:border-amber-400/50 dark:hover:bg-[#15112c] lg:hidden"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/70 dark:hover:border-cyan-400 dark:hover:bg-[#18133a] lg:hidden"
                 >
                   <Menu className="h-4 w-4" aria-hidden="true" />
                 </button>
 
-                <div className="flex min-w-0 items-center gap-1.5 font-era text-xs font-bold tracking-[0.06em]">
-                  <span className="hidden shrink-0 text-[10.5px] uppercase tracking-[0.16em] text-slate-500 dark:text-violet-300/65 sm:inline">
+                <a
+                  href="https://appl3tree.github.io/FF-Guides/"
+                  className="crux-hub-link group shrink-0 whitespace-nowrap"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-sm leading-none text-fuchsia-700 transition-transform group-hover:-translate-x-0.5 dark:text-cyan-400"
+                  >
+                    ←
+                  </span>
+                  <span>All Guides</span>
+                </a>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden h-5 w-px shrink-0 bg-[var(--border-crux-subtle)] sm:inline-block"
+                />
+
+                <div className="flex min-w-0 items-center gap-1.5 font-display text-[11px] font-bold tracking-[0.07em] sm:text-xs">
+                  <span className="hidden shrink-0 text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] md:inline">
                     HISTORIA CRUX
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden shrink-0 text-slate-400 dark:text-violet-400/45 sm:inline"
+                    className="hidden shrink-0 font-mono text-fuchsia-700/70 dark:text-cyan-400/70 md:inline"
                   >
-                    /
+                    //
                   </span>
-                  <span className="truncate text-slate-950 dark:text-violet-50">
+                  <span className="truncate uppercase text-[var(--text-primary)]">
                     {breadcrumbLeaf}
                   </span>
                 </div>
@@ -594,16 +612,16 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="inline-flex h-9 min-w-11 items-center justify-center gap-2 rounded-[3px] border border-[#ddd6eb] bg-white px-2.5 text-xs text-slate-600 transition-colors hover:border-violet-500/60 hover:bg-violet-50/60 dark:border-violet-300/20 dark:bg-[#0e0b1f] dark:text-violet-200/80 dark:hover:border-amber-400/50 dark:hover:bg-[#15112c] sm:w-64 sm:min-w-0 sm:justify-start sm:px-3 md:w-72 lg:w-80"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/60 dark:hover:border-cyan-400 dark:hover:bg-[#18133a] sm:w-56 sm:min-w-0 sm:justify-start sm:px-3 md:w-64 lg:w-72"
                 >
                   <Search
-                    className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-amber-400"
+                    className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-cyan-400"
                     aria-hidden="true"
                   />
                   <span className="sr-only text-left sm:not-sr-only sm:inline sm:truncate">
-                    Search eras, fragments, enemies, items…
+                    Search eras, fragments, enemies…
                   </span>
-                  <kbd className="ml-auto hidden shrink-0 rounded-[2px] border border-[#ddd6eb] bg-[#f7f5fb] px-1.5 py-0.5 font-era text-[10px] font-bold text-slate-600 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-violet-200 md:inline">
+                  <kbd className="ml-auto hidden shrink-0 rounded-[1px] border border-[var(--border-crux-subtle)] bg-[var(--bg-surface-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)] md:inline">
                     Ctrl K
                   </kbd>
                 </button>
@@ -612,7 +630,7 @@ export function App() {
                   type="button"
                   onClick={() => setAuthOpen(true)}
                   aria-label={`Save and sync (${syncLabel})`}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-[3px] border px-2.5 font-era text-xs font-bold ${syncBtnClass}`}
+                  className={`inline-flex h-11 items-center gap-1.5 rounded-[2px] border px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] transition-colors ${syncBtnClass}`}
                 >
                   {hasSyncIssue ? (
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -625,6 +643,10 @@ export function App() {
                 </button>
               </div>
             </div>
+            <div
+              aria-hidden="true"
+              className="h-[1.5px] w-full bg-gradient-to-r from-[var(--accent-magenta)] via-[var(--accent-violet)] to-[var(--accent-cyan)] opacity-75"
+            />
           </header>
 
           <main
@@ -636,16 +658,16 @@ export function App() {
               <div
                 role="group"
                 aria-label="DLC and Trophies section switcher"
-                className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-[3px] border border-[#ddd6eb] bg-white p-1 dark:border-violet-300/18 dark:bg-[#0e0b1f]"
+                className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] p-1"
               >
                 <button
                   type="button"
                   aria-pressed={activeView === 'achievements'}
                   onClick={() => switchDlcTrophiesSubTab('achievements')}
-                  className={`inline-flex min-h-9 items-center gap-2 rounded-[2px] border px-4 font-era text-xs font-bold tracking-[0.02em] sm:text-[13px] ${
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-[2px] border px-4 font-display text-[11px] font-bold uppercase tracking-[0.05em] sm:text-xs ${
                     activeView === 'achievements'
-                      ? 'border-violet-700 bg-violet-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#060510]'
-                      : 'border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-violet-50'
+                      ? 'border-violet-800 bg-violet-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-[#070614]'
+                      : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
@@ -655,10 +677,10 @@ export function App() {
                   type="button"
                   aria-pressed={activeView === 'dlc'}
                   onClick={() => switchDlcTrophiesSubTab('dlc')}
-                  className={`inline-flex min-h-9 items-center gap-2 rounded-[2px] border px-4 font-era text-xs font-bold tracking-[0.02em] sm:text-[13px] ${
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-[2px] border px-4 font-display text-[11px] font-bold uppercase tracking-[0.05em] sm:text-xs ${
                     activeView === 'dlc'
-                      ? 'border-violet-700 bg-violet-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#060510]'
-                      : 'border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-violet-50'
+                      ? 'border-violet-800 bg-violet-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-[#070614]'
+                      : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Swords className="h-3.5 w-3.5" aria-hidden="true" />
@@ -741,14 +763,14 @@ export function App() {
 
           <ScrollToTopButton />
 
-          <footer className="border-t border-[#ebe6f4] px-4 py-4 text-xs text-slate-600 dark:border-violet-300/12 dark:text-slate-400 sm:px-7">
+          <footer className="border-t border-[var(--border-crux-subtle)] px-4 py-4 text-xs text-[var(--text-secondary)] sm:px-7">
             <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2">
               <p>Final Fantasy XIII-2 100% Guide · Progress saves automatically in this browser.</p>
               <a
                 href="https://github.com/Appl3Tree/FFXIII-2-Guide"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-violet-800 underline underline-offset-4 hover:text-violet-950 dark:text-violet-300 dark:hover:text-violet-100"
+                className="font-mono font-medium text-violet-800 underline underline-offset-4 hover:text-fuchsia-800 dark:text-cyan-300 dark:hover:text-fuchsia-300"
               >
                 GitHub
               </a>
@@ -772,7 +794,7 @@ export function App() {
             aria-modal="true"
             aria-label="Historia Crux navigation"
             tabIndex={-1}
-            className="fixed inset-y-0 left-0 z-50 flex w-[284px] max-w-[85vw] flex-col border-r border-[#ddd6eb] bg-[var(--bg-spine)] shadow-2xl dark:border-violet-300/20"
+            className="fixed inset-y-0 left-0 z-50 flex w-[284px] max-w-[85vw] flex-col border-r border-[var(--border-crux)] bg-[var(--bg-spine)] shadow-2xl"
           >
             <HistoriaCruxSpine
               isDesktop={false}

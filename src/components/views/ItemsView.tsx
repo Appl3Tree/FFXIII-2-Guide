@@ -500,15 +500,15 @@ const CatalogItemRow = memo(function CatalogItemRow({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-lg font-bold leading-snug text-slate-950 dark:text-violet-50">
+          <h3 className="font-display text-[15px] font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)]">
             {cleanName}
           </h3>
-          <span className="rounded-[2px] border border-[#ddd6eb] bg-[#faf8fe] px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:border-violet-300/20 dark:bg-[#15112c] dark:text-violet-200">
+          <span className="crux-stamp text-[10px]">
             {entry.type}
           </span>
           <AvailabilityBadge availability={entry.availability} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 font-era text-[11px] font-semibold tabular-nums text-slate-700 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-x-3 font-mono text-[11px] font-medium tabular-nums text-[var(--text-secondary)]">
           <span>Buy: {cleanPrice}</span>
           <span>Sell: {formatSellValue(entry.sellValue)}</span>
         </div>
@@ -668,23 +668,23 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Items &amp; Gear Encyclopedia</p>
-            <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
-              <ShoppingBag className="h-6 w-6 text-violet-700 dark:text-amber-400" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+              <ShoppingBag className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
               Complete Equipment, Shop &amp; Drop Catalog ({TOTAL_CATALOG_COUNT})
             </h2>
-            <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">
+            <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
               Every weapon, accessory, battle consumable, monster material, synthesis component,
               key item, and adornment — with Chocolina era unlocks, resale values, release notes,
               and direct Bestiary drop links.
             </p>
           </div>
-          <div className="rounded-[3px] border border-violet-500/30 bg-violet-500/[0.06] px-4 py-2.5 text-right dark:border-amber-400/30 dark:bg-amber-400/[0.06]">
-            <span className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+          <div className="rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-4 py-2.5 text-right">
+            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               {activeTabInfo.label}
             </span>
-            <p className="font-display text-3xl font-bold tabular-nums leading-none text-violet-900 dark:text-amber-300">
+            <p className="mt-0.5 font-mono text-2xl font-medium tabular-nums leading-none text-fuchsia-800 dark:text-cyan-300">
               {filtered.length}
-              <span className="text-lg font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-sm text-[var(--text-muted)]">
                 /{activeTabInfo.count}
               </span>
             </p>

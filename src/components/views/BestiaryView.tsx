@@ -35,6 +35,7 @@ import type { BestiaryEntry } from '../../types/guide';
 import { ArchylteWeatherSvg } from '../svg/ArchylteWeatherSvg';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
 import { SpoilerText } from '../ui/SpoilerText';
+import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 
 export interface BestiaryJump {
   anchorId: string;
@@ -793,11 +794,11 @@ export function BestiaryView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="crux-eyebrow">Bestiary Encyclopedia &amp; Enemy Reports</p>
-              <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50">
-                <BookOpen className="h-6 w-6 text-violet-700 dark:text-violet-400" aria-hidden="true" />
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+                <BookOpen className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
                 Academic Rank: Monster Professor ({baseDone}/{TOTAL_BASE_BESTIARY} · {basePct}%)
               </h2>
-              <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+              <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
                 Full combat lookup and Enemy Report tracker turned in to Dr. M in Academia 4XX AF.
                 Requires defeating all <strong>212 non-DLC</strong> report entries once — taming,
                 DLC Coliseum bosses ({dlcDone}/22 tracked separately), and the {extraCount}{' '}
@@ -809,7 +810,7 @@ export function BestiaryView({
               aria-expanded={rosterOpen}
               aria-controls="bestiary-roster-panel"
               onClick={() => setRosterOpen((v) => !v)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-[3px] bg-violet-700 px-4 text-xs font-semibold text-white hover:bg-violet-800 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-[2px] border border-violet-800 bg-violet-700 px-4 font-display text-[11px] font-bold uppercase tracking-[0.05em] text-white hover:bg-violet-800 dark:border-cyan-400 dark:bg-cyan-400 dark:text-[#070614] dark:hover:bg-cyan-300"
             >
               {rosterOpen ? (
                 <>
@@ -825,14 +826,20 @@ export function BestiaryView({
             </button>
           </div>
 
+          <TemporalProgressBar
+            percent={(baseDone / TOTAL_BASE_BESTIARY) * 100}
+            label="Base Enemy Report completion"
+            size="md"
+          />
+
           {/* Official 7-Category Breakdown */}
           <div className="flex flex-wrap gap-1.5">
             {BESTIARY_BREAKDOWN.map((b) => (
               <span
                 key={b.category}
-                className="rounded-[2px] border border-[#ddd6eb] bg-[#faf8fe] px-2.5 py-1 font-era text-[11px] font-medium text-slate-700 dark:border-violet-300/15 dark:bg-[#15112c] dark:text-violet-200"
+                className="crux-stamp text-[10px]"
               >
-                {b.category}: <strong className="tabular-nums">{b.count}</strong>
+                {b.category}: {b.count}
               </span>
             ))}
           </div>

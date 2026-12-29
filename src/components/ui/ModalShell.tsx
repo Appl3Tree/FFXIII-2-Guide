@@ -106,22 +106,18 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className={`crux-frame relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[3px] bg-[var(--bg-surface-strong)] shadow-2xl ${maxWidthClass}`}
+        className={`crux-frame relative flex max-h-[90vh] w-full flex-col overflow-hidden bg-[var(--bg-surface-strong)] shadow-2xl ${maxWidthClass}`}
       >
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-violet)] to-[var(--accent-magenta)]"
-        />
-        <div className="flex items-start justify-between gap-4 border-b border-[#ddd6eb] px-5 py-4 dark:border-violet-300/18">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-crux-subtle)] px-5 py-4">
           <div>
             <h2
               id={titleId}
-              className="font-display text-xl font-bold tracking-tight text-slate-950 dark:text-violet-50"
+              className="font-display text-base font-bold uppercase tracking-[0.04em] text-[var(--text-primary)] sm:text-lg"
             >
               {title}
             </h2>
             {subtitle && (
-              <p id={descId} className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              <p id={descId} className="mt-1 text-sm text-[var(--text-secondary)]">
                 {subtitle}
               </p>
             )}
@@ -131,7 +127,7 @@ export function ModalShell({
               type="button"
               onClick={onClose}
               aria-label={`Close ${title}`}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-transparent text-slate-500 transition hover:border-[#ddd6eb] hover:bg-violet-50 hover:text-slate-950 dark:text-slate-400 dark:hover:border-violet-300/25 dark:hover:bg-crux-800 dark:hover:text-violet-100"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-transparent text-[var(--text-secondary)] transition hover:border-[var(--border-crux)] hover:bg-[var(--bg-surface-tint)] hover:text-[var(--text-primary)]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

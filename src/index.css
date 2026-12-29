@@ -1,12 +1,14 @@
-@import '@fontsource/cormorant-garamond/latin-700.css';
-@import '@fontsource/exo-2/latin-600.css';
-@import '@fontsource/exo-2/latin-700.css';
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
-@import '@fontsource/inter/latin-ext-400.css';
-@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/orbitron/latin-600.css';
+@import '@fontsource/orbitron/latin-700.css';
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/space-grotesk/latin-ext-400.css';
+@import '@fontsource/space-grotesk/latin-ext-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
 
 @tailwind base;
 @tailwind components;
@@ -15,45 +17,128 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #f7f5fb;
-    --bg-spine: #efebf8;
+
+    /* Self-hosted Historia Crux typography */
+    --font-display: 'Orbitron', 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Paradox Astral Alabaster — Light Mode */
+    --bg-canvas: #f4f2fa;
+    --bg-spine: #ece7f7;
+    --bg-header: #f8f6fd;
     --bg-surface: #ffffff;
-    --bg-surface-strong: #ffffff;
-    --border-crux: #ddd6eb;
-    --border-crux-subtle: #ebe6f4;
-    --border-reticle: rgba(109, 40, 217, 0.42);
-    --shadow-panel: 0 1px 2px rgba(23, 18, 38, 0.04), 0 10px 26px -18px rgba(49, 27, 94, 0.14);
-    --shadow-panel-strong: 0 14px 34px -16px rgba(49, 27, 94, 0.2);
-    --text-primary: #171226;
-    --text-secondary: #4c4364;
+    --bg-surface-strong: #fdfcff;
+    --bg-surface-tint: #f6f2fe;
+
+    --text-primary: #191433;
+    --text-secondary: #473c6b;
+    --text-muted: #5a4f7c;
+
+    --border-crux: #8f72cc;
+    --border-crux-inner: rgba(162, 28, 175, 0.22);
+    --border-crux-inner-soft: rgba(109, 40, 217, 0.14);
+    --border-crux-subtle: #d6c8ef;
+
     --accent-violet: #6d28d9;
-    --accent-gold: #b45309;
-    --accent-crystal: #0369a1;
     --accent-magenta: #a21caf;
+    --accent-cyan: #0369a1;
+    --accent-crystal: #0369a1;
+    --accent-gold: #9a4604;
+    --accent-rose: #be123c;
+    --accent-emerald: #047857;
+
+    --node-magenta: #a21caf;
+    --node-cyan: #0284c7;
+    --node-ring: rgba(109, 40, 217, 0.22);
+
+    --shadow-frame:
+      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 4px var(--border-crux-inner),
+      0 2px 4px rgba(25, 20, 51, 0.06),
+      0 14px 32px -18px rgba(88, 28, 135, 0.24);
+    --shadow-panel:
+      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 4px var(--border-crux-inner-soft),
+      0 1px 3px rgba(25, 20, 51, 0.05),
+      0 10px 24px -18px rgba(88, 28, 135, 0.18);
+    --shadow-panel-strong:
+      inset 0 0 0 3px var(--bg-surface-strong),
+      inset 0 0 0 4px var(--border-crux-inner),
+      0 18px 40px -16px rgba(49, 27, 94, 0.28);
+
+    --progress-track: #e6def5;
+    --progress-track-border: #9f84d6;
+    --progress-start: #a21caf;
+    --progress-mid: #6d28d9;
+    --progress-end: #0284c7;
+    --progress-sheen: rgba(255, 255, 255, 0.34);
+    --progress-spark: #191433;
+    --progress-tick: rgba(244, 242, 250, 0.72);
+    --progress-milestone: rgba(25, 20, 51, 0.38);
   }
 
   .dark {
     color-scheme: dark;
-    --bg-canvas: #060510;
-    --bg-spine: #090715;
-    --bg-surface: #0e0b1f;
-    --bg-surface-strong: #15112c;
-    --border-crux: rgba(196, 181, 253, 0.16);
-    --border-crux-subtle: rgba(196, 181, 253, 0.1);
-    --border-reticle: rgba(245, 158, 11, 0.45);
-    --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 36px -18px rgba(2, 1, 10, 0.72);
-    --shadow-panel-strong: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px -16px rgba(2, 1, 10, 0.84);
-    --text-primary: #f5f3ff;
-    --text-secondary: #c4b5dc;
+
+    /* Deep Temporal Void — Dark Mode */
+    --bg-canvas: #070614;
+    --bg-spine: #0a081c;
+    --bg-header: #09071a;
+    --bg-surface: #0f0c24;
+    --bg-surface-strong: #151133;
+    --bg-surface-tint: #130f2d;
+
+    --text-primary: #f5f2ff;
+    --text-secondary: #c7bde6;
+    --text-muted: #a498cc;
+
+    --border-crux: rgba(167, 139, 250, 0.38);
+    --border-crux-inner: rgba(34, 211, 238, 0.26);
+    --border-crux-inner-soft: rgba(167, 139, 250, 0.17);
+    --border-crux-subtle: rgba(167, 139, 250, 0.18);
+
     --accent-violet: #a78bfa;
-    --accent-gold: #f59e0b;
-    --accent-crystal: #38bdf8;
     --accent-magenta: #e879f9;
+    --accent-cyan: #22d3ee;
+    --accent-crystal: #38bdf8;
+    --accent-gold: #fbbf24;
+    --accent-rose: #fb7185;
+    --accent-emerald: #34d399;
+
+    --node-magenta: #e879f9;
+    --node-cyan: #22d3ee;
+    --node-ring: rgba(34, 211, 238, 0.32);
+
+    --shadow-frame:
+      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 4px var(--border-crux-inner),
+      0 0 28px -12px rgba(232, 121, 249, 0.28),
+      0 18px 42px -18px rgba(2, 1, 12, 0.9);
+    --shadow-panel:
+      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 4px var(--border-crux-inner-soft),
+      0 14px 34px -18px rgba(2, 1, 12, 0.82);
+    --shadow-panel-strong:
+      inset 0 0 0 3px var(--bg-surface-strong),
+      inset 0 0 0 4px var(--border-crux-inner),
+      0 0 36px -12px rgba(34, 211, 238, 0.22),
+      0 22px 48px -14px rgba(2, 1, 12, 0.92);
+
+    --progress-track: #070515;
+    --progress-track-border: rgba(167, 139, 250, 0.38);
+    --progress-start: #e879f9;
+    --progress-mid: #8b5cf6;
+    --progress-end: #22d3ee;
+    --progress-sheen: rgba(255, 255, 255, 0.26);
+    --progress-spark: #f5f2ff;
+    --progress-tick: rgba(7, 6, 20, 0.62);
+    --progress-milestone: rgba(245, 242, 255, 0.45);
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--bg-canvas);
     color: var(--text-primary);
   }
@@ -61,17 +146,12 @@
   body {
     min-height: 100vh;
     overflow-x: clip;
-    background-color: var(--bg-canvas);
-    background-image: linear-gradient(180deg, rgba(109, 40, 217, 0.035) 0%, transparent 260px);
+    background-color: transparent;
     color: var(--text-primary);
   }
 
-  .dark body {
-    background-color: transparent;
-    background-image: none;
-  }
-
-  .dark body::before {
+  /* Light Mode — Paradox Astral Alabaster Nebula & Elliptical Astrolabe Arcs */
+  body::before {
     content: '';
     position: fixed;
     inset: 0;
@@ -79,56 +159,111 @@
     z-index: -1;
     contain: strict;
     background-image:
-      radial-gradient(1px 1px at 11% 8%, rgba(245, 243, 255, 0.34), transparent),
-      radial-gradient(1px 1px at 27% 19%, rgba(196, 181, 253, 0.26), transparent),
-      radial-gradient(1.25px 1.25px at 44% 12%, rgba(245, 158, 11, 0.28), transparent),
-      radial-gradient(1px 1px at 63% 7%, rgba(245, 243, 255, 0.3), transparent),
-      radial-gradient(1px 1px at 78% 22%, rgba(56, 189, 248, 0.24), transparent),
-      radial-gradient(1.25px 1.25px at 89% 14%, rgba(232, 121, 249, 0.24), transparent),
-      radial-gradient(1px 1px at 18% 42%, rgba(245, 243, 255, 0.2), transparent),
-      radial-gradient(1px 1px at 52% 36%, rgba(196, 181, 253, 0.18), transparent),
-      radial-gradient(1px 1px at 84% 51%, rgba(245, 243, 255, 0.18), transparent),
-      radial-gradient(1px 1px at 31% 68%, rgba(196, 181, 253, 0.16), transparent),
-      radial-gradient(1px 1px at 72% 78%, rgba(245, 158, 11, 0.18), transparent),
       radial-gradient(
-        circle 280px at 84% 20%,
-        transparent 278.5px,
-        rgba(196, 181, 253, 0.03) 279px,
-        rgba(196, 181, 253, 0.03) 280px,
-        transparent 280.5px
+        ellipse 660px 380px at 86% 12%,
+        rgba(162, 28, 175, 0.085),
+        rgba(109, 40, 217, 0.045) 46%,
+        transparent 72%
       ),
       radial-gradient(
-        circle 460px at 84% 20%,
-        transparent 458.5px,
-        rgba(245, 158, 11, 0.024) 459px,
-        rgba(245, 158, 11, 0.024) 460px,
-        transparent 460.5px
+        ellipse 620px 360px at 14% 86%,
+        rgba(3, 105, 161, 0.07),
+        rgba(109, 40, 217, 0.035) 50%,
+        transparent 74%
       ),
       radial-gradient(
-        circle 680px at 84% 20%,
-        transparent 678.5px,
-        rgba(167, 139, 250, 0.022) 679px,
-        rgba(167, 139, 250, 0.022) 680px,
-        transparent 680.5px
+        ellipse 480px 210px at 82% 18%,
+        transparent 208px,
+        rgba(162, 28, 175, 0.095) 209px,
+        rgba(162, 28, 175, 0.095) 210px,
+        transparent 211px
       ),
       radial-gradient(
-        circle 340px at 14% 78%,
-        transparent 338.5px,
-        rgba(56, 189, 248, 0.024) 339px,
-        rgba(56, 189, 248, 0.024) 340px,
-        transparent 340.5px
+        ellipse 740px 320px at 82% 18%,
+        transparent 318px,
+        rgba(109, 40, 217, 0.085) 319px,
+        rgba(109, 40, 217, 0.085) 320px,
+        transparent 321px
       ),
-      linear-gradient(180deg, rgba(21, 17, 44, 0.45) 0%, transparent 280px);
+      radial-gradient(
+        ellipse 560px 240px at 16% 80%,
+        transparent 238px,
+        rgba(3, 105, 161, 0.08) 239px,
+        rgba(3, 105, 161, 0.08) 240px,
+        transparent 241px
+      ),
+      linear-gradient(180deg, rgba(109, 40, 217, 0.045) 0%, transparent 280px);
+  }
+
+  /* Dark Mode — Deep Temporal Void Nebula Washes, Starlight & Elliptical Orbital Arcs */
+  .dark body::before {
+    background-image:
+      radial-gradient(1.25px 1.25px at 9% 11%, rgba(245, 242, 255, 0.42), transparent),
+      radial-gradient(1px 1px at 24% 18%, rgba(232, 121, 249, 0.36), transparent),
+      radial-gradient(1.4px 1.4px at 41% 9%, rgba(34, 211, 238, 0.4), transparent),
+      radial-gradient(1px 1px at 61% 14%, rgba(245, 242, 255, 0.34), transparent),
+      radial-gradient(1.3px 1.3px at 78% 22%, rgba(34, 211, 238, 0.34), transparent),
+      radial-gradient(1.4px 1.4px at 89% 13%, rgba(232, 121, 249, 0.38), transparent),
+      radial-gradient(1px 1px at 17% 44%, rgba(245, 242, 255, 0.24), transparent),
+      radial-gradient(1.2px 1.2px at 54% 39%, rgba(167, 139, 250, 0.26), transparent),
+      radial-gradient(1px 1px at 86% 54%, rgba(245, 242, 255, 0.22), transparent),
+      radial-gradient(1.2px 1.2px at 29% 71%, rgba(34, 211, 238, 0.24), transparent),
+      radial-gradient(1.3px 1.3px at 73% 81%, rgba(232, 121, 249, 0.24), transparent),
+      radial-gradient(
+        ellipse 680px 410px at 84% 15%,
+        rgba(232, 121, 249, 0.14),
+        rgba(139, 92, 246, 0.085) 45%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 620px 390px at 14% 82%,
+        rgba(34, 211, 238, 0.115),
+        rgba(109, 40, 217, 0.065) 48%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 560px 260px at 46% 0%,
+        rgba(124, 58, 237, 0.13),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 500px 220px at 82% 20%,
+        transparent 218.5px,
+        rgba(232, 121, 249, 0.11) 219px,
+        rgba(232, 121, 249, 0.11) 220px,
+        transparent 220.5px
+      ),
+      radial-gradient(
+        ellipse 760px 330px at 82% 20%,
+        transparent 328.5px,
+        rgba(167, 139, 250, 0.085) 329px,
+        rgba(167, 139, 250, 0.085) 330px,
+        transparent 330.5px
+      ),
+      radial-gradient(
+        ellipse 1020px 450px at 82% 20%,
+        transparent 448.5px,
+        rgba(34, 211, 238, 0.065) 449px,
+        rgba(34, 211, 238, 0.065) 450px,
+        transparent 450.5px
+      ),
+      radial-gradient(
+        ellipse 580px 250px at 14% 78%,
+        transparent 248.5px,
+        rgba(34, 211, 238, 0.09) 249px,
+        rgba(34, 211, 238, 0.09) 250px,
+        transparent 250.5px
+      );
   }
 
   select option {
     background-color: #ffffff;
-    color: #171226;
+    color: #191433;
   }
 
   .dark select option {
-    background-color: #130f26;
-    color: #f5f3ff;
+    background-color: #130f2d;
+    color: #f5f2ff;
   }
 
   input[type='search']::-webkit-search-cancel-button {
@@ -141,6 +276,10 @@
     outline-offset: 2px;
   }
 
+  .dark :focus-visible {
+    outline-color: var(--accent-cyan);
+  }
+
   [tabindex='-1']:focus,
   [tabindex='-1']:focus-visible {
     outline: none;
@@ -148,29 +287,100 @@
 }
 
 @layer components {
-  .crux-panel {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-crux);
-    border-radius: 3px;
-    box-shadow: var(--shadow-panel);
-  }
-
-  .crux-panel-strong {
-    background: var(--bg-surface-strong);
-    border: 1px solid var(--border-crux);
-    border-radius: 3px;
-    box-shadow: var(--shadow-panel-strong);
-  }
-
+  /* Double-Ringed Temporal Frame Cards — Signature Historia Crux Chrome */
   .crux-frame {
     position: relative;
     background: var(--bg-surface);
     border: 1px solid var(--border-crux);
-    border-radius: 3px;
+    border-radius: 2px;
+    box-shadow: var(--shadow-frame);
+  }
+
+  /* Luminous magenta -> violet -> cyan top temporal rift rule */
+  .crux-frame::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 50%,
+      var(--accent-cyan) 100%
+    );
+  }
+
+  .dark .crux-frame::before {
+    box-shadow:
+      0 0 12px rgba(232, 121, 249, 0.55),
+      0 0 22px rgba(34, 211, 238, 0.35);
+  }
+
+  /* Four 6px circular orbital corner node dots echoing Historia Crux gate links */
+  .crux-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        circle 3px at 8px 8px,
+        var(--node-magenta) 0 2.6px,
+        var(--node-ring) 2.7px 4.2px,
+        transparent 4.5px
+      ),
+      radial-gradient(
+        circle 3px at calc(100% - 8px) 8px,
+        var(--node-cyan) 0 2.6px,
+        var(--node-ring) 2.7px 4.2px,
+        transparent 4.5px
+      ),
+      radial-gradient(
+        circle 3px at 8px calc(100% - 8px),
+        var(--node-cyan) 0 2.6px,
+        var(--node-ring) 2.7px 4.2px,
+        transparent 4.5px
+      ),
+      radial-gradient(
+        circle 3px at calc(100% - 8px) calc(100% - 8px),
+        var(--node-magenta) 0 2.6px,
+        var(--node-ring) 2.7px 4.2px,
+        transparent 4.5px
+      );
+  }
+
+  /* Secondary Double-Ringed Panel */
+  .crux-panel {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-crux);
+    border-radius: 2px;
     box-shadow: var(--shadow-panel);
   }
 
-  .crux-frame::after {
+  .crux-panel::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1.5px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 52%,
+      var(--accent-cyan) 100%
+    );
+  }
+
+  .crux-panel::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -178,22 +388,326 @@
     z-index: 1;
     border-radius: inherit;
     background:
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 0 / 8px 1px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 0 / 1px 8px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 0 / 8px 1px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 0 / 1px 8px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 100% / 8px 1px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 0 100% / 1px 8px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 100% / 8px 1px no-repeat,
-      linear-gradient(var(--border-reticle), var(--border-reticle)) 100% 100% / 1px 8px no-repeat;
+      radial-gradient(circle 2.5px at 7px 7px, var(--node-magenta) 0 2.2px, transparent 2.8px),
+      radial-gradient(
+        circle 2.5px at calc(100% - 7px) 7px,
+        var(--node-cyan) 0 2.2px,
+        transparent 2.8px
+      ),
+      radial-gradient(
+        circle 2.5px at 7px calc(100% - 7px),
+        var(--node-cyan) 0 2.2px,
+        transparent 2.8px
+      ),
+      radial-gradient(
+        circle 2.5px at calc(100% - 7px) calc(100% - 7px),
+        var(--node-magenta) 0 2.2px,
+        transparent 2.8px
+      );
   }
 
+  .crux-panel-strong {
+    position: relative;
+    background: var(--bg-surface-strong);
+    border: 1px solid var(--border-crux);
+    border-radius: 2px;
+    box-shadow: var(--shadow-panel-strong);
+  }
+
+  /* Time-Gate Matrix Card & Timeline Stop Card (Dual-Layer Temporal Chrome) */
+  .crux-gate-card {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-crux);
+    border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-surface),
+      inset 0 0 0 3px var(--border-crux-inner-soft),
+      0 6px 20px -14px rgba(49, 27, 94, 0.25);
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .crux-gate-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 50%,
+      var(--accent-cyan) 100%
+    );
+    opacity: 0.78;
+  }
+
+  .crux-gate-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(
+        circle 3px at calc(100% - 8px) 8px,
+        var(--node-cyan) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      ),
+      radial-gradient(
+        circle 3px at calc(100% - 8px) calc(100% - 8px),
+        var(--node-magenta) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      );
+  }
+
+  .crux-gate-card:hover {
+    border-color: var(--accent-violet);
+    background: var(--bg-surface-tint);
+  }
+
+  .dark .crux-gate-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-surface-tint),
+      inset 0 0 0 3px rgba(34, 211, 238, 0.34),
+      0 0 24px -10px rgba(34, 211, 238, 0.34);
+  }
+
+  .crux-gate-card[data-active='true'] {
+    border-color: var(--accent-magenta);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-surface),
+      inset 0 0 0 3px rgba(162, 28, 175, 0.35),
+      0 10px 26px -14px rgba(162, 28, 175, 0.35);
+  }
+
+  .dark .crux-gate-card[data-active='true'] {
+    border-color: rgba(232, 121, 249, 0.68);
+    background: #171135;
+    box-shadow:
+      inset 0 0 0 2px #171135,
+      inset 0 0 0 3px rgba(34, 211, 238, 0.35),
+      0 0 26px -10px rgba(232, 121, 249, 0.42);
+  }
+
+  .crux-timeline-card {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-crux);
+    border-radius: 2px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .crux-timeline-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 52%,
+      var(--accent-cyan) 100%
+    );
+    opacity: 0.72;
+  }
+
+  .crux-timeline-card[data-current]::before {
+    opacity: 1;
+  }
+
+  .dark .crux-timeline-card[data-current] {
+    border-color: rgba(34, 211, 238, 0.52);
+    box-shadow:
+      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 4px rgba(232, 121, 249, 0.28),
+      0 0 26px -12px rgba(34, 211, 238, 0.34);
+  }
+
+  /* Sharp Bracketed Era-Stamp Badges ([ AF 005 ] aesthetic) */
+  .crux-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    border-radius: 1px;
+    border: 1px solid rgba(109, 40, 217, 0.46);
+    background: rgba(109, 40, 217, 0.08);
+    padding: 0.16rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: #4c1d95;
+  }
+
+  .crux-stamp::before {
+    content: '[';
+    opacity: 0.68;
+  }
+
+  .crux-stamp::after {
+    content: ']';
+    opacity: 0.68;
+  }
+
+  .dark .crux-stamp {
+    border-color: rgba(167, 139, 250, 0.48);
+    background: rgba(139, 92, 246, 0.14);
+    color: #e9d5ff;
+  }
+
+  .crux-stamp-magenta {
+    border-color: rgba(162, 28, 175, 0.5);
+    background: rgba(162, 28, 175, 0.09);
+    color: #701a75;
+  }
+
+  .dark .crux-stamp-magenta {
+    border-color: rgba(232, 121, 249, 0.52);
+    background: rgba(232, 121, 249, 0.14);
+    color: #f5d0fe;
+  }
+
+  .crux-stamp-cyan {
+    border-color: rgba(3, 105, 161, 0.5);
+    background: rgba(3, 105, 161, 0.09);
+    color: #0c4a6e;
+  }
+
+  .dark .crux-stamp-cyan {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.13);
+    color: #cffafe;
+  }
+
+  .crux-stamp-gold {
+    border-color: rgba(154, 70, 4, 0.52);
+    background: rgba(180, 83, 9, 0.1);
+    color: #78350f;
+  }
+
+  .dark .crux-stamp-gold {
+    border-color: rgba(251, 191, 36, 0.55);
+    background: rgba(245, 158, 11, 0.15);
+    color: #fef3c7;
+  }
+
+  .crux-stamp-rose {
+    border-color: rgba(190, 18, 60, 0.52);
+    background: rgba(190, 18, 60, 0.09);
+    color: #881337;
+  }
+
+  .dark .crux-stamp-rose {
+    border-color: rgba(251, 113, 133, 0.55);
+    background: rgba(244, 63, 94, 0.16);
+    color: #ffe4e6;
+  }
+
+  .crux-stamp-emerald {
+    border-color: rgba(4, 120, 87, 0.5);
+    background: rgba(4, 120, 87, 0.09);
+    color: #064e3b;
+  }
+
+  .dark .crux-stamp-emerald {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.15);
+    color: #d1fae5;
+  }
+
+  /* Luminous Segmented Temporal Progress Bar Track */
+  .crux-progress-track {
+    border-radius: 1px;
+    border: 1px solid var(--progress-track-border);
+    background: var(--progress-track);
+  }
+
+  .dark .crux-progress-glow {
+    box-shadow:
+      0 0 12px -2px rgba(232, 121, 249, 0.42),
+      0 0 16px -3px rgba(34, 211, 238, 0.34);
+  }
+
+  /* Header Persistent Back-Link to FF-Guides Hub */
+  .crux-hub-link {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 2px;
+    border: 1px solid var(--border-crux);
+    background: var(--bg-surface);
+    padding: 0 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    box-shadow: inset 0 0 0 1px var(--border-crux-inner-soft);
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .crux-hub-link::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--accent-magenta), var(--accent-cyan));
+    opacity: 0.85;
+  }
+
+  .crux-hub-link:hover {
+    border-color: var(--accent-magenta);
+    background: var(--bg-surface-tint);
+    color: var(--accent-violet);
+  }
+
+  .dark .crux-hub-link:hover {
+    border-color: var(--accent-cyan);
+    background: #18133a;
+    color: #cffafe;
+    box-shadow:
+      inset 0 0 0 1px rgba(34, 211, 238, 0.3),
+      0 0 16px -6px rgba(34, 211, 238, 0.45);
+  }
+
+  .crux-hub-link:focus-visible {
+    outline: 2px solid var(--accent-violet);
+    outline-offset: 2px;
+  }
+
+  .dark .crux-hub-link:focus-visible {
+    outline-color: var(--accent-cyan);
+  }
+
+  /* Primary Dual-Chamfer Historia Crux Time-Gate CTA */
   .crux-chamfer-cta {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   }
 
   .crux-chamfer-cta:focus-visible {
-    outline: 2px solid var(--accent-gold);
+    outline: 2px solid var(--accent-cyan);
     outline-offset: -3px;
   }
 
@@ -201,20 +715,24 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: 'Exo 2', 'Inter', sans-serif;
-    font-size: 0.6875rem;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 1.2;
+    letter-spacing: 0.16em;
+    line-height: 1.25;
     text-transform: uppercase;
     color: var(--accent-violet);
   }
 
   .crux-eyebrow::before {
     content: '◎';
-    font-size: 0.85em;
+    font-size: 0.9em;
     line-height: 1;
-    color: var(--accent-gold);
+    color: var(--accent-magenta);
+  }
+
+  .dark .crux-eyebrow::before {
+    color: var(--accent-cyan);
   }
 
   .crux-boss-plate {
@@ -223,6 +741,15 @@
     background: var(--bg-surface-strong);
     border: 1px solid var(--border-crux);
     border-radius: 2px;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-surface-strong),
+      inset 0 0 0 3px rgba(162, 28, 175, 0.24);
+  }
+
+  .dark .crux-boss-plate {
+    box-shadow:
+      inset 0 0 0 2px var(--bg-surface-strong),
+      inset 0 0 0 3px rgba(232, 121, 249, 0.28);
   }
 
   .crux-boss-plate::before {
@@ -231,36 +758,50 @@
     inset-inline: 0;
     top: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--accent-gold), var(--accent-violet) 52%, var(--accent-magenta));
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-gold) 52%,
+      var(--accent-cyan) 100%
+    );
   }
 
   .callout-gold {
+    border: 1px solid rgba(154, 70, 4, 0.32);
     border-left: 3px solid var(--accent-gold);
-    background: rgba(180, 83, 9, 0.065);
+    background: rgba(180, 83, 9, 0.07);
     border-radius: 2px;
   }
 
   .dark .callout-gold {
-    background: rgba(245, 158, 11, 0.095);
+    border-color: rgba(251, 191, 36, 0.26);
+    border-left-color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.1);
   }
 
   .callout-crystal {
-    border-left: 3px solid var(--accent-crystal);
+    border: 1px solid rgba(3, 105, 161, 0.32);
+    border-left: 3px solid var(--accent-cyan);
     background: rgba(3, 105, 161, 0.065);
     border-radius: 2px;
   }
 
   .dark .callout-crystal {
-    background: rgba(56, 189, 248, 0.095);
+    border-color: rgba(34, 211, 238, 0.28);
+    border-left-color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.09);
   }
 
   .callout-paradox {
+    border: 1px solid rgba(162, 28, 175, 0.34);
     border-left: 3px solid var(--accent-magenta);
-    background: rgba(162, 28, 175, 0.065);
+    background: rgba(162, 28, 175, 0.07);
     border-radius: 2px;
   }
 
   .dark .callout-paradox {
+    border-color: rgba(232, 121, 249, 0.3);
+    border-left-color: var(--accent-magenta);
     background: rgba(232, 121, 249, 0.1);
   }
 
@@ -270,10 +811,15 @@
     top: -4rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    border-radius: 3px;
-    background: #6d28d9;
+    border-radius: 2px;
+    border: 1px solid var(--accent-cyan);
+    background: #4c1d95;
     color: #ffffff;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     transition: top 120ms ease;
   }
 
@@ -289,26 +835,31 @@
     max-width: 74ch;
   }
 
-  .crux-route-node::before {
-    position: absolute;
-    top: 0.35rem;
-    left: -1.375rem;
-    width: 0.625rem;
-    height: 0.625rem;
-    border: 1.5px solid var(--accent-violet);
-    background: var(--bg-canvas);
-    transform: rotate(45deg);
+  /* Circular Double-Ringed Orbital Time-Gate Rail Node */
+  .crux-route-node::after {
     content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: -1.4375rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    border: 2px solid var(--accent-violet);
+    background: var(--bg-canvas);
+    box-shadow: 0 0 0 3px var(--bg-canvas), 0 0 0 4.5px var(--node-ring);
   }
 
-  .crux-route-node[data-current]::before {
-    border-color: var(--accent-gold);
-    background: var(--accent-gold);
+  .crux-route-node[data-current]::after {
+    border-color: var(--accent-cyan);
+    background: var(--accent-magenta);
+    box-shadow:
+      0 0 0 3px var(--bg-canvas),
+      0 0 12px rgba(232, 121, 249, 0.65);
   }
 
   @media (min-width: 640px) {
-    .crux-route-node::before {
-      left: -1.875rem;
+    .crux-route-node::after {
+      left: -1.9375rem;
     }
   }
 

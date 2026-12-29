@@ -41,7 +41,7 @@ export function SpoilerText({
           event.stopPropagation();
           setRevealed((value) => !value);
         }}
-        className="crux-inline-btn ml-1.5 inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-md border border-[#ddd6eb] bg-slate-100/80 px-2 py-0.5 align-middle font-sans text-xs font-semibold not-italic tracking-normal text-slate-700 hover:bg-slate-200/80 hover:text-slate-950 dark:border-violet-300/20 dark:bg-crux-800/80 dark:text-violet-200 dark:hover:bg-crux-700/80 dark:hover:text-violet-50"
+        className="crux-inline-btn ml-1.5 inline-flex min-h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-2 py-0.5 align-middle font-mono text-[11px] font-medium not-italic tracking-normal text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-violet-100/80 dark:hover:border-cyan-400 dark:hover:bg-crux-700"
         aria-label={revealed ? 'Hide spoiler' : 'Show spoiler'}
         aria-expanded={revealed}
         aria-controls={contentId}

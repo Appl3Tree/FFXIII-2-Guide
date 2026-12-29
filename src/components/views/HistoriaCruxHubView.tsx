@@ -27,6 +27,7 @@ import { parseRouteBookmark } from '../../lib/timelineRoute';
 import type { ActiveView, GuidePlatform, StoryEpisode, TimelineEpisodeId } from '../../types/guide';
 import { EraHorizonBanner } from '../svg/EraHorizonBanner';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
+import { TemporalProgressBar, type TemporalProgressTone } from '../ui/TemporalProgressBar';
 
 export interface GuideProgressSummary {
   overallDone: number;
@@ -151,47 +152,52 @@ export function HistoriaCruxHubView({
     const hasBookmark = bookmark?.episodeId === ep.id;
 
     const statusBar = isActive
-      ? 'bg-amber-600 dark:bg-amber-400'
+      ? 'bg-fuchsia-600 dark:bg-cyan-400'
       : meta.isComplete
         ? 'bg-emerald-600 dark:bg-emerald-400'
         : tone === 'branch'
-          ? 'bg-sky-600 dark:bg-sky-400'
+          ? 'bg-sky-600 dark:bg-cyan-400'
           : tone === 'postgame'
             ? 'bg-fuchsia-600 dark:bg-fuchsia-400'
-            : 'bg-violet-600 dark:bg-violet-400';
+            : 'bg-violet-700 dark:bg-violet-400';
 
-    const codeColor = isActive
-      ? 'text-amber-800 dark:text-amber-300'
+    const stampTone = isActive
+      ? 'crux-stamp-magenta'
       : meta.isComplete
-        ? 'text-emerald-800 dark:text-emerald-300'
+        ? 'crux-stamp-emerald'
         : tone === 'branch'
-          ? 'text-sky-800 dark:text-sky-300'
+          ? 'crux-stamp-cyan'
           : tone === 'postgame'
-            ? 'text-fuchsia-800 dark:text-fuchsia-300'
-            : 'text-violet-800 dark:text-violet-300';
+            ? 'crux-stamp-magenta'
+            : '';
+
+    const progressTone: TemporalProgressTone = meta.isComplete
+      ? 'emerald'
+      : tone === 'branch'
+        ? 'cyan'
+        : tone === 'postgame'
+          ? 'magenta'
+          : 'temporal';
 
     return (
       <button
         key={ep.id}
         type="button"
+        data-active={isActive ? 'true' : undefined}
         onClick={() => onOpenEpisode(ep.id)}
-        className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-[3px] border py-3.5 pl-4 pr-3.5 text-left ${
-          isActive
-            ? 'border-amber-600/60 bg-amber-50/55 dark:border-amber-400/55 dark:bg-[#17122a]'
-            : 'border-[#ddd6eb] bg-white hover:border-violet-500/55 hover:bg-violet-50/35 dark:border-violet-300/16 dark:bg-[#0e0b1f] dark:hover:border-violet-400/45 dark:hover:bg-[#15112c]'
-        }`}
+        className="crux-gate-card group flex w-full flex-col justify-between overflow-hidden py-3.5 pl-4 pr-3.5 text-left"
       >
-        <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-[2px] ${statusBar}`} />
+        <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-[2.5px] ${statusBar}`} />
 
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className={`font-era text-[11px] font-bold uppercase tracking-[0.12em] ${codeColor}`}>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pr-2">
+            <span className={`crux-stamp ${stampTone} text-[10px]`}>
               {ep.episodeCode}
             </span>
             <div className="flex items-center gap-1.5">
               {hasBookmark && (
                 <span
-                  className="inline-flex items-center gap-1 rounded-[2px] border border-amber-600/40 bg-amber-500/10 px-1.5 py-0.5 font-era text-[10px] font-semibold uppercase tracking-wide text-amber-900 dark:border-amber-400/40 dark:text-amber-200"
+                  className="crux-stamp crux-stamp-gold text-[10px]"
                   title="Saved bookmark in this episode"
                 >
                   <Bookmark className="h-3 w-3" aria-hidden="true" />
@@ -199,44 +205,42 @@ export function HistoriaCruxHubView({
                 </span>
               )}
               {isActive && (
-                <span className="rounded-[2px] bg-amber-700 px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wide text-white dark:bg-amber-400 dark:text-[#060510]">
+                <span className="crux-stamp crux-stamp-cyan text-[10px]">
                   Active
                 </span>
               )}
             </div>
           </div>
 
-          <h3 className="font-display text-xl font-bold leading-snug text-slate-950 group-hover:text-violet-900 dark:text-violet-50 dark:group-hover:text-amber-200">
+          <h3 className="font-display text-base font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)] group-hover:text-violet-800 dark:group-hover:text-cyan-300">
             {meta.title}
           </h3>
 
-          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
             {meta.erasVisited}
           </p>
         </div>
 
         <div className="mt-3.5 space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
-            <span className="tabular-nums">
+          <div className="flex items-center justify-between text-[11px] font-medium text-[var(--text-secondary)]">
+            <span className="font-mono tabular-nums">
               {meta.done}/{meta.total} milestones
             </span>
-            <span className="inline-flex items-center gap-1 font-era font-semibold text-violet-800 dark:text-violet-300">
+            <span className="inline-flex items-center gap-1 font-display text-[10.5px] font-bold uppercase tracking-[0.05em] text-violet-800 dark:text-cyan-300">
               {meta.isComplete ? (
                 <>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
                   Cleared
                 </>
               ) : (
                 <>
-                  Open
+                  Gate
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </>
               )}
             </span>
           </div>
-          <div className="h-1 w-full overflow-hidden bg-slate-200/85 dark:bg-violet-300/15">
-            <div className={`h-full ${statusBar}`} style={{ width: `${meta.pct}%` }} />
-          </div>
+          <TemporalProgressBar percent={meta.pct} size="sm" tone={progressTone} />
         </div>
       </button>
     );
@@ -275,38 +279,37 @@ export function HistoriaCruxHubView({
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="crux-eyebrow">Historia Crux · Active Time Gate</p>
-                  <span className="rounded-[2px] border border-amber-600/40 bg-amber-500/12 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:border-amber-400/40 dark:text-amber-300">
+                  <span className="crux-stamp crux-stamp-magenta">
                     {activeEpisode.episodeCode}
                   </span>
                 </div>
 
-                <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-slate-950 dark:text-violet-50 sm:text-4xl">
+                <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.02em] text-[var(--text-primary)] sm:text-3xl">
                   {spoilerSafe ? activeEpisode.safeTitle : activeEpisode.realTitle}
                 </h2>
 
-                <p className="max-w-2xl text-sm text-slate-700 dark:text-slate-300">
+                <p className="max-w-2xl font-mono text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
                   {redactSpoilers(activeEpisode.erasVisited, spoilerSafe)}
                 </p>
 
                 <div className="max-w-md pt-1">
-                  <div className="mb-1.5 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                  <div className="mb-1.5 flex items-center justify-between text-xs text-[var(--text-secondary)]">
                     <span className="font-medium">
-                      Episode progress:{' '}
-                      <strong className="tabular-nums text-slate-950 dark:text-violet-100">
+                      Gate synchronization:{' '}
+                      <strong className="font-mono tabular-nums text-[var(--text-primary)]">
                         {activeDone}/{activeTotal}
                       </strong>{' '}
                       milestones
                     </span>
-                    <span className="font-era font-bold tabular-nums text-amber-800 dark:text-amber-300">
+                    <span className="font-mono font-medium tabular-nums text-fuchsia-800 dark:text-cyan-300">
                       {activePct}%
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden bg-slate-200 dark:bg-violet-300/15">
-                    <div
-                      className="h-full bg-gradient-to-r from-amber-500 via-violet-500 to-fuchsia-500"
-                      style={{ width: `${activePct}%` }}
-                    />
-                  </div>
+                  <TemporalProgressBar
+                    percent={activePct}
+                    label={`${activeEpisode.episodeCode} milestone progress`}
+                    size="lg"
+                  />
                 </div>
               </div>
 
@@ -315,7 +318,7 @@ export function HistoriaCruxHubView({
                   <button
                     type="button"
                     onClick={() => onOpenEpisode(bookmark.episodeId, bookmark.anchorId)}
-                    className="crux-chamfer-cta inline-flex min-h-11 items-center gap-2 border border-amber-800/30 bg-amber-700 px-5 py-2.5 font-era text-sm font-bold tracking-[0.02em] text-white shadow-sm hover:bg-amber-800 focus-visible:!outline-white dark:border-amber-300/40 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400 dark:focus-visible:!outline-[#060510]"
+                    className="crux-chamfer-cta inline-flex min-h-11 items-center gap-2 border border-fuchsia-900/50 bg-gradient-to-r from-fuchsia-800 via-violet-800 to-sky-800 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.06em] text-white shadow-md hover:brightness-110 focus-visible:!outline-white dark:border-cyan-300/60 dark:from-fuchsia-400 dark:via-violet-300 dark:to-cyan-300 dark:text-[#070614] dark:focus-visible:!outline-[#070614]"
                   >
                     <Bookmark className="h-4 w-4" aria-hidden="true" />
                     Resume Saved Stop: {activeEpisode.episodeCode}
@@ -324,9 +327,9 @@ export function HistoriaCruxHubView({
                   <button
                     type="button"
                     onClick={() => onOpenEpisode(activeEpisode.id)}
-                    className="crux-chamfer-cta inline-flex min-h-11 items-center gap-2 border border-amber-800/30 bg-amber-700 px-5 py-2.5 font-era text-sm font-bold tracking-[0.02em] text-white shadow-sm hover:bg-amber-800 focus-visible:!outline-white dark:border-amber-300/40 dark:bg-amber-500 dark:text-[#060510] dark:hover:bg-amber-400 dark:focus-visible:!outline-[#060510]"
+                    className="crux-chamfer-cta inline-flex min-h-11 items-center gap-2 border border-fuchsia-900/50 bg-gradient-to-r from-fuchsia-800 via-violet-800 to-sky-800 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.06em] text-white shadow-md hover:brightness-110 focus-visible:!outline-white dark:border-cyan-300/60 dark:from-fuchsia-400 dark:via-violet-300 dark:to-cyan-300 dark:text-[#070614] dark:focus-visible:!outline-[#070614]"
                   >
-                    Continue {activeEpisode.episodeCode}
+                    Enter {activeEpisode.episodeCode}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
@@ -335,9 +338,9 @@ export function HistoriaCruxHubView({
                   <button
                     type="button"
                     onClick={() => onOpenEpisode(bookmark.episodeId, bookmark.anchorId)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-violet-600/40 bg-violet-600/[0.08] px-4 py-2.5 text-sm font-semibold text-violet-900 hover:bg-violet-600/15 dark:border-violet-300/25 dark:bg-violet-400/10 dark:text-violet-100 dark:hover:bg-violet-400/20"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-4 py-2.5 font-mono text-xs font-medium uppercase text-[var(--text-primary)] hover:border-fuchsia-600 dark:hover:border-cyan-400"
                   >
-                    <Bookmark className="h-4 w-4 text-amber-700 dark:text-amber-400" aria-hidden="true" />
+                    <Bookmark className="h-4 w-4 text-fuchsia-700 dark:text-cyan-400" aria-hidden="true" />
                     Resume bookmark ({bookmarkEpisode.episodeCode})
                   </button>
                 )}
@@ -349,30 +352,30 @@ export function HistoriaCruxHubView({
           <div
             role="region"
             aria-label="Completion overview"
-            className="border-t border-[#ddd6eb] dark:border-violet-300/16"
+            className="border-t border-[var(--border-crux)]"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebe6f4] bg-[#faf8fe] px-4 py-2 dark:border-violet-300/12 dark:bg-[#120e28] sm:px-6">
-              <span className="font-era text-[11px] font-bold uppercase tracking-[0.12em] text-slate-700 dark:text-violet-200">
-                Overall 100% Progress
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-crux-subtle)] bg-[var(--bg-surface-tint)] px-4 py-2 sm:px-6">
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+                Overall 100% Temporal Sync
               </span>
-              <span className="font-era text-xs font-bold tabular-nums text-slate-950 dark:text-amber-200">
+              <span className="font-mono text-xs font-medium tabular-nums text-fuchsia-800 dark:text-cyan-300">
                 {summary.overallDone}/{summary.overallTotal} ({overallDisplayPct}%)
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-px bg-[#ebe6f4] dark:bg-violet-300/12 sm:grid-cols-3 md:grid-cols-6">
+            <div className="grid grid-cols-2 gap-px bg-[var(--border-crux-subtle)] sm:grid-cols-3 md:grid-cols-6">
               <button
                 type="button"
                 onClick={() => onNavigateView('fragments')}
-                className="flex flex-col items-start justify-between gap-1 bg-white px-3 py-3 text-left hover:bg-violet-50/60 focus-visible:outline-offset-[-2px] dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]"
+                className="flex flex-col items-start justify-between gap-1 bg-[var(--bg-surface)] px-3 py-3 text-left hover:bg-[var(--bg-surface-tint)] focus-visible:outline-offset-[-2px]"
               >
-                <span className="inline-flex items-center gap-1 font-era text-[10px] font-bold uppercase tracking-[0.06em] text-amber-800 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1 font-display text-[9.5px] font-bold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
                   <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Fragments
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {summary.fragmentsDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{summary.fragmentsTotal}
                   </span>
                 </span>
@@ -385,14 +388,14 @@ export function HistoriaCruxHubView({
                 onClick={() => setWildPanelOpen((open) => !open)}
                 className={`flex flex-col items-start justify-between gap-1 px-3 py-3 text-left focus-visible:outline-offset-[-2px] ${
                   wildPanelOpen
-                    ? 'bg-sky-50/85 dark:bg-[#161a36]'
-                    : 'bg-white hover:bg-violet-50/60 dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]'
+                    ? 'bg-sky-50/90 dark:bg-[#141d3c]'
+                    : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-tint)]'
                 }`}
               >
-                <span className="flex w-full items-start justify-between gap-1 font-era text-[10px] font-bold uppercase leading-tight tracking-[0.06em] text-sky-800 dark:text-sky-300">
+                <span className="flex w-full items-start justify-between gap-1 font-display text-[9.5px] font-bold uppercase leading-tight tracking-[0.06em] text-sky-800 dark:text-cyan-300">
                   <span className="inline-flex items-center gap-1">
                     <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    Wild Artefacts
+                    Artefacts
                   </span>
                   {wildPanelOpen ? (
                     <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -400,9 +403,9 @@ export function HistoriaCruxHubView({
                     <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {summary.wildDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{summary.wildTotal}
                   </span>
                 </span>
@@ -411,15 +414,15 @@ export function HistoriaCruxHubView({
               <button
                 type="button"
                 onClick={() => onNavigateView('bestiary')}
-                className="flex flex-col items-start justify-between gap-1 bg-white px-3 py-3 text-left hover:bg-violet-50/60 focus-visible:outline-offset-[-2px] dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]"
+                className="flex flex-col items-start justify-between gap-1 bg-[var(--bg-surface)] px-3 py-3 text-left hover:bg-[var(--bg-surface-tint)] focus-visible:outline-offset-[-2px]"
               >
-                <span className="inline-flex items-center gap-1 font-era text-[10px] font-bold uppercase tracking-[0.06em] text-violet-800 dark:text-violet-300">
+                <span className="inline-flex items-center gap-1 font-display text-[9.5px] font-bold uppercase tracking-[0.08em] text-violet-800 dark:text-violet-300">
                   <Dna className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Bestiary
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {summary.bestiaryBaseDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{summary.bestiaryBaseTotal}
                   </span>
                 </span>
@@ -428,15 +431,15 @@ export function HistoriaCruxHubView({
               <button
                 type="button"
                 onClick={() => onNavigateView('paradox')}
-                className="flex flex-col items-start justify-between gap-1 bg-white px-3 py-3 text-left hover:bg-violet-50/60 focus-visible:outline-offset-[-2px] dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]"
+                className="flex flex-col items-start justify-between gap-1 bg-[var(--bg-surface)] px-3 py-3 text-left hover:bg-[var(--bg-surface-tint)] focus-visible:outline-offset-[-2px]"
               >
-                <span className="inline-flex items-center gap-1 font-era text-[10px] font-bold uppercase tracking-[0.06em] text-fuchsia-800 dark:text-fuchsia-300">
+                <span className="inline-flex items-center gap-1 font-display text-[9.5px] font-bold uppercase tracking-[0.08em] text-fuchsia-800 dark:text-fuchsia-300">
                   <GitBranch className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Endings
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {summary.paradoxDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{summary.paradoxTotal}
                   </span>
                 </span>
@@ -446,15 +449,15 @@ export function HistoriaCruxHubView({
                 type="button"
                 onClick={() => onNavigateView('paradox')}
                 aria-label={`Fragment Skills: ${summary.skillsDone} of ${summary.skillsTotal}`}
-                className="flex flex-col items-start justify-between gap-1 bg-white px-3 py-3 text-left hover:bg-violet-50/60 focus-visible:outline-offset-[-2px] dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]"
+                className="flex flex-col items-start justify-between gap-1 bg-[var(--bg-surface)] px-3 py-3 text-left hover:bg-[var(--bg-surface-tint)] focus-visible:outline-offset-[-2px]"
               >
-                <span className="inline-flex items-center gap-1 font-era text-[10px] font-bold uppercase tracking-[0.06em] text-violet-800 dark:text-violet-300">
+                <span className="inline-flex items-center gap-1 font-display text-[9.5px] font-bold uppercase tracking-[0.08em] text-violet-800 dark:text-violet-300">
                   <Wand2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                   Skills
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {summary.skillsDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{summary.skillsTotal}
                   </span>
                 </span>
@@ -463,15 +466,15 @@ export function HistoriaCruxHubView({
               <button
                 type="button"
                 onClick={() => onNavigateView('achievements')}
-                className="flex flex-col items-start justify-between gap-1 bg-white px-3 py-3 text-left hover:bg-violet-50/60 focus-visible:outline-offset-[-2px] dark:bg-[#0e0b1f] dark:hover:bg-[#15112c]"
+                className="flex flex-col items-start justify-between gap-1 bg-[var(--bg-surface)] px-3 py-3 text-left hover:bg-[var(--bg-surface-tint)] focus-visible:outline-offset-[-2px]"
               >
-                <span className="inline-flex items-center gap-1 font-era text-[10px] font-bold uppercase tracking-[0.05em] text-amber-800 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1 font-display text-[9.5px] font-bold uppercase tracking-[0.06em] text-amber-800 dark:text-amber-300">
                   <Trophy className="h-3 w-3 shrink-0" aria-hidden="true" />
                   {achievementLabel}
                 </span>
-                <span className="font-display text-xl font-bold tabular-nums text-slate-950 dark:text-violet-50">
+                <span className="font-mono text-lg font-medium tabular-nums text-[var(--text-primary)]">
                   {achievementDone}
-                  <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-[var(--text-muted)]">
                     /{achievementTotal}
                   </span>
                 </span>
@@ -551,17 +554,17 @@ export function HistoriaCruxHubView({
 
         {/* Branching Time-Gate Matrix */}
         <section aria-labelledby="crux-matrix-heading" className="crux-panel space-y-4 p-4 sm:p-5">
-          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#ebe6f4] pb-3.5 dark:border-violet-300/12">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-crux-subtle)] pb-3.5">
             <div>
               <p className="crux-eyebrow">Time-Gate Matrix</p>
               <h2
                 id="crux-matrix-heading"
-                className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-violet-50 sm:text-3xl"
+                className="mt-1 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl"
               >
                 Branching Episodes &amp; Gates
               </h2>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="font-mono text-[11px] text-[var(--text-secondary)]">
               Ep. 1 → Ep. 2 → 3A / 3B → Ep. 4–6 → Postgame
             </p>
           </div>
@@ -578,14 +581,14 @@ export function HistoriaCruxHubView({
           </div>
 
           {/* Episode 3 Split Branch */}
-          <div className="space-y-2.5 rounded-[3px] border border-dashed border-sky-600/45 bg-sky-500/[0.04] p-3.5 dark:border-sky-400/35 dark:bg-sky-400/[0.04]">
+          <div className="space-y-2.5 rounded-[2px] border border-dashed border-sky-700/55 bg-sky-600/[0.05] p-3.5 dark:border-cyan-400/45 dark:bg-cyan-400/[0.06]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="inline-flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-[0.12em] text-sky-900 dark:text-sky-300">
-                <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="crux-stamp crux-stamp-cyan text-[10px]">
+                <GitBranch className="h-3 w-3" aria-hidden="true" />
                 Episode 3 Branching Fork · 3A &amp; 3B
               </p>
-              <span className="text-xs text-slate-600 dark:text-slate-400">
-                Complete both paths to converge at Episode 4
+              <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                Complete both paths to converge at Ep. 4
               </span>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -614,19 +617,22 @@ export function HistoriaCruxHubView({
         {/* One-Time Cutoff Watch */}
         <section
           aria-labelledby="steppe-spotlight-heading"
-          className="crux-frame space-y-3.5 border-amber-600/45 bg-amber-50/70 p-4 dark:border-amber-400/35 dark:bg-[#19121a] sm:p-5"
+          className="crux-frame space-y-3.5 p-4 sm:p-5"
         >
           <div className="space-y-2">
-            <p className="crux-eyebrow">One-Time Cutoff Watch</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="crux-eyebrow">One-Time Cutoff Watch</p>
+              <span className="crux-stamp crux-stamp-rose text-[10px]">AF ???</span>
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 id="steppe-spotlight-heading"
-                className="font-display text-2xl font-bold leading-snug text-slate-950 dark:text-violet-50"
+                className="font-display text-lg font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
               >
                 Archylte Steppe Choice
               </h2>
               {steppeRewardRecorded && (
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-600/45 bg-emerald-500/14 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wide text-emerald-900 dark:border-emerald-400/45 dark:text-emerald-200">
+                <span className="crux-stamp crux-stamp-emerald text-[10px]">
                   <Check className="h-3 w-3" aria-hidden="true" />
                   Recorded
                 </span>
@@ -683,20 +689,20 @@ export function HistoriaCruxHubView({
             <p className="crux-eyebrow">Workspace Rules</p>
             <h2
               id="edition-display-heading"
-              className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
+              className="mt-1 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
             >
               Edition &amp; Display
             </h2>
           </div>
 
-          <div className="divide-y divide-[#ebe6f4] dark:divide-violet-300/12">
+          <div className="divide-y divide-[var(--border-crux-subtle)]">
             {/* Platform Selector */}
             <div className="space-y-2 pb-3.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-violet-200">
+                <span className="font-display text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--text-primary)]">
                   Game Edition
                 </span>
-                <span className="text-[11px] text-slate-600 dark:text-slate-400">
+                <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
                   Trophy list scope
                 </span>
               </div>
@@ -713,14 +719,14 @@ export function HistoriaCruxHubView({
                       type="button"
                       aria-pressed={active}
                       onClick={() => updatePreferences({ platform: opt.id })}
-                      className={`inline-flex min-h-9 items-center justify-between gap-1 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold ${
+                      className={`inline-flex min-h-9 items-center justify-between gap-1 rounded-[2px] border px-2.5 py-1.5 text-xs font-semibold ${
                         active
-                          ? 'border-violet-700 bg-violet-700/12 text-violet-950 dark:border-amber-400/70 dark:bg-amber-400/14 dark:text-amber-100'
-                          : 'border-[#ddd6eb] bg-white text-slate-700 hover:bg-violet-50/50 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-slate-300 dark:hover:bg-[#1c163a]'
+                          ? 'border-fuchsia-700 bg-fuchsia-600/12 text-fuchsia-950 dark:border-cyan-400/75 dark:bg-cyan-400/14 dark:text-cyan-100'
+                          : 'border-[var(--border-crux-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-crux)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       <span className="truncate">{opt.label}</span>
-                      <span className="font-era text-[10px] opacity-80">{opt.count}</span>
+                      <span className="font-mono text-[10px] font-medium opacity-85">{opt.count}</span>
                     </button>
                   );
                 })}
@@ -730,17 +736,17 @@ export function HistoriaCruxHubView({
             {/* Spoiler Toggle */}
             <div className="space-y-2 py-3.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-violet-200">
+                <span className="font-display text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--text-primary)]">
                   Story Spoilers
                 </span>
                 <button
                   type="button"
                   aria-pressed={spoilerSafe}
                   onClick={() => updatePreferences({ spoilerSafe: !spoilerSafe })}
-                  className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[3px] border px-2.5 text-xs font-semibold ${
+                  className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[2px] border px-2.5 font-mono text-[11px] font-medium uppercase ${
                     spoilerSafe
-                      ? 'border-fuchsia-600/45 bg-fuchsia-500/12 text-fuchsia-950 dark:border-fuchsia-400/45 dark:text-fuchsia-200'
-                      : 'border-amber-600/45 bg-amber-500/12 text-amber-950 dark:border-amber-400/45 dark:text-amber-200'
+                      ? 'border-fuchsia-700/55 bg-fuchsia-600/12 text-fuchsia-950 dark:border-fuchsia-400/55 dark:text-fuchsia-200'
+                      : 'border-amber-700/55 bg-amber-500/14 text-amber-950 dark:border-amber-400/55 dark:text-amber-200'
                   }`}
                 >
                   {spoilerSafe ? (
@@ -751,7 +757,7 @@ export function HistoriaCruxHubView({
                   {spoilerSafe ? 'Hidden' : 'Shown'}
                 </button>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 {spoilerSafe
                   ? 'Late bosses, eras, and endings stay redacted.'
                   : 'All late-game names and endings are shown.'}
@@ -760,35 +766,35 @@ export function HistoriaCruxHubView({
 
             {/* Theme Toggle (instant repaint — no transition class) */}
             <div className="space-y-2 pt-3.5">
-              <span className="block text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-violet-200">
+              <span className="block font-display text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--text-primary)]">
                 Appearance
               </span>
               <div
                 role="group"
                 aria-label="Select theme"
-                className="grid grid-cols-2 gap-1 rounded-[3px] border border-[#ddd6eb] bg-[#faf8fe] p-1 dark:border-violet-300/20 dark:bg-[#120e28]"
+                className="grid grid-cols-2 gap-1 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] p-1"
               >
                 <button
                   type="button"
                   aria-pressed={theme === 'dark'}
                   onClick={() => updatePreferences({ theme: 'dark' })}
-                  className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] border px-2 text-xs font-semibold ${
+                  className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] border px-2 font-mono text-[11px] font-medium ${
                     theme === 'dark'
-                      ? 'border-violet-700 bg-violet-700 text-white dark:border-amber-400 dark:bg-amber-500 dark:text-[#060510]'
-                      : 'border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-violet-50'
+                      ? 'border-violet-800 bg-violet-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-[#070614]'
+                      : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Moon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Cosmic Dark
+                  Void Dark
                 </button>
                 <button
                   type="button"
                   aria-pressed={theme === 'light'}
                   onClick={() => updatePreferences({ theme: 'light' })}
-                  className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] border px-2 text-xs font-semibold ${
+                  className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[2px] border px-2 font-mono text-[11px] font-medium ${
                     theme === 'light'
-                      ? 'border-violet-700 bg-violet-700 text-white'
-                      : 'border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-violet-50'
+                      ? 'border-violet-800 bg-violet-700 text-white'
+                      : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

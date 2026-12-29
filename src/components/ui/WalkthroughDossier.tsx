@@ -196,10 +196,10 @@ function ExtraEncounterBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-[2px] border border-sky-600/40 bg-sky-500/10 px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200">
+          <span className="crux-stamp crux-stamp-cyan text-[10px]">
             {standalone ? 'Encounter Profile' : 'Related Target'}
           </span>
-          <span className="text-sm font-bold text-slate-950 dark:text-violet-50">
+          <span className="text-sm font-bold text-[var(--text-primary)]">
             {isSpoiler ? (
               <SpoilerText safe={safeName} real={entry.name} spoilerSafe={safe} />
             ) : (
@@ -207,12 +207,12 @@ function ExtraEncounterBlock({
             )}
           </span>
         </div>
-        <span className="font-era text-[11px] font-medium text-slate-600 dark:text-slate-400">
+        <span className="font-mono text-[11px] font-medium text-[var(--text-muted)]">
           {entry.category} · {entry.subcategory}
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-x-3.5 gap-y-1 font-era text-[11px] tabular-nums text-slate-800 dark:text-slate-200">
+      <div className="flex flex-wrap gap-x-3.5 gap-y-1 font-mono text-[11px] tabular-nums text-[var(--text-primary)]">
         <span>
           <strong>HP:</strong> {entry.hp}
         </span>
@@ -289,7 +289,7 @@ function MonsterBuildBlock({
           <Dna size={13} aria-hidden="true" />
           {nested ? 'Featured Paradigm Pack Build' : clean(build.name)}
         </p>
-        <span className="rounded-[2px] border border-amber-600/40 bg-amber-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
+        <span className="crux-stamp crux-stamp-gold text-[10px]">
           {build.role}
           {build.isDlc ? ' · DLC' : ''}
         </span>

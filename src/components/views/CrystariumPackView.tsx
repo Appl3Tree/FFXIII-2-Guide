@@ -173,7 +173,7 @@ export function CrystariumPackView({
       <section className="crux-frame space-y-4 p-5 sm:p-6">
         <div className="space-y-1.5">
           <p className="crux-eyebrow">Crystarium &amp; Paradigm Pack</p>
-          <h2 className="font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
+          <h2 className="font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
             Crystarium Planning, Shops &amp; Monster Pack
           </h2>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -192,9 +192,9 @@ export function CrystariumPackView({
           <p className="crux-eyebrow">Interactive Tool</p>
           <h3
             id="large-node-calc-heading"
-            className="mt-1 flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
+            className="mt-1 flex items-center gap-2 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
           >
-            <Calculator className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <Calculator className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" aria-hidden="true" />
             Large-Node Bonus Calculator
           </h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -272,11 +272,11 @@ export function CrystariumPackView({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`inline-flex items-center rounded-[2px] border px-3 py-1 font-era text-base font-bold tracking-wide ${statBadgeClass}`}
+                        className={`crux-stamp px-3 py-1 text-sm ${statBadgeClass}`}
                       >
                         +{calcBonus.amount} {calcBonus.stat}
                       </span>
-                      <span className="font-era text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <span className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
                         {calcRole} Lv. {levelValidation.validLevel} → Lv. {calcBonus.nextLevel}
                       </span>
                     </div>
@@ -363,9 +363,9 @@ export function CrystariumPackView({
           <p className="crux-eyebrow">Character Roadmaps</p>
           <h3
             id="character-plans-heading"
-            className="mt-1 flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
+            className="mt-1 flex items-center gap-2 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
           >
-            <Sparkles className="h-5 w-5 text-violet-600 dark:text-violet-400" aria-hidden="true" />
+            <Sparkles className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
             Serah &amp; Noel Stage Expansion Order
           </h3>
         </div>

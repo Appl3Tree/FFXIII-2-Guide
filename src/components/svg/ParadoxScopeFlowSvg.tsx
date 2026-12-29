@@ -28,7 +28,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="font-display text-xl font-bold text-slate-950 dark:text-violet-50">
+        <h3 className="font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)]">
           Single-Close Academia 4XX AF Paradox Route
         </h3>
         <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
@@ -68,7 +68,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-slate-800 dark:fill-slate-200"
                 fontSize="11"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 4XX AF CHAIN (4 ENDINGS: #5–#8) · ON → OFF → ON
               </text>
@@ -91,20 +91,20 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-white dark:fill-[#060510]"
                 fontSize="11.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 1
               </text>
-              <text x="52" y="70" className="fill-violet-950 dark:fill-violet-50" fontSize="14" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="52" y="70" className="fill-violet-950 dark:fill-violet-50" fontSize="14" fontWeight="700" fontFamily="var(--font-sans)">
                 Close Academia 4XX
               </text>
-              <text x="52" y="92" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="52" y="92" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE: ON
               </text>
-              <text x="26" y="116" className="fill-slate-700 dark:fill-slate-200" fontSize="12.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="116" className="fill-slate-700 dark:fill-slate-200" fontSize="12.5" fontFamily="var(--font-sans)">
                 Refuse Artefact → Ending #5
               </text>
-              <text x="26" y="138" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="600" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="138" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans)">
                 Accept → Void Beyond
               </text>
 
@@ -129,20 +129,20 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-white dark:fill-[#060510]"
                 fontSize="11.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 2
               </text>
-              <text x="52" y="208" className="fill-fuchsia-950 dark:fill-fuchsia-50" fontSize="14" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="52" y="208" className="fill-fuchsia-950 dark:fill-fuchsia-50" fontSize="14" fontWeight="700" fontFamily="var(--font-sans)">
                 Void Beyond (1st Pass)
               </text>
-              <text x="52" y="230" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="52" y="230" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE: ON
               </text>
-              <text x="26" y="254" className="fill-slate-700 dark:fill-fuchsia-100" fontSize="12.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="254" className="fill-slate-700 dark:fill-fuchsia-100" fontSize="12.5" fontFamily="var(--font-sans)">
                 Beat Empowered Solo Boss
               </text>
-              <text x="26" y="276" className="fill-amber-900 dark:fill-amber-300" fontSize="12.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="276" className="fill-amber-900 dark:fill-amber-300" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Open the new tile for #6
               </text>
 
@@ -167,20 +167,20 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-white dark:fill-[#060510]"
                 fontSize="11.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 3
               </text>
-              <text x="52" y="346" className="fill-sky-950 dark:fill-sky-50" fontSize="14" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="52" y="346" className="fill-sky-950 dark:fill-sky-50" fontSize="14" fontWeight="700" fontFamily="var(--font-sans)">
                 Return to the Void Beyond
               </text>
-              <text x="52" y="368" className="fill-sky-800 dark:fill-sky-300" fontSize="11.5" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="52" y="368" className="fill-sky-800 dark:fill-sky-300" fontSize="11.5" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE OFF → WIN DUEL
               </text>
-              <text x="26" y="392" className="fill-slate-700 dark:fill-sky-100" fontSize="12.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="392" className="fill-slate-700 dark:fill-sky-100" fontSize="12.5" fontFamily="var(--font-sans)">
                 Say YES on Pier → Ending #7
               </text>
-              <text x="26" y="414" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="600" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="414" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="600" fontFamily="var(--font-sans)">
                 Re-enter &amp; Say NO → 700 AF
               </text>
 
@@ -205,20 +205,20 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-white dark:fill-[#060510]"
                 fontSize="11.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 4
               </text>
-              <text x="52" y="484" className="fill-amber-950 dark:fill-amber-50" fontSize="14" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="52" y="484" className="fill-amber-950 dark:fill-amber-50" fontSize="14" fontWeight="700" fontFamily="var(--font-sans)">
                 {node4Title}
               </text>
-              <text x="52" y="506" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="52" y="506" className="fill-amber-800 dark:fill-amber-300" fontSize="11.5" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE ON AT BEATEN PATH
               </text>
-              <text x="26" y="530" className="fill-slate-700 dark:fill-amber-100" fontSize="12.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="530" className="fill-slate-700 dark:fill-amber-100" fontSize="12.5" fontFamily="var(--font-sans)">
                 Beat Empowered Solo Boss
               </text>
-              <text x="26" y="552" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="26" y="552" className="fill-emerald-800 dark:fill-emerald-300" fontSize="12.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Open the new tile for #8
               </text>
 
@@ -231,7 +231,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-slate-600 dark:fill-slate-400"
                 fontSize="11"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 NOT PART OF 4XX CHAIN
               </text>
@@ -254,7 +254,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-emerald-800 dark:fill-emerald-300"
                 fontSize="11"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 INDEPENDENT FINALE · 160/160 FRAGMENTS
               </text>
@@ -265,17 +265,17 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-emerald-950 dark:fill-emerald-50"
                 fontSize="14"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 {secretTitleCompact}
               </text>
-              <text x="180" y="684" textAnchor="middle" className="fill-slate-700 dark:fill-emerald-100" fontSize="12" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="180" y="684" textAnchor="middle" className="fill-slate-700 dark:fill-emerald-100" fontSize="12" fontFamily="var(--font-sans)">
                 All 160 Fragments + Paradox Scope ON.
               </text>
-              <text x="180" y="704" textAnchor="middle" className="fill-slate-700 dark:fill-emerald-100" fontSize="12" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="180" y="704" textAnchor="middle" className="fill-slate-700 dark:fill-emerald-100" fontSize="12" fontFamily="var(--font-sans)">
                 Enter Academia 500 AF (no Gate Seal)
               </text>
-              <text x="180" y="725" textAnchor="middle" className="fill-amber-900 dark:fill-amber-200" fontSize="12" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="180" y="725" textAnchor="middle" className="fill-amber-900 dark:fill-amber-200" fontSize="12" fontWeight="700" fontFamily="var(--font-sans)">
                 &amp; beat Final Boss → unlocks Anomalous
               </text>
 
@@ -296,7 +296,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-amber-800 dark:fill-amber-300"
                 fontSize="10.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 STANDALONE ENDINGS (CLOSE OWN GATES)
               </text>
@@ -306,7 +306,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 textAnchor="middle"
                 className="fill-slate-800 dark:fill-slate-200"
                 fontSize="11.5"
-                fontFamily='"Inter", system-ui, sans-serif'
+                fontFamily="var(--font-sans)"
               >
                 #1 Bresha 005 · #2 Oerba 200 (Scope ON)
               </text>
@@ -316,7 +316,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 textAnchor="middle"
                 className="fill-slate-800 dark:fill-slate-200"
                 fontSize="11.5"
-                fontFamily='"Inter", system-ui, sans-serif'
+                fontFamily="var(--font-sans)"
               >
                 #3 Sunleth 300 · #4 Augusta 200 (Scope ON)
               </text>
@@ -333,16 +333,16 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-violet-50 stroke-violet-700 dark:fill-[#221042] dark:stroke-violet-400"
                 strokeWidth="1.6"
               />
-              <text x="99" y="48" textAnchor="middle" className="fill-violet-950 dark:fill-violet-50" fontSize="11.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="99" y="48" textAnchor="middle" className="fill-violet-950 dark:fill-violet-50" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Close Academia 4XX
               </text>
-              <text x="99" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="99" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE: ON
               </text>
-              <text x="99" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-slate-200" fontSize="9.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="99" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-slate-200" fontSize="9.5" fontFamily="var(--font-sans)">
                 Refuse Artefact → #5
               </text>
-              <text x="99" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="600" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="99" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="600" fontFamily="var(--font-sans)">
                 Accept → Void Beyond
               </text>
 
@@ -359,16 +359,16 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-fuchsia-50 stroke-fuchsia-700 dark:fill-[#390c30] dark:stroke-fuchsia-400"
                 strokeWidth="1.6"
               />
-              <text x="315" y="48" textAnchor="middle" className="fill-fuchsia-950 dark:fill-fuchsia-50" fontSize="11.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="315" y="48" textAnchor="middle" className="fill-fuchsia-950 dark:fill-fuchsia-50" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Void Beyond (1st Pass)
               </text>
-              <text x="315" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="315" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE: ON
               </text>
-              <text x="315" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-fuchsia-100" fontSize="9.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="315" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-fuchsia-100" fontSize="9.5" fontFamily="var(--font-sans)">
                 Beat Empowered Solo Boss
               </text>
-              <text x="315" y="103" textAnchor="middle" className="fill-amber-900 dark:fill-amber-300" fontSize="9.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="315" y="103" textAnchor="middle" className="fill-amber-900 dark:fill-amber-300" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Open the new tile for #6
               </text>
 
@@ -385,16 +385,16 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-sky-50 stroke-sky-700 dark:fill-[#0a273f] dark:stroke-sky-400"
                 strokeWidth="1.6"
               />
-              <text x="543" y="48" textAnchor="middle" className="fill-sky-950 dark:fill-sky-50" fontSize="11.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="543" y="48" textAnchor="middle" className="fill-sky-950 dark:fill-sky-50" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Return to the Void Beyond
               </text>
-              <text x="543" y="67" textAnchor="middle" className="fill-sky-800 dark:fill-sky-300" fontSize="10" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="543" y="67" textAnchor="middle" className="fill-sky-800 dark:fill-sky-300" fontSize="10" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE OFF → WIN DUEL
               </text>
-              <text x="543" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-sky-100" fontSize="9.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="543" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-sky-100" fontSize="9.5" fontFamily="var(--font-sans)">
                 Say YES on Pier → Ending #7
               </text>
-              <text x="543" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="600" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="543" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="600" fontFamily="var(--font-sans)">
                 Re-enter &amp; Say NO → 700 AF
               </text>
 
@@ -411,16 +411,16 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-amber-50 stroke-amber-700 dark:fill-[#2e1c07] dark:stroke-amber-400"
                 strokeWidth="1.6"
               />
-              <text x="814" y="48" textAnchor="middle" className="fill-amber-950 dark:fill-amber-50" fontSize="11.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="814" y="48" textAnchor="middle" className="fill-amber-950 dark:fill-amber-50" fontSize="11.5" fontWeight="700" fontFamily="var(--font-sans)">
                 {node4Title}
               </text>
-              <text x="814" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily='"Exo 2", "Inter", sans-serif'>
+              <text x="814" y="67" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300" fontSize="10" fontWeight="700" fontFamily="var(--font-display)">
                 SCOPE ON AT BEATEN PATH
               </text>
-              <text x="814" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-amber-100" fontSize="9.5" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="814" y="86" textAnchor="middle" className="fill-slate-700 dark:fill-amber-100" fontSize="9.5" fontFamily="var(--font-sans)">
                 Beat Empowered Solo Boss
               </text>
-              <text x="814" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="700" fontFamily='"Inter", system-ui, sans-serif'>
+              <text x="814" y="103" textAnchor="middle" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontWeight="700" fontFamily="var(--font-sans)">
                 Open the new tile for #8
               </text>
 
@@ -441,7 +441,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-emerald-950 dark:fill-emerald-50"
                 fontSize="12.5"
                 fontWeight="700"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 INDEPENDENT FINALE (NOT PART OF 4XX CHAIN) — {secretTitleFull}
               </text>
@@ -451,7 +451,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 textAnchor="middle"
                 className="fill-slate-700 dark:fill-emerald-100"
                 fontSize="11"
-                fontFamily='"Inter", system-ui, sans-serif'
+                fontFamily="var(--font-sans)"
               >
                 With all 160 Fragments + Paradox Scope ON, enter Academia 500 AF (no Gate Seal needed) &amp; beat the Final Boss → unlocks Anomalous.
               </text>
@@ -462,7 +462,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 className="fill-amber-900 dark:fill-amber-200"
                 fontSize="10"
                 fontWeight="600"
-                fontFamily='"Exo 2", "Inter", sans-serif'
+                fontFamily="var(--font-display)"
               >
                 Standalone Paradox Endings (close own gates): #1 Bresha 005 · #2 Oerba 200 (Scope ON) · #3 Sunleth 300 · #4 Augusta 200 (Scope ON)
               </text>

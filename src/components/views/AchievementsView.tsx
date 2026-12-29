@@ -6,6 +6,7 @@ import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import type { GuidePlatform } from '../../types/guide';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
 import { SpoilerText } from '../ui/SpoilerText';
+import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 
 const PLATFORM_TABS: readonly { id: GuidePlatform; label: string }[] = [
   { id: 'steam', label: 'Steam (31)' },
@@ -63,8 +64,8 @@ export function AchievementsView({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Completion Milestones</p>
-            <h2 className="flex items-center gap-2 font-display text-3xl font-bold text-slate-950 dark:text-violet-50 sm:text-4xl">
-              <Trophy className="h-6 w-6 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
+              <Trophy className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
               {selectedPlatform === 'ps3' ? 'Trophies' : 'Achievements'} ({earned}/
               {platformList.length})
             </h2>
@@ -96,7 +97,13 @@ export function AchievementsView({
           </div>
         </div>
 
-        <p className="callout-crystal flex items-start gap-2 px-4 py-2.5 text-sm text-slate-800 dark:text-slate-200">
+        <TemporalProgressBar
+          percent={platformList.length ? (earned / platformList.length) * 100 : 0}
+          label="Trophies and Achievements earned"
+          size="md"
+        />
+
+        <p className="callout-crystal flex items-start gap-2 px-4 py-2.5 text-sm text-[var(--text-primary)]">
           <ShieldCheck
             className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400"
             aria-hidden="true"
@@ -159,15 +166,15 @@ export function AchievementsView({
                 <div className="min-w-0 flex-1 space-y-1 pt-0.5 text-xs sm:text-[13px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3
-                      className={`font-display text-xl font-bold leading-snug ${
+                      className={`font-display text-[15px] font-bold leading-snug tracking-[0.02em] ${
                         done
                           ? 'text-slate-500 line-through dark:text-slate-400'
-                          : 'text-slate-950 dark:text-violet-50'
+                          : 'text-[var(--text-primary)]'
                       }`}
                     >
                       {ach.name}
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-[2px] border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                    <span className="crux-stamp crux-stamp-gold text-[10px]">
                       <Award className="h-3 w-3" aria-hidden="true" />
                       {selectedPlatform === 'xbox' || selectedPlatform === 'win-store'
                         ? ach.xboxGamerscore
