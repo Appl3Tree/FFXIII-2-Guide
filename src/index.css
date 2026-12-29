@@ -17,6 +17,7 @@
 @layer base {
   :root {
     color-scheme: light;
+    --crux-header-height: 4rem;
 
     /* Self-hosted Historia Crux typography */
     --font-display: 'Orbitron', 'Space Grotesk', system-ui, sans-serif;
@@ -1277,6 +1278,11 @@
     border-color: Highlight;
     outline: 1px solid Highlight;
   }
+}
+
+.crux-scroll-lock,
+.crux-modal-scroll-lock {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

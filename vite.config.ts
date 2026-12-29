@@ -10,8 +10,9 @@ const STRICT_SELF_CSP =
 const DEV_SELF_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';";
 
-function buildFirebaseCsp(authOrigin: string): string {
-  return `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com ${authOrigin}; frame-src 'self' ${authOrigin} https://accounts.google.com https://www.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self';`;
+function buildFirebaseCsp(authOrigin: string, isDev: boolean): string {
+  const styleSrc = isDev ? "style-src 'self' 'unsafe-inline'" : "style-src 'self'";
+  return `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; ${styleSrc}; img-src 'self' https://lh3.googleusercontent.com; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com ${authOrigin}; frame-src 'self' ${authOrigin} https://accounts.google.com https://www.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self';`;
 }
 
 export default defineConfig(({ command, mode }) => {
@@ -26,7 +27,7 @@ export default defineConfig(({ command, mode }) => {
       (env.VITE_FIREBASE_APP_ID ?? '').trim(),
   );
   const cspContent = firebaseConfigured
-    ? buildFirebaseCsp(safeAuthOrigin)
+    ? buildFirebaseCsp(safeAuthOrigin, command === 'serve')
     : command === 'serve'
       ? DEV_SELF_CSP
       : STRICT_SELF_CSP;

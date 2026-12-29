@@ -154,37 +154,11 @@ export function App() {
           ? 'backup'
           : null;
 
-  const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const drawerFocusTargetRef = useRef<'menu' | 'main' | 'none'>('menu');
   const nonceRef = useRef(0);
   const navGenRef = useRef(0);
-
-  useLayoutEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    let lastHeight = -1;
-    const applyHeight = (rawHeight: number) => {
-      const next = Math.ceil(rawHeight);
-      if (next === lastHeight) return;
-      lastHeight = next;
-      document.documentElement.style.setProperty('--crux-header-height', `${next}px`);
-    };
-    applyHeight(el.getBoundingClientRect().height);
-    if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver((entries) => {
-        const blockSize =
-          entries[0]?.borderBoxSize?.[0]?.blockSize ?? el.getBoundingClientRect().height;
-        applyHeight(blockSize);
-      });
-      ro.observe(el);
-      return () => ro.disconnect();
-    }
-    const onResize = () => applyHeight(el.getBoundingClientRect().height);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -272,8 +246,7 @@ export function App() {
   useLayoutEffect(() => {
     if (!drawerOpen) return;
     drawerFocusTargetRef.current = 'menu';
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('crux-scroll-lock');
 
     const dialog = drawerRef.current;
     const initial =
@@ -321,7 +294,7 @@ export function App() {
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('crux-scroll-lock');
       const focusTarget = drawerFocusTargetRef.current;
       if (focusTarget === 'menu' && menuBtnEl?.isConnected) {
         menuBtnEl.focus({ preventScroll: true });
@@ -555,7 +528,6 @@ export function App() {
         <div className="flex min-h-screen min-w-0 flex-col">
           {/* Persistent Sticky Historia Crux Telemetry Bar */}
           <header
-            ref={headerRef}
             data-crux-sticky-nav
             className="crux-header-shell sticky top-0 z-30 border-b border-[var(--border-crux)]"
           >

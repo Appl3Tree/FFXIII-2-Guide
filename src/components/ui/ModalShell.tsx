@@ -40,8 +40,7 @@ export function ModalShell({
   useLayoutEffect(() => {
     if (!open) return;
     const previous = document.activeElement;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('crux-modal-scroll-lock');
 
     const dialog = dialogRef.current;
     const initial = dialog?.querySelector<HTMLElement>('[data-dialog-initial-focus]') ?? focusableItems(dialog)[0] ?? dialog;
@@ -80,7 +79,7 @@ export function ModalShell({
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('crux-modal-scroll-lock');
       if ((previous instanceof HTMLElement || previous instanceof SVGElement) && previous.isConnected && !previous.closest('[role="dialog"]')) {
         previous.focus({ preventScroll: true });
       } else {
