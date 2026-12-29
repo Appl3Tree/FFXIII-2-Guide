@@ -6,11 +6,15 @@ const GUIDE_SLUG = 'ff13-2';
 const STRICT_SELF_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';";
 
+// Vite dev HMR injects <style data-vite-dev-id> tags during `serve` only.
+const DEV_SELF_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';";
+
 function buildFirebaseCsp(authOrigin: string): string {
-  return `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com ${authOrigin}; frame-src 'self' ${authOrigin} https://accounts.google.com https://www.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self';`;
+  return `default-src 'self'; script-src 'self' https://apis.google.com/js/api.js https://apis.google.com/_/scs/ https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com ${authOrigin}; frame-src 'self' ${authOrigin} https://accounts.google.com https://www.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self';`;
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const configuredSlug = (env.VITE_GUIDE_SLUG ?? GUIDE_SLUG).trim();
   const safeAuthOrigin = firebaseAuthOrigin(env.VITE_FIREBASE_AUTH_DOMAIN ?? '');
@@ -21,7 +25,11 @@ export default defineConfig(({ mode }) => {
       (env.VITE_FIREBASE_PROJECT_ID ?? '').trim() &&
       (env.VITE_FIREBASE_APP_ID ?? '').trim(),
   );
-  const cspContent = firebaseConfigured ? buildFirebaseCsp(safeAuthOrigin) : STRICT_SELF_CSP;
+  const cspContent = firebaseConfigured
+    ? buildFirebaseCsp(safeAuthOrigin)
+    : command === 'serve'
+      ? DEV_SELF_CSP
+      : STRICT_SELF_CSP;
 
   return {
     plugins: [

@@ -3,11 +3,13 @@ import {
   ArrowRight,
   Bookmark,
   CircleAlert,
-  Clock3,
-  Crosshair,
   ListChecks,
-  Sparkles,
 } from 'lucide-react';
+import {
+  FragmentCrystalIcon,
+  LibraReticleIcon,
+  MogClockDialIcon,
+} from './GameIcons';
 import { redactSpoilers } from '../../lib/spoiler';
 import {
   routeBeatId,
@@ -154,7 +156,7 @@ export const TimelineStop = memo(
           className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-crux-subtle)] px-2.5 py-1.5 ${
             checked
               ? 'bg-emerald-500/[0.07] dark:bg-emerald-400/[0.07]'
-              : 'bg-[var(--bg-surface-tint)]/70 dark:bg-[#0b091c]'
+              : 'bg-[var(--bg-surface-tint)] dark:bg-[#0b091c]'
           }`}
         >
           {(!checked || !hideCompleted) && (
@@ -240,7 +242,7 @@ export const TimelineStop = memo(
             <section className="crux-boss-plate space-y-2.5 p-4 pt-5 text-sm">
               <p>
                 <span className="crux-stamp crux-stamp-gold text-[10px]">
-                  <Crosshair size={12} aria-hidden="true" /> Boss &amp; Encounter
+                  <LibraReticleIcon size={12} /> Boss &amp; Encounter
                 </span>
               </p>
               <h4 className="font-display text-lg font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)] sm:text-xl">
@@ -381,9 +383,9 @@ export const TimelineStop = memo(
             <div className="flex flex-wrap items-center gap-1.5">
               <span className={`crux-stamp ${section.optional ? 'crux-stamp-cyan' : 'crux-stamp-magenta'}`}>
                 {section.optional ? (
-                  <Sparkles size={12} aria-hidden="true" />
+                  <FragmentCrystalIcon size={12} />
                 ) : (
-                  <Clock3 size={12} aria-hidden="true" />
+                  <MogClockDialIcon size={12} />
                 )}
                 {clean(section.era)}
               </span>

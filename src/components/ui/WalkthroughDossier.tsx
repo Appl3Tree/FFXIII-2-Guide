@@ -1,17 +1,16 @@
 import { memo, useEffect, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import {
-  Award,
-  ChevronDown,
-  Compass,
-  Dna,
-  GitBranch,
-  KeyRound,
-  Package,
-  Shield,
-  Sparkles,
-  Swords,
-  Wand2,
-} from 'lucide-react';
+  EquipmentCrestIcon,
+  FragmentCrystalIcon,
+  HistoriaCruxGateIcon,
+  LibraReticleIcon,
+  MogClockDialIcon,
+  MonsterCrystalIcon,
+  ParadoxHourglassIcon,
+  SerendipityStarIcon,
+  WildArtefactKeyIcon,
+} from './GameIcons';
 import type { BestiaryCombatProfile, ExtraEncounterEntry } from '../../data/bestiaryProfiles';
 import type { EnemyDropLink, ShopOfferEntry } from '../../data/itemsCatalog';
 import {
@@ -286,7 +285,7 @@ function MonsterBuildBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-          <Dna size={13} aria-hidden="true" />
+          <MonsterCrystalIcon size={13} />
           {nested ? 'Featured Paradigm Pack Build' : clean(build.name)}
         </p>
         <span className="crux-stamp crux-stamp-gold text-[10px]">
@@ -339,7 +338,7 @@ function ParadoxEndingBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
-          <GitBranch size={13} aria-hidden="true" />
+          <ParadoxHourglassIcon size={13} />
           <SpoilerText
             safe={entry.title.safe}
             real={`Paradox Ending #${entry.number}: ${entry.title.real}`}
@@ -585,7 +584,7 @@ function DossierBody({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-1.5 py-0.5 font-era text-[10px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
-                <Sparkles size={11} aria-hidden="true" /> #{padded}
+                <FragmentCrystalIcon size={11} /> #{padded}
               </span>
               <span className="text-sm font-bold text-slate-950 dark:text-violet-50">
                 <SpoilerText safe={displayName} real={entry.name} spoilerSafe={safe} />
@@ -615,7 +614,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-wider text-sky-900 dark:text-sky-300">
-              <KeyRound size={13} aria-hidden="true" /> Wild Artefact #{entry.number}
+              <WildArtefactKeyIcon size={13} /> Wild Artefact #{entry.number}
             </p>
             <span className="font-era text-[11px] font-semibold text-slate-700 dark:text-slate-300">
               {clean(entry.location)}
@@ -643,7 +642,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-              <Sparkles size={13} aria-hidden="true" />
+              <FragmentCrystalIcon size={13} />
               <SpoilerText safe={entry.titleSafe} real={entry.titleReal} spoilerSafe={safe} />
             </p>
             <span className="rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
@@ -667,7 +666,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-violet-50">
-              <Wand2 size={14} className="text-violet-700 dark:text-violet-300" aria-hidden="true" />
+              <MogClockDialIcon size={14} className="text-violet-700 dark:text-violet-300" />
               {clean(entry.name)}
             </p>
             <span className="rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
@@ -695,7 +694,7 @@ function DossierBody({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
-                <Award size={11} aria-hidden="true" /> {badge}
+                <SerendipityStarIcon size={11} /> {badge}
               </span>
               <span className="text-sm font-bold text-slate-950 dark:text-violet-50">
                 {entry.name}
@@ -737,7 +736,7 @@ function DossierBody({
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-violet-50">
-              <Swords size={14} className="text-fuchsia-700 dark:text-fuchsia-300" aria-hidden="true" />
+              <EquipmentCrestIcon size={14} className="text-fuchsia-700 dark:text-fuchsia-300" />
               <SpoilerText safe={safeTitle} real={entry.title} spoilerSafe={safe} />
             </p>
             <span className="font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:text-amber-300">
@@ -784,7 +783,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-violet-50">
-              <Package size={14} className="text-violet-700 dark:text-violet-300" aria-hidden="true" />
+              <EquipmentCrestIcon size={14} className="text-violet-700 dark:text-violet-300" />
               {clean(entry.name)}
             </p>
             <span className="font-era text-[11px] font-semibold text-violet-900 dark:text-amber-300">
@@ -839,7 +838,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-violet-50">
-              <Package size={14} className="text-violet-700 dark:text-violet-300" aria-hidden="true" />
+              <EquipmentCrestIcon size={14} className="text-violet-700 dark:text-violet-300" />
               {clean(entry.name)}
             </p>
             <span className="font-era text-[11px] font-semibold text-violet-900 dark:text-amber-300">
@@ -888,7 +887,7 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-bold text-slate-950 dark:text-violet-50">
-              <Package size={14} className="text-violet-700 dark:text-violet-300" aria-hidden="true" />
+              <EquipmentCrestIcon size={14} className="text-violet-700 dark:text-violet-300" />
               {clean(entry.name)}
             </p>
             <span className="font-era text-[11px] font-semibold text-violet-900 dark:text-amber-300">
@@ -992,7 +991,7 @@ export const WalkthroughDossier = memo(function WalkthroughDossier({
       }`}
     >
       {kind === 'enemy' ? (
-        <Shield size={13} className="shrink-0 text-violet-700 dark:text-amber-400" aria-hidden="true" />
+        <LibraReticleIcon size={13} className="shrink-0 text-violet-700 dark:text-amber-400" />
       ) : null}
       <span>{open ? 'Hide details' : labelText}</span>
       <ChevronDown
@@ -1041,7 +1040,7 @@ export const WalkthroughDossier = memo(function WalkthroughDossier({
               role="status"
               className="flex items-center gap-2 font-era text-xs text-slate-600 dark:text-slate-300"
             >
-              <Compass size={14} className="shrink-0" aria-hidden="true" />
+              <HistoriaCruxGateIcon size={14} className="shrink-0" />
               Loading {labelText.toLowerCase()}…
             </p>
           )}

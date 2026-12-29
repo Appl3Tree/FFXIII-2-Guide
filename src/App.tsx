@@ -6,9 +6,8 @@ import {
   CloudOff,
   Menu,
   Search,
-  Swords,
-  Trophy,
 } from 'lucide-react';
+import { EquipmentCrestIcon, SerendipityStarIcon, TemporalDiamondCursor } from './components/ui/GameIcons';
 import { HistoriaCruxSpine } from './components/ui/HistoriaCruxSpine';
 import { ViewBoundary } from './components/ui/ViewBoundary';
 import type { BestiaryJump } from './components/views/BestiaryView';
@@ -533,7 +532,7 @@ export function App() {
         {/* Persistent Left Historia Crux Navigation Spine (Desktop >= 1024px) */}
         <aside
           aria-label="Historia Crux navigation spine"
-          className="hidden border-r border-[var(--border-crux)] bg-[var(--bg-spine)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
+          className="hidden border-r border-[var(--border-crux-subtle)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
         >
           <HistoriaCruxSpine
             isDesktop
@@ -558,7 +557,7 @@ export function App() {
           <header
             ref={headerRef}
             data-crux-sticky-nav
-            className="sticky top-0 z-30 border-b border-[var(--border-crux)] bg-[var(--bg-header)]"
+            className="crux-header-shell sticky top-0 z-30 border-b border-[var(--border-crux)]"
           >
             <div className="mx-auto flex min-h-[58px] w-full max-w-[1160px] items-center justify-between gap-2 px-3.5 py-1.5 sm:px-7">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -592,16 +591,11 @@ export function App() {
                   className="hidden h-5 w-px shrink-0 bg-[var(--border-crux-subtle)] sm:inline-block"
                 />
 
-                <div className="flex min-w-0 items-center gap-1.5 font-display text-[11px] font-bold tracking-[0.07em] sm:text-xs">
-                  <span className="hidden shrink-0 text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] md:inline">
-                    HISTORIA CRUX
+                <div className="flex min-w-0 items-center gap-2 font-display text-[11px] font-bold tracking-[0.07em] sm:text-xs">
+                  <span aria-hidden="true" className="crux-help-tag hidden shrink-0 md:inline-flex">
+                    Crux
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden shrink-0 font-mono text-fuchsia-700/70 dark:text-cyan-400/70 md:inline"
-                  >
-                    //
-                  </span>
+                  <TemporalDiamondCursor className="hidden h-3 w-3 shrink-0 sm:inline-block" />
                   <span className="truncate uppercase text-[var(--text-primary)]">
                     {breadcrumbLeaf}
                   </span>
@@ -670,7 +664,7 @@ export function App() {
                       : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SerendipityStarIcon className="h-3.5 w-3.5" />
                   Trophies &amp; Achievements
                 </button>
                 <button
@@ -683,7 +677,7 @@ export function App() {
                       : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Swords className="h-3.5 w-3.5" aria-hidden="true" />
+                  <EquipmentCrestIcon className="h-3.5 w-3.5" />
                   DLC &amp; Coliseum
                 </button>
               </div>

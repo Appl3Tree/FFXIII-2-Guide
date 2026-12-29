@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Award, ShieldCheck, Trophy } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { ACHIEVEMENTS } from '../../data/achievements';
+import { SerendipityStarIcon } from '../ui/GameIcons';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import type { GuidePlatform } from '../../types/guide';
@@ -65,7 +66,7 @@ export function AchievementsView({
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Completion Milestones</p>
             <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-              <Trophy className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <SerendipityStarIcon className="h-5 w-5 text-amber-600 dark:text-amber-400" />
               {selectedPlatform === 'ps3' ? 'Trophies' : 'Achievements'} ({earned}/
               {platformList.length})
             </h2>
@@ -175,7 +176,7 @@ export function AchievementsView({
                       {ach.name}
                     </h3>
                     <span className="crux-stamp crux-stamp-gold text-[10px]">
-                      <Award className="h-3 w-3" aria-hidden="true" />
+                      <SerendipityStarIcon className="h-3 w-3" />
                       {selectedPlatform === 'xbox' || selectedPlatform === 'win-store'
                         ? ach.xboxGamerscore
                           ? `${ach.xboxGamerscore}G`

@@ -10,6 +10,7 @@ export default {
         14: '0.14',
         16: '0.16',
         18: '0.18',
+        22: '0.22',
       },
       fontFamily: {
         display: ['var(--font-display)'],

@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calculator, ChevronDown, Dna, ShoppingBag, Sparkles, Wand2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { MONSTER_BUILDS, SERENDIPITY_GUIDE } from '../../data/bestiary';
+import {
+  EquipmentCrestIcon,
+  FragmentCrystalIcon,
+  HistoriaCruxGateIcon,
+  MogClockDialIcon,
+  MonsterCrystalIcon,
+} from '../ui/GameIcons';
 import {
   CHARACTER_CRYSTARIUM_PLANS,
   CHOCOLINA_SHOP_MILESTONES,
@@ -194,7 +201,7 @@ export function CrystariumPackView({
             id="large-node-calc-heading"
             className="mt-1 flex items-center gap-2 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
           >
-            <Calculator className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" aria-hidden="true" />
+            <HistoriaCruxGateIcon className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" />
             Large-Node Bonus Calculator
           </h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -365,7 +372,7 @@ export function CrystariumPackView({
             id="character-plans-heading"
             className="mt-1 flex items-center gap-2 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl"
           >
-            <Sparkles className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+            <FragmentCrystalIcon className="h-5 w-5 text-violet-700 dark:text-cyan-400" />
             Serah &amp; Noel Stage Expansion Order
           </h3>
         </div>
@@ -448,7 +455,7 @@ export function CrystariumPackView({
               id="chocolina-shops-heading"
               className="mt-1 flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
             >
-              <ShoppingBag className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <EquipmentCrestIcon className="h-5 w-5 text-amber-600 dark:text-amber-400" />
               Chocolina Buy &amp; Skip Progression by Era
             </h3>
           </div>
@@ -529,7 +536,7 @@ export function CrystariumPackView({
             id="mog-abilities-heading"
             className="mt-1 flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
           >
-            <Wand2 className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+            <MogClockDialIcon className="h-5 w-5 text-sky-600 dark:text-sky-400" />
             Mog Ability Milestones
           </h3>
         </div>
@@ -578,7 +585,7 @@ export function CrystariumPackView({
               id="pack-builds-heading"
               className="mt-1 flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
             >
-              <Dna className="h-5 w-5 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
+              <MonsterCrystalIcon className="h-5 w-5 text-fuchsia-600 dark:text-fuchsia-400" />
               Infusion Rules &amp; Veteran Monster Builds
             </h3>
           </div>

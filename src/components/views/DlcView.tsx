@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Monitor, Swords } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 import { DLC_INVENTORY, PLATFORM_COMPARISON } from '../../data/dlcAndPlatforms';
+import { EquipmentCrestIcon } from '../ui/GameIcons';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { getProgressItemLabel } from '../../lib/labels';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
@@ -107,7 +108,7 @@ export function DlcView({
             id="dlc-routes-heading"
             className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50"
           >
-            <Swords size={20} className="text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
+            <EquipmentCrestIcon size={20} className="text-fuchsia-600 dark:text-fuchsia-400" />
             Choose a Route
           </h2>
           <div role="group" aria-label="Filter DLC routes" className="flex flex-wrap gap-1.5">

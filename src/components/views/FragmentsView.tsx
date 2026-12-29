@@ -1,10 +1,11 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Search, Sparkles, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { FRAGMENTS, FRAGMENT_CATEGORIES } from '../../data/fragments';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import type { FragmentEntry } from '../../types/guide';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
+import { FragmentCrystalIcon } from '../ui/GameIcons';
 import { SpoilerText } from '../ui/SpoilerText';
 import { TemporalProgressBar } from '../ui/TemporalProgressBar';
 
@@ -228,7 +229,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Fragment Ledger</p>
             <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-              <Sparkles className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" aria-hidden="true" />
+              <FragmentCrystalIcon className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" />
               All 160 Fragments ({collectedCount}/160)
             </h2>
             <p className="max-w-3xl text-sm text-[var(--text-secondary)]">

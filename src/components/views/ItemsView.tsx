@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Search, ShoppingBag, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
+import { EquipmentCrestIcon } from '../ui/GameIcons';
 import {
   FF132_ACCESSORIES,
   FF132_ITEMS,
@@ -669,7 +670,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Items &amp; Gear Encyclopedia</p>
             <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-              <ShoppingBag className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+              <EquipmentCrestIcon className="h-5 w-5 text-violet-700 dark:text-cyan-400" />
               Complete Equipment, Shop &amp; Drop Catalog ({TOTAL_CATALOG_COUNT})
             </h2>
             <p className="max-w-3xl text-sm text-[var(--text-secondary)]">

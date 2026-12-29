@@ -23,22 +23,22 @@
     --font-sans: 'Space Grotesk', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    /* Paradox Astral Alabaster — Light Mode */
-    --bg-canvas: #f4f2fa;
-    --bg-spine: #ece7f7;
-    --bg-header: #f8f6fd;
-    --bg-surface: #ffffff;
+    /* Crystalline Lavender-Alabaster Timeline Parchment — Light Mode */
+    --bg-canvas: #f2eefb;
+    --bg-spine: rgba(237, 231, 251, 0.88);
+    --bg-header: rgba(246, 243, 254, 0.88);
+    --bg-surface: rgba(255, 254, 255, 0.9);
     --bg-surface-strong: #fdfcff;
-    --bg-surface-tint: #f6f2fe;
+    --bg-surface-tint: rgba(242, 236, 254, 0.9);
 
-    --text-primary: #191433;
-    --text-secondary: #473c6b;
-    --text-muted: #5a4f7c;
+    --text-primary: #171130;
+    --text-secondary: #433767;
+    --text-muted: #584c7c;
 
-    --border-crux: #8f72cc;
-    --border-crux-inner: rgba(162, 28, 175, 0.22);
-    --border-crux-inner-soft: rgba(109, 40, 217, 0.14);
-    --border-crux-subtle: #d6c8ef;
+    --border-crux: #8b6ec9;
+    --border-crux-inner: rgba(162, 28, 175, 0.24);
+    --border-crux-inner-soft: rgba(109, 40, 217, 0.15);
+    --border-crux-subtle: #d5c6ee;
 
     --accent-violet: #6d28d9;
     --accent-magenta: #a21caf;
@@ -50,15 +50,36 @@
 
     --node-magenta: #a21caf;
     --node-cyan: #0284c7;
-    --node-ring: rgba(109, 40, 217, 0.22);
+    --node-ring: rgba(109, 40, 217, 0.24);
+
+    /* FFXIII-2 Main-Menu Title Emblem & Prism Menu Chrome — Light Mode */
+    --emblem-chaos-deep: #3d0947;
+    --emblem-chaos-mid: #861465;
+    --emblem-chaos-edge: #c0268d;
+    --emblem-valkyrie-rose: #db2777;
+    --emblem-valkyrie-light: #f9a8d4;
+    --emblem-ring-primary: #6d28d9;
+    --emblem-ring-secondary: #0284c7;
+    --emblem-core-glow: #d946ef;
+    --emblem-ink: #160f30;
+    --emblem-ink-halo: rgba(242, 238, 251, 0.94);
+    --emblem-numeral-accent: #86198f;
+    --hud-rule: linear-gradient(90deg, rgba(162, 28, 175, 0.85) 0%, rgba(109, 40, 217, 0.65) 58%, rgba(3, 105, 161, 0.12) 100%);
+    --hud-rule-right: linear-gradient(270deg, rgba(3, 105, 161, 0.85) 0%, rgba(109, 40, 217, 0.6) 60%, rgba(162, 28, 175, 0.12) 100%);
+    --menu-ribbon-bg: linear-gradient(90deg, rgba(109, 40, 217, 0.06) 0%, rgba(162, 28, 175, 0.025) 68%, transparent 100%);
+    --menu-ribbon-hover: linear-gradient(90deg, rgba(162, 28, 175, 0.13) 0%, rgba(109, 40, 217, 0.08) 64%, rgba(3, 105, 161, 0.04) 100%);
+    --menu-ribbon-active: linear-gradient(90deg, rgba(162, 28, 175, 0.2) 0%, rgba(109, 40, 217, 0.12) 55%, rgba(3, 105, 161, 0.09) 100%);
+    --menu-divider: linear-gradient(90deg, rgba(139, 110, 201, 0.45) 0%, rgba(139, 110, 201, 0.16) 72%, transparent 100%);
+    --era-strip-bg: linear-gradient(95deg, rgba(255, 254, 255, 0.92) 0%, rgba(244, 238, 255, 0.88) 56%, rgba(235, 245, 255, 0.82) 100%);
+    --orbital-glow: rgba(162, 28, 175, 0.28);
 
     --shadow-frame:
-      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 3px var(--bg-surface-strong),
       inset 0 0 0 4px var(--border-crux-inner),
       0 2px 4px rgba(25, 20, 51, 0.06),
       0 14px 32px -18px rgba(88, 28, 135, 0.24);
     --shadow-panel:
-      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 3px var(--bg-surface-strong),
       inset 0 0 0 4px var(--border-crux-inner-soft),
       0 1px 3px rgba(25, 20, 51, 0.05),
       0 10px 24px -18px rgba(88, 28, 135, 0.18);
@@ -81,22 +102,22 @@
   .dark {
     color-scheme: dark;
 
-    /* Deep Temporal Void — Dark Mode */
-    --bg-canvas: #070614;
-    --bg-spine: #0a081c;
-    --bg-header: #09071a;
-    --bg-surface: #0f0c24;
-    --bg-surface-strong: #151133;
-    --bg-surface-tint: #130f2d;
+    /* Deep Starry Void-Indigo — Dark Mode */
+    --bg-canvas: #050412;
+    --bg-spine: rgba(9, 7, 27, 0.86);
+    --bg-header: rgba(8, 6, 24, 0.86);
+    --bg-surface: rgba(15, 11, 38, 0.84);
+    --bg-surface-strong: #151034;
+    --bg-surface-tint: rgba(21, 15, 50, 0.88);
 
-    --text-primary: #f5f2ff;
-    --text-secondary: #c7bde6;
-    --text-muted: #a498cc;
+    --text-primary: #f6f3ff;
+    --text-secondary: #cbc1eb;
+    --text-muted: #a69acf;
 
-    --border-crux: rgba(167, 139, 250, 0.38);
-    --border-crux-inner: rgba(34, 211, 238, 0.26);
-    --border-crux-inner-soft: rgba(167, 139, 250, 0.17);
-    --border-crux-subtle: rgba(167, 139, 250, 0.18);
+    --border-crux: rgba(167, 139, 250, 0.4);
+    --border-crux-inner: rgba(34, 211, 238, 0.28);
+    --border-crux-inner-soft: rgba(167, 139, 250, 0.18);
+    --border-crux-subtle: rgba(167, 139, 250, 0.19);
 
     --accent-violet: #a78bfa;
     --accent-magenta: #e879f9;
@@ -108,21 +129,42 @@
 
     --node-magenta: #e879f9;
     --node-cyan: #22d3ee;
-    --node-ring: rgba(34, 211, 238, 0.32);
+    --node-ring: rgba(34, 211, 238, 0.34);
+
+    /* FFXIII-2 Main-Menu Title Emblem & Prism Menu Chrome — Dark Mode */
+    --emblem-chaos-deep: #4c0d58;
+    --emblem-chaos-mid: #a21caf;
+    --emblem-chaos-edge: #ec4899;
+    --emblem-valkyrie-rose: #f472b6;
+    --emblem-valkyrie-light: #fdf4ff;
+    --emblem-ring-primary: #a78bfa;
+    --emblem-ring-secondary: #22d3ee;
+    --emblem-core-glow: #e879f9;
+    --emblem-ink: #fbf8ff;
+    --emblem-ink-halo: rgba(5, 4, 18, 0.9);
+    --emblem-numeral-accent: #f5d0fe;
+    --hud-rule: linear-gradient(90deg, rgba(250, 245, 255, 0.88) 0%, rgba(232, 121, 249, 0.62) 54%, rgba(34, 211, 238, 0.14) 100%);
+    --hud-rule-right: linear-gradient(270deg, rgba(250, 245, 255, 0.88) 0%, rgba(34, 211, 238, 0.65) 56%, rgba(232, 121, 249, 0.12) 100%);
+    --menu-ribbon-bg: linear-gradient(90deg, rgba(167, 139, 250, 0.065) 0%, rgba(232, 121, 249, 0.025) 68%, transparent 100%);
+    --menu-ribbon-hover: linear-gradient(90deg, rgba(232, 121, 249, 0.16) 0%, rgba(139, 92, 246, 0.11) 60%, rgba(34, 211, 238, 0.07) 100%);
+    --menu-ribbon-active: linear-gradient(90deg, rgba(232, 121, 249, 0.25) 0%, rgba(139, 92, 246, 0.18) 54%, rgba(34, 211, 238, 0.13) 100%);
+    --menu-divider: linear-gradient(90deg, rgba(196, 181, 253, 0.34) 0%, rgba(167, 139, 250, 0.12) 72%, transparent 100%);
+    --era-strip-bg: linear-gradient(95deg, rgba(15, 11, 40, 0.88) 0%, rgba(22, 15, 55, 0.84) 56%, rgba(10, 22, 48, 0.8) 100%);
+    --orbital-glow: rgba(232, 121, 249, 0.45);
 
     --shadow-frame:
-      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 3px rgba(15, 11, 38, 0.88),
       inset 0 0 0 4px var(--border-crux-inner),
-      0 0 28px -12px rgba(232, 121, 249, 0.28),
+      0 0 28px -12px rgba(232, 121, 249, 0.32),
       0 18px 42px -18px rgba(2, 1, 12, 0.9);
     --shadow-panel:
-      inset 0 0 0 3px var(--bg-surface),
+      inset 0 0 0 3px rgba(15, 11, 38, 0.88),
       inset 0 0 0 4px var(--border-crux-inner-soft),
-      0 14px 34px -18px rgba(2, 1, 12, 0.82);
+      0 14px 34px -18px rgba(2, 1, 12, 0.84);
     --shadow-panel-strong:
       inset 0 0 0 3px var(--bg-surface-strong),
       inset 0 0 0 4px var(--border-crux-inner),
-      0 0 36px -12px rgba(34, 211, 238, 0.22),
+      0 0 36px -12px rgba(34, 211, 238, 0.25),
       0 22px 48px -14px rgba(2, 1, 12, 0.92);
 
     --progress-track: #070515;
@@ -150,7 +192,7 @@
     color: var(--text-primary);
   }
 
-  /* Light Mode — Paradox Astral Alabaster Nebula & Elliptical Astrolabe Arcs */
+  /* Light Mode — Crystalline Lavender-Alabaster Timeline Parchment & Astrolabe Arcs */
   body::before {
     content: '';
     position: fixed;
@@ -159,100 +201,132 @@
     z-index: -1;
     contain: strict;
     background-image:
+      radial-gradient(2px 2px at 18% 16%, rgba(162, 28, 175, 0.28), transparent),
+      radial-gradient(1.8px 1.8px at 66% 12%, rgba(3, 105, 161, 0.26), transparent),
+      radial-gradient(2px 2px at 84% 26%, rgba(109, 40, 217, 0.26), transparent),
+      radial-gradient(1.8px 1.8px at 26% 74%, rgba(3, 105, 161, 0.24), transparent),
+      radial-gradient(2px 2px at 78% 82%, rgba(162, 28, 175, 0.22), transparent),
       radial-gradient(
-        ellipse 660px 380px at 86% 12%,
-        rgba(162, 28, 175, 0.085),
-        rgba(109, 40, 217, 0.045) 46%,
+        ellipse 720px 420px at 82% 10%,
+        rgba(219, 39, 119, 0.095),
+        rgba(109, 40, 217, 0.055) 44%,
         transparent 72%
       ),
       radial-gradient(
-        ellipse 620px 360px at 14% 86%,
-        rgba(3, 105, 161, 0.07),
-        rgba(109, 40, 217, 0.035) 50%,
+        ellipse 660px 380px at 14% 84%,
+        rgba(2, 132, 199, 0.085),
+        rgba(109, 40, 217, 0.04) 48%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 540px 260px at 50% 4%,
+        rgba(255, 255, 255, 0.8),
+        transparent 72%
+      ),
+      linear-gradient(
+        122deg,
+        transparent 18%,
+        rgba(219, 39, 119, 0.035) 36%,
+        rgba(2, 132, 199, 0.04) 54%,
         transparent 74%
       ),
       radial-gradient(
         ellipse 480px 210px at 82% 18%,
         transparent 208px,
-        rgba(162, 28, 175, 0.095) 209px,
-        rgba(162, 28, 175, 0.095) 210px,
+        rgba(162, 28, 175, 0.1) 209px,
+        rgba(162, 28, 175, 0.1) 210px,
         transparent 211px
       ),
       radial-gradient(
-        ellipse 740px 320px at 82% 18%,
-        transparent 318px,
-        rgba(109, 40, 217, 0.085) 319px,
-        rgba(109, 40, 217, 0.085) 320px,
-        transparent 321px
+        ellipse 760px 330px at 82% 18%,
+        transparent 328px,
+        rgba(109, 40, 217, 0.085) 329px,
+        rgba(109, 40, 217, 0.085) 330px,
+        transparent 331px
       ),
       radial-gradient(
-        ellipse 560px 240px at 16% 80%,
-        transparent 238px,
-        rgba(3, 105, 161, 0.08) 239px,
-        rgba(3, 105, 161, 0.08) 240px,
-        transparent 241px
+        ellipse 580px 245px at 16% 80%,
+        transparent 243px,
+        rgba(3, 105, 161, 0.085) 244px,
+        rgba(3, 105, 161, 0.085) 245px,
+        transparent 246px
       ),
-      linear-gradient(180deg, rgba(109, 40, 217, 0.045) 0%, transparent 280px);
+      linear-gradient(180deg, rgba(109, 40, 217, 0.05) 0%, transparent 300px);
   }
 
-  /* Dark Mode — Deep Temporal Void Nebula Washes, Starlight & Elliptical Orbital Arcs */
+  /* Dark Mode — Deep Starry Cosmic Void-Indigo Nebula, Constellation & Historia Crux Arcs */
   .dark body::before {
     background-image:
-      radial-gradient(1.25px 1.25px at 9% 11%, rgba(245, 242, 255, 0.42), transparent),
-      radial-gradient(1px 1px at 24% 18%, rgba(232, 121, 249, 0.36), transparent),
-      radial-gradient(1.4px 1.4px at 41% 9%, rgba(34, 211, 238, 0.4), transparent),
-      radial-gradient(1px 1px at 61% 14%, rgba(245, 242, 255, 0.34), transparent),
-      radial-gradient(1.3px 1.3px at 78% 22%, rgba(34, 211, 238, 0.34), transparent),
-      radial-gradient(1.4px 1.4px at 89% 13%, rgba(232, 121, 249, 0.38), transparent),
-      radial-gradient(1px 1px at 17% 44%, rgba(245, 242, 255, 0.24), transparent),
-      radial-gradient(1.2px 1.2px at 54% 39%, rgba(167, 139, 250, 0.26), transparent),
-      radial-gradient(1px 1px at 86% 54%, rgba(245, 242, 255, 0.22), transparent),
-      radial-gradient(1.2px 1.2px at 29% 71%, rgba(34, 211, 238, 0.24), transparent),
-      radial-gradient(1.3px 1.3px at 73% 81%, rgba(232, 121, 249, 0.24), transparent),
+      radial-gradient(1.5px 1.5px at 7% 9%, rgba(250, 245, 255, 0.65), transparent),
+      radial-gradient(1.2px 1.2px at 15% 24%, rgba(232, 121, 249, 0.55), transparent),
+      radial-gradient(1.6px 1.6px at 26% 13%, rgba(34, 211, 238, 0.6), transparent),
+      radial-gradient(1.1px 1.1px at 36% 6%, rgba(245, 242, 255, 0.52), transparent),
+      radial-gradient(1.4px 1.4px at 48% 17%, rgba(244, 114, 182, 0.52), transparent),
+      radial-gradient(1.2px 1.2px at 61% 11%, rgba(250, 245, 255, 0.55), transparent),
+      radial-gradient(1.6px 1.6px at 74% 8%, rgba(34, 211, 238, 0.58), transparent),
+      radial-gradient(1.5px 1.5px at 86% 19%, rgba(232, 121, 249, 0.62), transparent),
+      radial-gradient(1.2px 1.2px at 94% 11%, rgba(250, 245, 255, 0.48), transparent),
+      radial-gradient(1.1px 1.1px at 12% 48%, rgba(245, 242, 255, 0.36), transparent),
+      radial-gradient(1.4px 1.4px at 32% 38%, rgba(167, 139, 250, 0.42), transparent),
+      radial-gradient(1.2px 1.2px at 56% 42%, rgba(244, 114, 182, 0.38), transparent),
+      radial-gradient(1.5px 1.5px at 82% 47%, rgba(34, 211, 238, 0.42), transparent),
+      radial-gradient(1.1px 1.1px at 92% 62%, rgba(245, 242, 255, 0.34), transparent),
+      radial-gradient(1.3px 1.3px at 22% 73%, rgba(34, 211, 238, 0.38), transparent),
+      radial-gradient(1.4px 1.4px at 44% 82%, rgba(245, 242, 255, 0.35), transparent),
+      radial-gradient(1.5px 1.5px at 71% 78%, rgba(232, 121, 249, 0.42), transparent),
+      radial-gradient(1.2px 1.2px at 88% 89%, rgba(167, 139, 250, 0.4), transparent),
       radial-gradient(
-        ellipse 680px 410px at 84% 15%,
-        rgba(232, 121, 249, 0.14),
-        rgba(139, 92, 246, 0.085) 45%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 620px 390px at 14% 82%,
-        rgba(34, 211, 238, 0.115),
-        rgba(109, 40, 217, 0.065) 48%,
+        ellipse 760px 440px at 82% 14%,
+        rgba(232, 121, 249, 0.16),
+        rgba(139, 92, 246, 0.1) 45%,
         transparent 74%
       ),
       radial-gradient(
-        ellipse 560px 260px at 46% 0%,
-        rgba(124, 58, 237, 0.13),
-        transparent 70%
+        ellipse 660px 410px at 14% 80%,
+        rgba(34, 211, 238, 0.13),
+        rgba(109, 40, 217, 0.08) 48%,
+        transparent 74%
       ),
       radial-gradient(
-        ellipse 500px 220px at 82% 20%,
-        transparent 218.5px,
-        rgba(232, 121, 249, 0.11) 219px,
-        rgba(232, 121, 249, 0.11) 220px,
-        transparent 220.5px
+        ellipse 640px 300px at 50% 2%,
+        rgba(124, 58, 237, 0.18),
+        rgba(192, 38, 141, 0.08) 46%,
+        transparent 72%
+      ),
+      linear-gradient(
+        118deg,
+        transparent 16%,
+        rgba(232, 121, 249, 0.05) 38%,
+        rgba(34, 211, 238, 0.055) 58%,
+        transparent 78%
       ),
       radial-gradient(
-        ellipse 760px 330px at 82% 20%,
-        transparent 328.5px,
-        rgba(167, 139, 250, 0.085) 329px,
-        rgba(167, 139, 250, 0.085) 330px,
-        transparent 330.5px
+        ellipse 520px 225px at 82% 20%,
+        transparent 223.5px,
+        rgba(232, 121, 249, 0.13) 224px,
+        rgba(232, 121, 249, 0.13) 225px,
+        transparent 225.5px
       ),
       radial-gradient(
-        ellipse 1020px 450px at 82% 20%,
-        transparent 448.5px,
-        rgba(34, 211, 238, 0.065) 449px,
-        rgba(34, 211, 238, 0.065) 450px,
-        transparent 450.5px
+        ellipse 780px 340px at 82% 20%,
+        transparent 338.5px,
+        rgba(167, 139, 250, 0.1) 339px,
+        rgba(167, 139, 250, 0.1) 340px,
+        transparent 340.5px
       ),
       radial-gradient(
-        ellipse 580px 250px at 14% 78%,
-        transparent 248.5px,
-        rgba(34, 211, 238, 0.09) 249px,
-        rgba(34, 211, 238, 0.09) 250px,
-        transparent 250.5px
+        ellipse 1040px 455px at 82% 20%,
+        transparent 453.5px,
+        rgba(34, 211, 238, 0.08) 454px,
+        rgba(34, 211, 238, 0.08) 455px,
+        transparent 455.5px
+      ),
+      radial-gradient(
+        ellipse 590px 255px at 14% 78%,
+        transparent 253.5px,
+        rgba(34, 211, 238, 0.11) 254px,
+        rgba(34, 211, 238, 0.11) 255px,
+        transparent 255.5px
       );
   }
 
@@ -286,11 +360,271 @@
   }
 }
 
+@keyframes cruxDiamondPulse {
+  0%,
+  100% {
+    transform: rotate(-8deg) scale(1);
+    filter: drop-shadow(0 0 4px var(--orbital-glow));
+  }
+  50% {
+    transform: rotate(10deg) scale(1.08);
+    filter: drop-shadow(0 0 8px var(--orbital-glow));
+  }
+}
+
 @layer components {
+  /* Translucent Cosmic Prism-Edge Navigation Spine (FFXIII-2 Main Menu Shell) */
+  .crux-spine-shell {
+    position: relative;
+    background: var(--bg-spine);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .crux-spine-shell::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: 1.5px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 42%,
+      var(--accent-cyan) 82%,
+      transparent 100%
+    );
+    opacity: 0.65;
+  }
+
+  /* Translucent FFXIII-2 Top HELP / HISTORIA CRUX Telemetry Bar */
+  .crux-header-shell {
+    background: var(--bg-header);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .crux-help-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.45rem 0.1rem 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.58rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-magenta);
+    border-bottom: 1.5px solid var(--accent-magenta);
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    background: rgba(162, 28, 175, 0.08);
+  }
+
+  .dark .crux-help-tag {
+    color: var(--accent-cyan);
+    border-bottom-color: var(--accent-cyan);
+    background: rgba(34, 211, 238, 0.11);
+  }
+
+  /* Authentic FFXIII-2 Floating Translucent Bevelled Menu Ribbon */
+  .crux-menu-ribbon {
+    position: relative;
+    background: var(--menu-ribbon-bg);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 6px) 100%, 0 100%, 0 5px);
+    transition:
+      background 160ms ease,
+      color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .crux-menu-ribbon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    background: var(--menu-divider);
+  }
+
+  .crux-menu-ribbon:hover {
+    background: var(--menu-ribbon-hover);
+  }
+
+  .crux-menu-ribbon:focus-visible,
+  .crux-gate-card:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .crux-menu-ribbon[data-active='true'] {
+    background: var(--menu-ribbon-active);
+  }
+
+  .crux-menu-ribbon[data-active='true']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 2.5px;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--accent-magenta), var(--accent-cyan));
+  }
+
+  .dark .crux-menu-ribbon[data-active='true']::before {
+    box-shadow: 0 0 10px rgba(232, 121, 249, 0.72);
+  }
+
+  /* Glowing Magenta-Violet Orbital Ring Indicator around Active Menu Icon */
+  .crux-orbital-badge {
+    position: relative;
+    display: inline-flex;
+    height: 1.55rem;
+    width: 1.55rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .crux-menu-ribbon[data-active='true'] .crux-orbital-badge {
+    border-color: var(--accent-magenta);
+    background: rgba(162, 28, 175, 0.12);
+    box-shadow:
+      0 0 0 2.5px var(--orbital-glow),
+      inset 0 0 8px var(--orbital-glow);
+  }
+
+  .dark .crux-menu-ribbon[data-active='true'] .crux-orbital-badge {
+    border-color: rgba(232, 121, 249, 0.85);
+    background: rgba(232, 121, 249, 0.15);
+    box-shadow:
+      0 0 0 2px rgba(34, 211, 238, 0.25),
+      0 0 12px rgba(232, 121, 249, 0.52);
+  }
+
+  /* Rotating / Angled Pink-Cyan Temporal Diamond Cursor */
+  .crux-diamond-cursor {
+    transform-origin: center;
+    animation: cruxDiamondPulse 3.6s ease-in-out infinite;
+  }
+
+  /* Open Borderless Cosmic Main-Menu Title Stage (Intersects Asymmetric Emblem) */
+  .crux-title-wordmark {
+    text-shadow:
+      0 0 18px var(--emblem-ink-halo),
+      0 0 8px var(--emblem-ink-halo),
+      0 1px 0 var(--emblem-ink-halo);
+  }
+
+  .dark .crux-title-wordmark {
+    text-shadow:
+      0 0 22px var(--emblem-ink-halo),
+      0 0 10px var(--emblem-ink-halo),
+      0 0 28px rgba(232, 121, 249, 0.34);
+  }
+
+  .crux-title-numeral {
+    color: var(--emblem-numeral-accent);
+  }
+
+  .crux-title-rule {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--emblem-chaos-mid) 12%,
+      var(--emblem-ink) 38%,
+      var(--emblem-valkyrie-rose) 72%,
+      var(--emblem-ring-secondary) 90%,
+      transparent 100%
+    );
+  }
+
+  .dark .crux-title-rule {
+    box-shadow:
+      0 0 12px rgba(244, 114, 182, 0.55),
+      0 0 18px rgba(34, 211, 238, 0.32);
+  }
+
+  .crux-title-caption {
+    text-shadow:
+      0 0 12px var(--emblem-ink-halo),
+      0 0 6px var(--emblem-ink-halo),
+      0 0 2px var(--emblem-ink-halo);
+  }
+
+  /* Authentic Historia Crux Stepped Top HUD Hairline Rules */
+  .crux-hud-line-left {
+    height: 1.5px;
+    background: var(--hud-rule);
+  }
+
+  .crux-hud-line-right {
+    height: 1.5px;
+    background: var(--hud-rule-right);
+  }
+
+  /* Floating Translucent Bevelled Active Historia Crux Era Strip */
+  .crux-era-strip {
+    position: relative;
+    background: var(--era-strip-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1.5px solid var(--border-crux);
+    border-bottom: 1.5px solid var(--border-crux);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow:
+      inset 0 1px 0 var(--border-crux-inner),
+      0 14px 36px -22px rgba(88, 28, 135, 0.34);
+  }
+
+  .dark .crux-era-strip {
+    box-shadow:
+      inset 0 1px 0 rgba(232, 121, 249, 0.32),
+      inset 0 -1px 0 rgba(34, 211, 238, 0.25),
+      0 0 32px -14px rgba(232, 121, 249, 0.28);
+  }
+
+  .crux-era-strip::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+      90deg,
+      var(--accent-magenta) 0%,
+      var(--accent-violet) 48%,
+      var(--accent-cyan) 100%
+    );
+  }
+
+  /* Translucent Chamfered Telemetry Strip Cells */
+  .crux-telemetry-strip {
+    position: relative;
+    background: var(--bg-surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-crux);
+    border-radius: 2px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+
   /* Double-Ringed Temporal Frame Cards — Signature Historia Crux Chrome */
   .crux-frame {
     position: relative;
     background: var(--bg-surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-crux);
     border-radius: 2px;
     box-shadow: var(--shadow-frame);
@@ -358,6 +692,8 @@
   .crux-panel {
     position: relative;
     background: var(--bg-surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-crux);
     border-radius: 2px;
     box-shadow: var(--shadow-panel);
@@ -500,7 +836,32 @@
 
   .crux-timeline-card {
     position: relative;
-    background: var(--bg-surface);
+    background-color: var(--bg-surface);
+    background-image:
+      radial-gradient(
+        circle 3px at 8px 8px,
+        var(--node-magenta) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      ),
+      radial-gradient(
+        circle 3px at calc(100% - 8px) 8px,
+        var(--node-cyan) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      ),
+      radial-gradient(
+        circle 3px at 8px calc(100% - 8px),
+        var(--node-cyan) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      ),
+      radial-gradient(
+        circle 3px at calc(100% - 8px) calc(100% - 8px),
+        var(--node-magenta) 0 2.5px,
+        var(--node-ring) 2.6px 4px,
+        transparent 4.3px
+      );
     border: 1px solid var(--border-crux);
     border-radius: 2px;
     box-shadow: var(--shadow-panel);

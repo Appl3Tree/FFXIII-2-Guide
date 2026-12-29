@@ -17,9 +17,8 @@ import {
   Bookmark,
   ChevronDown,
   ChevronRight,
-  Compass,
-  GitBranch,
 } from 'lucide-react';
+import { HistoriaCruxGateIcon, MogClockDialIcon } from '../ui/GameIcons';
 import { STORY_EPISODES } from '../../data/episodes';
 import { STEPPE_REWARD_ID } from '../../data/rewardChecks';
 import { loadEpisodeSections } from '../../data/walkthrough/loader';
@@ -663,7 +662,7 @@ export function WalkthroughView({
                 aria-controls="crux-schematic"
                 onClick={() => setGraphOpen((open) => !open)}
               >
-                <GitBranch size={15} aria-hidden="true" /> Gate schematic
+                <HistoriaCruxGateIcon size={15} /> Gate schematic
               </button>
               {activeEpisodeId === 'ep-03b' && (
                 <button type="button" className={ACTION} onClick={showChoice}>
@@ -801,7 +800,7 @@ export function WalkthroughView({
             </div>
           ) : (
             <p role="status" className="flex items-center gap-2 p-4 text-sm text-slate-600 dark:text-slate-300">
-              <Compass size={16} aria-hidden="true" /> Opening episode…
+              <MogClockDialIcon size={16} /> Opening episode…
             </p>
           )}
 

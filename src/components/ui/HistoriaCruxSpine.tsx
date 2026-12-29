@@ -1,19 +1,12 @@
 import {
-  Compass,
-  Dna,
   Download,
   Eye,
   EyeOff,
-  GitBranch,
-  Layers,
   Moon,
-  Orbit,
-  ShoppingBag,
-  Sparkles,
   Sun,
-  Trophy,
   X,
 } from 'lucide-react';
+import type { ComponentType } from 'react';
 import { STORY_EPISODES } from '../../data/episodes';
 import type {
   ActiveView,
@@ -21,7 +14,19 @@ import type {
   StoryEpisode,
   TimelineEpisodeId,
 } from '../../types/guide';
-import { HistoriaCruxCrest } from '../svg/HistoriaCruxCrest';
+import { GameEmblemMark } from './GameEmblem';
+import {
+  EquipmentCrestIcon,
+  FragmentCrystalIcon,
+  HistoriaCruxGateIcon,
+  LibraReticleIcon,
+  MogClockDialIcon,
+  MonsterCrystalIcon,
+  ParadoxHourglassIcon,
+  SerendipityStarIcon,
+  TemporalDiamondCursor,
+  type GameIconProps,
+} from './GameIcons';
 import { TemporalProgressBar } from './TemporalProgressBar';
 
 export interface SpineProgressSummary {
@@ -111,66 +116,66 @@ export function HistoriaCruxSpine({
   const compendiumItems: readonly {
     id: ActiveView;
     label: string;
-    icon: typeof Compass;
+    icon: ComponentType<GameIconProps>;
     badge?: string;
     active: boolean;
   }[] = [
     {
       id: 'crux',
       label: 'Historia Crux',
-      icon: Orbit,
+      icon: HistoriaCruxGateIcon,
       active: activeView === 'crux',
     },
     {
       id: 'walkthrough',
       label: 'Timeline',
-      icon: Compass,
+      icon: MogClockDialIcon,
       active: activeView === 'walkthrough',
     },
     {
       id: 'fragments',
       label: 'Fragments',
-      icon: Sparkles,
+      icon: FragmentCrystalIcon,
       badge: `${summary.fragmentsDone}/160`,
       active: activeView === 'fragments',
     },
     {
       id: 'paradox',
       label: 'Paradox',
-      icon: GitBranch,
+      icon: ParadoxHourglassIcon,
       badge: `${summary.paradoxDone}/9`,
       active: activeView === 'paradox',
     },
     {
       id: 'crystarium',
       label: 'Crystarium',
-      icon: Layers,
+      icon: MonsterCrystalIcon,
       active: activeView === 'crystarium',
     },
     {
       id: 'bestiary',
       label: 'Bestiary',
-      icon: Dna,
+      icon: LibraReticleIcon,
       badge: `${summary.bestiaryBaseDone}/212`,
       active: activeView === 'bestiary',
     },
     {
       id: 'items',
       label: 'Items & Gear',
-      icon: ShoppingBag,
+      icon: EquipmentCrestIcon,
       badge: '646',
       active: activeView === 'items',
     },
     {
       id: 'achievements',
       label: 'Trophies & DLC',
-      icon: Trophy,
+      icon: SerendipityStarIcon,
       badge: `${achDone}/${achTotal}`,
       active: activeView === 'achievements' || activeView === 'dlc',
     },
   ];
 
-  const BrandHeading = isDesktop ? 'h1' : 'span';
+  const BrandHeading = isDesktop && activeView !== 'crux' ? 'h1' : 'span';
 
   const renderEpisodeRow = (ep: StoryEpisode, isBranch: boolean) => {
     const total = ep.steps.length;
@@ -184,7 +189,7 @@ export function HistoriaCruxSpine({
     const code = EPISODE_SHORT_CODE[ep.id];
 
     const dotClass = isActive
-      ? 'bg-fuchsia-600 ring-2 ring-cyan-500/45 dark:bg-fuchsia-400 dark:ring-cyan-400/50'
+      ? 'bg-fuchsia-600 ring-2 ring-fuchsia-500/45 shadow-[0_0_8px_rgba(232,121,249,0.7)] dark:bg-cyan-300 dark:ring-fuchsia-400/65'
       : isComplete
         ? 'bg-emerald-600 ring-2 ring-emerald-500/25 dark:bg-emerald-400 dark:ring-emerald-400/30'
         : 'bg-violet-600/65 ring-1 ring-violet-500/35 dark:bg-violet-300/65 dark:ring-cyan-400/30';
@@ -202,14 +207,16 @@ export function HistoriaCruxSpine({
           onClick={() => onOpenEpisode(ep.id)}
           aria-current={activeView === 'walkthrough' && isActive ? 'location' : undefined}
           title={`${ep.episodeCode}: ${title} (${done}/${total})`}
-          className={`group flex w-full items-center justify-between gap-2 rounded-[2px] px-2 py-1.5 text-left transition-colors ${
+          data-active={isActive ? 'true' : undefined}
+          className={`crux-menu-ribbon group flex w-full items-center justify-between gap-1.5 px-2 py-1.5 text-left ${
             isActive
-              ? 'border border-fuchsia-600/35 bg-fuchsia-600/[0.09] text-[var(--text-primary)] dark:border-cyan-400/40 dark:bg-fuchsia-500/[0.13] dark:text-violet-50'
-              : 'border border-transparent text-[var(--text-secondary)] hover:bg-violet-700/[0.06] hover:text-[var(--text-primary)] dark:hover:bg-violet-400/[0.09] dark:hover:text-violet-50'
+              ? 'text-[var(--text-primary)] dark:text-violet-50'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-violet-50'
           }`}
         >
-          <span className="min-w-0 flex-1">
-            <span className="flex items-baseline gap-1.5">
+          <span className="flex min-w-0 flex-1 items-center gap-1.5">
+            {isActive && <TemporalDiamondCursor className="h-3 w-3 shrink-0" />}
+            <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
               <span
                 className={`shrink-0 font-mono text-[10px] font-medium uppercase tracking-[0.04em] ${
                   isActive
@@ -241,7 +248,7 @@ export function HistoriaCruxSpine({
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[var(--bg-spine)] text-[var(--text-primary)]">
+    <div className="crux-spine-shell flex h-full min-h-0 flex-col text-[var(--text-primary)]">
       {/* Top 2px Historia Crux Temporal Rift Hairline */}
       <div
         aria-hidden="true"
@@ -261,7 +268,7 @@ export function HistoriaCruxSpine({
               onClick={() => onNavigate('crux')}
               className="group inline-flex max-w-full items-center gap-2 rounded-[2px] text-left transition-colors hover:text-violet-800 dark:hover:text-cyan-300"
             >
-              <HistoriaCruxCrest size={onCloseDrawer ? 32 : 36} />
+              <GameEmblemMark size={onCloseDrawer ? 34 : 38} />
               <span className="min-w-0">
                 <span className="block whitespace-nowrap">FF XIII-2 GUIDE</span>
                 <span className="mt-0.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fuchsia-800 dark:text-cyan-400">
@@ -302,38 +309,62 @@ export function HistoriaCruxSpine({
         </div>
       </div>
 
-      {/* Scrollable Spine Interior: Compendium Nav + Live Time Gates Rail */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+      {/* Scrollable Spine Interior: Translucent Bevelled FFXIII-2 Main Menu Ribbons + Live Time Gates Rail */}
+      <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
         <div>
-          <p className="px-2 pb-1.5 font-display text-[9.5px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-            Compendium
-          </p>
-          <nav aria-label="Guide sections" className="space-y-0.5">
+          <div className="mb-2 px-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-display text-[9.5px] font-bold uppercase tracking-[0.2em] text-[var(--text-primary)]">
+                Main Menu
+              </p>
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                Crux
+              </span>
+            </div>
+            <div aria-hidden="true" className="crux-hud-line-left mt-1 w-full" />
+          </div>
+
+          <nav aria-label="Guide sections" className="space-y-1">
             {compendiumItems.map((item) => {
               const Icon = item.icon;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  data-active={item.active ? 'true' : undefined}
                   aria-current={item.active ? 'page' : undefined}
                   onClick={() => onNavigate(item.id)}
-                  className={`flex w-full items-center justify-between gap-2 border-l-2 px-2.5 py-2 text-left font-display text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors focus-visible:outline-offset-[-2px] ${
+                  className={`crux-menu-ribbon group flex w-full items-center justify-between gap-1.5 px-2 py-2 text-left font-display text-[11px] font-semibold uppercase tracking-[0.055em] focus-visible:outline-offset-[-2px] ${
                     item.active
-                      ? 'border-fuchsia-700 bg-violet-700/[0.1] text-[var(--text-primary)] dark:border-cyan-400 dark:bg-fuchsia-500/[0.14] dark:text-violet-50'
-                      : 'border-transparent text-[var(--text-secondary)] hover:border-violet-600/55 hover:bg-violet-700/[0.05] hover:text-[var(--text-primary)] dark:hover:border-cyan-400/50 dark:hover:bg-violet-400/[0.08] dark:hover:text-violet-50'
+                      ? 'text-[var(--text-primary)] dark:text-violet-50'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-violet-50'
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <Icon
-                      className={`h-3.5 w-3.5 shrink-0 ${
-                        item.active
-                          ? 'text-fuchsia-700 dark:text-cyan-400'
-                          : 'text-[var(--text-muted)]'
-                      }`}
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span
                       aria-hidden="true"
-                    />
+                      className={`inline-flex h-4 w-3.5 shrink-0 items-center justify-center transition-opacity ${
+                        item.active
+                          ? 'opacity-100'
+                          : 'opacity-0 group-hover:opacity-65 group-focus-visible:opacity-75'
+                      }`}
+                    >
+                      <TemporalDiamondCursor className="h-3.5 w-3.5" />
+                    </span>
+
+                    <span className="crux-orbital-badge shrink-0">
+                      <Icon
+                        className={`h-3.5 w-3.5 ${
+                          item.active
+                            ? 'text-fuchsia-700 dark:text-cyan-300'
+                            : 'text-[var(--text-muted)] group-hover:text-violet-700 dark:group-hover:text-fuchsia-300'
+                        }`}
+                      />
+                    </span>
+
                     <span className="truncate">{item.label}</span>
                   </span>
+
                   {item.badge && (
                     <span
                       className={`shrink-0 font-mono text-[10px] font-medium tabular-nums ${
@@ -352,14 +383,17 @@ export function HistoriaCruxSpine({
         </div>
 
         {/* Live Vertical Time Gates Rail */}
-        <div className="mt-4 border-t border-[var(--border-crux-subtle)] pt-3.5">
-          <div className="flex items-center justify-between gap-2 px-2 pb-2">
-            <p className="font-display text-[9.5px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-              Time Gates
-            </p>
-            <span className="font-mono text-[10px] font-medium tabular-nums text-[var(--text-muted)]">
-              {summary.stepsDone}/{summary.stepsTotal}
-            </span>
+        <div className="mt-4 pt-2">
+          <div className="mb-2 px-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-display text-[9.5px] font-bold uppercase tracking-[0.2em] text-[var(--text-primary)]">
+                Time Gates
+              </p>
+              <span className="font-mono text-[10px] font-medium tabular-nums text-[var(--text-muted)]">
+                {summary.stepsDone}/{summary.stepsTotal}
+              </span>
+            </div>
+            <div aria-hidden="true" className="crux-hud-line-left mt-1 w-full" />
           </div>
 
           <ol

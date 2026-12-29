@@ -1,17 +1,17 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
-  BookOpen,
   ChevronDown,
   ChevronUp,
   CloudLightning,
-  Coins,
-  Dna,
-  Flame,
   Search,
-  Shield,
   X,
 } from 'lucide-react';
+import {
+  LibraReticleIcon,
+  MonsterCrystalIcon,
+  SerendipityStarIcon,
+} from '../ui/GameIcons';
 import {
   ARCHYLTE_WEATHER_MATRIX,
   BESTIARY_BREAKDOWN,
@@ -214,7 +214,7 @@ function CombatMatrixDetails({
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-1.5 font-era text-[11px] font-semibold text-violet-900 hover:text-violet-950 dark:text-violet-200 dark:hover:text-amber-200 [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-1.5">
-          <Shield className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-violet-400" aria-hidden="true" />
+          <LibraReticleIcon className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-violet-400" />
           Stats, Affinities &amp; Status Matrix
         </span>
         <ChevronDown
@@ -795,7 +795,7 @@ export function BestiaryView({
             <div className="min-w-0 flex-1 space-y-1.5">
               <p className="crux-eyebrow">Bestiary Encyclopedia &amp; Enemy Reports</p>
               <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-                <BookOpen className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+                <LibraReticleIcon className="h-5 w-5 text-violet-700 dark:text-cyan-400" />
                 Academic Rank: Monster Professor ({baseDone}/{TOTAL_BASE_BESTIARY} · {basePct}%)
               </h2>
               <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
@@ -1126,7 +1126,7 @@ export function BestiaryView({
           <div className="space-y-2.5 p-5 text-xs leading-relaxed sm:p-6">
             <p className="crux-eyebrow">Serendipity Casino</p>
             <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-amber-200">
-              <Coins className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <SerendipityStarIcon className="h-5 w-5 text-amber-600 dark:text-amber-400" />
               Slots &amp; Net +10,000 Serendipitous Rule
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-slate-700 dark:text-slate-300">
@@ -1139,7 +1139,7 @@ export function BestiaryView({
           <div className="space-y-2.5 p-5 text-xs leading-relaxed sm:p-6">
             <p className="crux-eyebrow">Chocobo Racing</p>
             <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-sky-200">
-              <Flame className="h-5 w-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              <SerendipityStarIcon className="h-5 w-5 text-sky-600 dark:text-sky-400" />
               Silver Chocobo Racing Blueprint
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-slate-700 dark:text-slate-300">
@@ -1157,7 +1157,7 @@ export function BestiaryView({
           <div className="space-y-1">
             <p className="crux-eyebrow">Paradigm Pack Quick Reference</p>
             <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-slate-950 dark:text-violet-50 sm:text-3xl">
-              <Dna className="h-5 w-5 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
+              <MonsterCrystalIcon className="h-5 w-5 text-fuchsia-600 dark:text-fuchsia-400" />
               Notable Endgame Ally Sources
             </h2>
           </div>

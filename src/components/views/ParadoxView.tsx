@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, GitBranch, Sparkles, Wand2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { FRAGMENT_SKILLS, PARADOX_ENDINGS, SECRET_ENDING } from '../../data/paradox';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import { ParadoxScopeFlowSvg } from '../svg/ParadoxScopeFlowSvg';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
+import {
+  FragmentCrystalIcon,
+  MogClockDialIcon,
+  ParadoxHourglassIcon,
+} from '../ui/GameIcons';
 import { SpoilerText } from '../ui/SpoilerText';
 
 export interface ParadoxJump {
@@ -48,7 +53,7 @@ export function ParadoxView({
       >
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 text-sm font-semibold text-slate-900 dark:text-violet-100 [&::-webkit-details-marker]:hidden">
           <span className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-400" aria-hidden="true" />
+            <ParadoxHourglassIcon className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-400" />
             Single-Close Academia 4XX AF Paradox Route Diagram (Endings #5 → #8)
           </span>
           <ChevronDown
@@ -66,7 +71,7 @@ export function ParadoxView({
         <div className="space-y-1.5 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Alternate Timelines</p>
           <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-            <GitBranch className="h-5 w-5 text-fuchsia-700 dark:text-fuchsia-400" aria-hidden="true" />
+            <ParadoxHourglassIcon className="h-5 w-5 text-fuchsia-700 dark:text-fuchsia-400" />
             8 Paradox Endings &amp; Secret Ending ({endingsDone}/9)
           </h2>
           <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
@@ -157,7 +162,7 @@ export function ParadoxView({
               />
               <div className="min-w-0 flex-1 space-y-1 pt-0.5 text-xs sm:text-[13px]">
                 <h3 className="flex items-center gap-2 font-display text-xl font-bold text-slate-950 dark:text-amber-200">
-                  <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <FragmentCrystalIcon className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                   <SpoilerText
                     safe={SECRET_ENDING.titleSafe}
                     real={SECRET_ENDING.titleReal}
@@ -181,7 +186,7 @@ export function ParadoxView({
         <div className="space-y-1 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Serendipity Mystic</p>
           <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
-            <Wand2 className="h-5 w-5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+            <MogClockDialIcon className="h-5 w-5 text-violet-700 dark:text-cyan-400" />
             All 14 Fragment Skills ({skillsDone}/14)
           </h2>
         </div>
