@@ -9,7 +9,7 @@ export const PARADOX_ENDINGS: ParadoxEndingEntry[] = [
     gateToClose: 'Bresha Ruins 005 AF (Scars Gate Seal)',
     paradoxScopeRequired: false,
     triggerCondition: 'Fight the initial arm, then walk straight up to Atlas and defeat him at FULL power without touching the Control Device.',
-    combatOrChoiceTip: 'Paradox Scope optional (ON or OFF both work). Bring strong SEN/SEN/MED fallback, stagger with RAV-heavy paradigms, and finish with a COM burst + Cinematic Action.',
+    combatOrChoiceTip: 'You can take this route on your first visit. Bring two Sentinels and a Medic to survive the heavy punches. With a 900% Stagger threshold, it’s usually faster to keep attacking with Commandos than to try to Stagger him.',
   },
   {
     id: 'paradox-02',
@@ -19,7 +19,7 @@ export const PARADOX_ENDINGS: ParadoxEndingEntry[] = [
     gateToClose: 'Oerba 200 AF (Encounters Gate Seal)',
     paradoxScopeRequired: true,
     triggerCondition: 'Turn Paradox Scope ON, head straight to the Deserted Schoolhouse rooftop (rifts do not need redoing), and defeat the empowered duel boss.',
-    combatOrChoiceTip: 'Strictly requires Paradox Scope ON! Boss revives once via Heart of Chaos; keep Poison, Deprotect, Deshell, and Sentinel mitigation ready.',
+    combatOrChoiceTip: 'The boss comes back once with Heart of Chaos. Use Poison, Deprotect and Deshell, and switch to a Sentinel to guard the heavy attacks.',
   },
   {
     id: 'paradox-03',
@@ -68,7 +68,7 @@ export const PARADOX_ENDINGS: ParadoxEndingEntry[] = [
     fragmentName: 'Transcript: Fate and Freedom',
     gateToClose: 'Academia 4XX AF (or Episode 5 first visit)',
     paradoxScopeRequired: false,
-    triggerCondition: 'On a replay, turn Paradox Scope OFF for the ordinary Void Beyond duel. Enter Hollow Seclusion, speak on the pier without skipping the scene, and choose Yes (PS Triangle / Xbox Y). Scope is not required on the first story visit either.',
+    triggerCondition: 'Win the normal Void Beyond duel, then enter Hollow Seclusion. Talk to the person on the pier without skipping the scene and choose Yes (PlayStation Triangle / Xbox Y). You can do this on your first visit.',
     combatOrChoiceTip: 'After the scene awards the transcript, re-enter Hollow Seclusion and choose No (PS Cross / Xbox A) to resume the story or continue toward #8.',
   },
   {
@@ -90,7 +90,7 @@ export const SECRET_ENDING = {
   requirement:
     'On clear data with all 160 Fragments, turn Paradox Scope ON and re-enter open Academia 500 AF for the final battles. Do not close the gate. If you previously closed it with the Final Battle Gate Seal, use Reopen Gate in the Historia Crux to restore the final checkpoint; otherwise the reset visit starts at the maze entrance and you must clear it again.',
   rewardNote:
-    'Grants no Fragment of its own, but is strictly required alongside the 8 Paradox Endings to unlock the Anomalous trophy/achievement.',
+    'This scene doesn’t give another Fragment. Watch it and all eight Paradox Endings to earn Anomalous.',
 };
 
 export const FRAGMENT_SKILLS: FragmentSkillEntry[] = [
@@ -101,11 +101,11 @@ export const FRAGMENT_SKILLS: FragmentSkillEntry[] = [
   { id: 'skill-05', name: 'Paradox Scope', unlockRequirement: 'Complete main storyline (Paradox Scope Fragment)', effect: 'Enables empowered story bosses, Scope-gated Paradox Endings, and the 160-Fragment Secret Ending.', mustHaveFor: 'Anomalous & 160/160' },
   { id: 'skill-06', name: 'Monster Collector', unlockRequirement: 'All 12 Vile Peaks Fragments (010 + 200 AF)', effect: 'Improves eligible monster crystal capture rolls; it does not replace guaranteed rewards or improve unrelated item drops.', mustHaveFor: 'Optional help for Don Tonberry and Coliseum taming' },
   { id: 'skill-07', name: 'Encounter Master', unlockRequirement: 'All 22 Yaschas Massif Fragments', effect: 'More Enemies and Less Enemies change encounter frequency on supported maps. Off restores the normal rate; forced fights still occur.', mustHaveFor: 'Fast exploration or Bestiary farming' },
-  { id: 'skill-08', name: 'Rolling in CP', unlockRequirement: 'All 40 Bresha Ruins + Yaschas Massif Fragments', effect: 'Doubles (2×) CP earned from battles (official English name is Rolling in CP).', mustHaveFor: 'Supreme Being (Lv. 99 all roles)' },
+  { id: 'skill-08', name: 'Rolling in CP', unlockRequirement: 'Collect all 40 Fragments from Bresha Ruins and Yaschas Massif', effect: 'Earn twice as much CP from battles.', mustHaveFor: 'Supreme Being (Lv. 99 in all roles)' },
   { id: 'skill-09', name: 'Battlemania', unlockRequirement: 'Academic Rank: Paradox Professor (all ten Travel Guide turn-ins)', effect: 'Increases the chance of rare formations. It does not reset a defeated fixed encounter.', mustHaveFor: 'Optional help for Monster Professor and Raspatil' },
   { id: 'skill-10', name: 'Eyes of the Goddess', unlockRequirement: 'All 28 local Fragments across New Bodhum 003, Bresha 005, Yaschas 010 and 01X, Oerba 200, and Sunleth 300 AF', effect: 'Allows subtle right-stick camera pan during cutscenes.', mustHaveFor: 'Optional bonus' },
-  { id: 'skill-11', name: 'Mobile Mog', unlockRequirement: 'All 24 Oerba Fragments (200/300/400 AF + Oerba ??? AF Paradox)', effect: 'Reduces Mog’s recovery time after Moogle Throw.', mustHaveFor: 'Quality of life' },
-  { id: 'skill-12', name: 'Chocobo Music', unlockRequirement: 'Complete Monster Bits (21) + Bounty Hunter’s Prize (8)', effect: 'Select custom BGM while riding Chocobos.', mustHaveFor: 'Optional bonus' },
-  { id: 'skill-13', name: 'Field Killer', unlockRequirement: 'Complete Academic Reward (15) + Great Mog Wisdom (21)', effect: 'Instantly kills weaker enemies in the field (NOTE: grants NO spoils/CP/trophies and resets Battle Total).', mustHaveFor: 'Speed-running maps (keep OFF while farming!)' },
-  { id: 'skill-14', name: 'Clock Master', unlockRequirement: 'Collect all 160 Fragments, then speak to the Mystic', effect: 'Choose High speed, Default speed or Low speed in Fragment Skills. FMV cutscenes and some scripted elements are unaffected, but Chocobo Racing and Slot Machine timing change.', mustHaveFor: 'Optional faster farming or slower manual inputs' },
+  { id: 'skill-11', name: 'Mobile Mog', unlockRequirement: 'All 24 Oerba Fragments (200/300/400 AF + Oerba ??? AF Paradox)', effect: 'Reduces Mog’s recovery time after Moogle Throw.', mustHaveFor: 'Faster throws' },
+  { id: 'skill-12', name: 'Chocobo Music', unlockRequirement: 'Complete Monster Bits (21) + Bounty Hunter’s Prize (8)', effect: 'Choose custom background music while riding chocobos.', mustHaveFor: 'Optional bonus' },
+  { id: 'skill-13', name: 'Field Killer', unlockRequirement: 'Complete Academic Reward (15) + Great Mog Wisdom (21)', effect: 'Instantly defeats weaker enemies on the field (NOTE: grants NO spoils, CP, or achievements and resets Battle Total).', mustHaveFor: 'Speed-running maps (keep OFF while farming!)' },
+  { id: 'skill-14', name: 'Clock Master', unlockRequirement: 'Collect all 160 Fragments, then speak to the Mystic', effect: 'Choose High speed, Default speed, or Low speed in Fragment Skills. Pre-rendered cutscenes stay at normal speed, while Chocobo Racing and Slot Machine timing change.', mustHaveFor: 'Optional faster farming or slower manual inputs' },
 ];

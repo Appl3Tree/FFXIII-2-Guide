@@ -10,7 +10,7 @@ export interface LargeNodeBonusValue {
 export interface CrystariumLargeNodeRule {
   role: CrystariumRole;
   roleName: string;
-  mode: 'fixed' | 'parity';
+  mode: 'fixed' | 'odd-even';
   bonusSummary: string;
   oddToEven: LargeNodeBonusValue;
   evenToOdd: LargeNodeBonusValue;
@@ -46,6 +46,7 @@ export interface ShopItemVerdict {
   item: string;
   verdict: 'Buy' | 'Optional' | 'Free Pickup';
   detail: string;
+  laterVisitOnly?: boolean;
 }
 
 export interface ChocolinaShopMilestone {
@@ -148,7 +149,7 @@ export const CRYSTARIUM_LARGE_NODE_RULES: CrystariumLargeNodeRule[] = [
     bonusSummary: '+2 STR (every large node)',
     oddToEven: { stat: 'STR', amount: 2 },
     evenToOdd: { stat: 'STR', amount: 2 },
-    serahUse: 'Fallback large-node choice once RAV and even-level SAB/SYN are spent; fine on small nodes early.',
+    serahUse: 'Backup large-node choice once RAV and even-level SAB/SYN are spent; fine on small nodes early.',
     noelUse: 'Top large-node priority. Put every early large node here until Commando is maxed.',
   },
   {
@@ -159,7 +160,7 @@ export const CRYSTARIUM_LARGE_NODE_RULES: CrystariumLargeNodeRule[] = [
     oddToEven: { stat: 'MAG', amount: 2 },
     evenToOdd: { stat: 'MAG', amount: 2 },
     serahUse: 'Top large-node priority. Feed every early large node here to build Serah’s Magic.',
-    noelUse: 'Late fallback once COM and odd-level SAB are spent; advance on small nodes for early spell coverage.',
+    noelUse: 'Late backup choice once COM and odd-level SAB are spent; advance on small nodes for early spell coverage.',
   },
   {
     role: 'SEN',
@@ -174,7 +175,7 @@ export const CRYSTARIUM_LARGE_NODE_RULES: CrystariumLargeNodeRule[] = [
   {
     role: 'SAB',
     roleName: 'Saboteur',
-    mode: 'parity',
+    mode: 'odd-even',
     bonusSummary: '+2 STR (odd → even) / +2 MAG (even → odd)',
     oddToEven: { stat: 'STR', amount: 2 },
     evenToOdd: { stat: 'MAG', amount: 2 },
@@ -184,7 +185,7 @@ export const CRYSTARIUM_LARGE_NODE_RULES: CrystariumLargeNodeRule[] = [
   {
     role: 'SYN',
     roleName: 'Synergist',
-    mode: 'parity',
+    mode: 'odd-even',
     bonusSummary: '+6 HP (odd → even) / +2 MAG (even → odd)',
     oddToEven: { stat: 'HP', amount: 6 },
     evenToOdd: { stat: 'MAG', amount: 2 },
@@ -213,7 +214,7 @@ export const CHARACTER_CRYSTARIUM_PLANS: CharacterCrystariumPlan[] = [
       'RAV (every large node gives +2 MAG)',
       'SAB when current SAB level is even (even → odd gives +2 MAG)',
       'SYN when current SYN level is even (even → odd gives +2 MAG)',
-      'COM only as a late fallback once Magic large-node options are done',
+      'COM only as a late backup once Magic large-node options are done',
     ],
     smallNodeRoles: [
       'SEN and MED (avoid spending large nodes on +6 HP)',
@@ -262,7 +263,7 @@ export const CHARACTER_CRYSTARIUM_PLANS: CharacterCrystariumPlan[] = [
     largeNodeOrder: [
       'COM (every large node gives +2 STR)',
       'SAB when current SAB level is odd (odd → even gives +2 STR)',
-      'SYN when current SYN level is even (+2 MAG) or RAV as late fallbacks once Strength picks are complete',
+      'SYN when current SYN level is even (+2 MAG) or RAV as late backups once Strength picks are complete',
     ],
     smallNodeRoles: [
       'SEN and MED (avoid spending large nodes on +6 HP)',
@@ -418,21 +419,25 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         item: 'Durable Grimoire Hat (Special: 20,000 gil + 2 Enigmatic Fluid + Grimoire Hat)',
         verdict: 'Optional',
         detail: 'Adds Weak Spot while keeping Improved Potions and Kill: Libra (15,000 gil with Bargain Hunter).',
+        laterVisitOnly: true,
       },
       {
         item: 'Durable Guardian Amulet & Durable Auric Amulet',
         verdict: 'Optional',
         detail: 'After reaching Augusta Tower 200 AF, each costs 4,400 gil, 3 Cobaltite and its base amulet. They add Auto-Protect or Auto-Shell alongside the Critical versions.',
+        laterVisitOnly: true,
       },
       {
         item: 'Durable Collector Catalog (Postgame Special: 40,000 gil + 2 Phoenix Blood + 2 Sunpetal + Collector Catalog)',
         verdict: 'Buy',
         detail: 'Unlocks on clear data (Valhalla trigger) at Steppe Chocolina ONLY—grants Gilfinder MAX + Item Collector + Item Scavenger MAX! Toggle Bargain Hunter ON to cut it to 30,000 gil.',
+        laterVisitOnly: true,
       },
       {
         item: 'Delicate Ribbon & Durable Hermes Sandals (Postgame Special: 10,000 / 40,000 gil)',
         verdict: 'Optional',
-        detail: 'Steppe-exclusive clear-data Special tab crafts: Delicate Ribbon (70 cap, 10,000 gil + Tear of Woe + Ribbon—there is no Durable Ribbon in FFXIII-2) and Durable Hermes Sandals (Auto-Haste, 40,000 gil + 2 Sunpetal + Trapezohedron + Hermes Sandals).',
+        detail: 'Steppe-exclusive clear-data Special tab crafts: Delicate Ribbon (70 capacity, 10,000 gil + Tear of Woe + Ribbon—there is no Durable Ribbon in FFXIII-2) and Durable Hermes Sandals (Auto-Haste, 40,000 gil + 2 Sunpetal + Trapezohedron + Hermes Sandals).',
+        laterVisitOnly: true,
       },
       {
         item: 'Wound Potions, Remedies & Phoenix Downs',
@@ -456,11 +461,13 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
         item: 'Casino Wild Artefact (10,000 coins; 7,500 with Bargain Hunter)',
         verdict: 'Buy',
         detail: 'Interchangeable with every other Wild Artefact; wait until Bargain Hunter is active after Episode 5 unless you specifically want a side gate early.',
+        laterVisitOnly: true,
       },
       {
         item: 'Chaos Crystal, Priceless Gift & Setzer’s Dice (7,500 / 7,350 / 7,500 discounted)',
         verdict: 'Buy',
         detail: 'Required for 160/160 Fragments. Buying Chaos Crystal awards its fragment immediately. Give the crystal to Hope in Academia 4XX AF and pick one weapon at the front desk; the other then appears here for 1,000 coins (750 discounted).',
+        laterVisitOnly: true,
       },
     ],
     skipList: [
@@ -488,7 +495,7 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
       {
         item: 'Raging Arc & Blazing Spirit',
         verdict: 'Optional',
-        detail: 'Pure-gil fallback weapons only if you skipped +25% ATB weapons and still lack materials for Rune Feather / Sargatanas.',
+        detail: 'Pure-gil backup weapons only if you skipped +25% ATB weapons and still lack materials for Rune Feather / Sargatanas.',
       },
     ],
     skipList: [

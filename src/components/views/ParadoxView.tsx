@@ -89,7 +89,7 @@ export function ParadoxView({
               p.id === 'paradox-08'
                 ? 'Scope: OFF, then ON'
                 : p.id === 'paradox-07'
-                  ? 'Scope not needed'
+                  ? 'Scope off on replay'
                   : p.paradoxScopeRequired
                     ? 'Scope: ON'
                     : 'Scope optional';

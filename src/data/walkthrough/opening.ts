@@ -13,18 +13,18 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
         kind: 'fight',
         title: 'Valhalla’s two-round battle',
         realTitle: 'Chaos Bahamut',
-        text: 'The opening scene puts you in control of Lightning and starts the first round automatically. Take the Active Time Battle tutorial if this is your first XIII game; there is no Paradigm Pack or equipment setup here.',
+        text: 'You start the first fight as Lightning. In Active Time Battle (ATB), the gauge fills as you fight. Queue commands yourself or pick Auto-battle to let the game choose them.',
         tactics: [
-          'On the ground, use Auto-battle or queue Lightning’s attacks yourself. Her healing command restores HP and adds Protect and Shell; use it when the boss starts diving and firing projectiles.',
-          'When the first round ends, keep the controller in hand for the entire Cinematic Action. Follow the displayed directions, tap the attack buttons when prompted, and mash only when the prompt repeats. This tutorial does not award a Cinematic Bonus for Trigger Finger.',
-          'In the air, keep attacking and heal before or after Megaflare; the healing command now also grants Haste. Finish the second round to reach New Bodhum. Neither tutorial phase is a separate Enemy Report checkbox in this guide.',
+          'On the ground, attack until the boss starts diving and firing projectiles. Lightning’s healing command restores HP and gives her Protect and Shell to help her survive the next hit.',
+          'After the first round, watch for a Cinematic Action: the game asks you to move the stick or press buttons during the scene. Tap once per prompt unless it tells you to press a button repeatedly.',
+          'Keep attacking in the air and heal before or after Megaflare. Lightning’s healing command now also gives her Haste. Win the second round to reach New Bodhum. Neither fight adds an Enemy Report.',
         ],
       },
       {
         kind: 'prose',
-        text: 'If the game detects a compatible Final Fantasy XIII save, Eternal Crystal shows up in Serah’s starting inventory. This optional save bonus is not one of the 160 Fragments.',
+        text: 'If the game detects a compatible Final Fantasy XIII save, look for the bonus Eternal Crystal in Serah’s starting inventory. You don’t need it for completion.',
       },
-      { kind: 'route-link', cutoff: { title: 'Prologue → New Bodhum', recovery: 'gate-seal' }, targetId: 'era-new-bodhum-003', targetEpisodeId: 'ep-01', label: 'Wake up in New Bodhum' },
+      { kind: 'route-link', cutoff: { title: 'Finish the prologue', recovery: 'gate-seal' }, targetId: 'era-new-bodhum-003', targetEpisodeId: 'ep-01', label: 'Wake up in New Bodhum' },
     ],
   },
   {
@@ -36,15 +36,15 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
     narrative: [
       {
         kind: 'prose',
-        text: 'In Serah’s room in NORA House, examine the bedroom door for a Live Trigger, jump over the obstacles in the house, and answer the next one as you step into Town Square. Do not skip scenes if collecting Live Trigger rewards. Most answers change only the adornment; answering too few prompts usually gives a Potion instead.',
+        text: 'Examine Serah’s bedroom door in NORA House. This starts a Live Trigger, a conversation where you pick what to say. Jump over the obstacles inside the house, then answer the next prompt as you enter Town Square. If you want the outfit decorations (Adornments), don’t skip these scenes. Answer too few prompts and you usually get a Potion instead.',
       },
       {
         kind: 'fight',
         title: 'Town Square tutorial waves',
-        text: 'The attack starts outside NORA House. Clear the scripted Nekton and Meonekton groups with Noel before following him north along Beachfront.',
+        text: 'Fight the Nektons and Meonektons with Noel outside NORA House, then follow him north along Beachfront. A Paradigm is a set of battle roles for your party. Use Paradigm Shift to switch between those sets in a fight.',
         tactics: [
-          'Use Double Trouble (COM/COM) to remove the weakest target first. Try Slash & Burn (RAV/COM) to build chain quickly on a sturdier Meonekton. A Potion is your healing option; no one has Medic yet.',
-          'Check both Enemy Reports after defeating them. Monster crystal drops are not enabled here yet.',
+          'Use Double Trouble (two Commandos, or COM/COM) and take out the weakest enemy first. Try Slash & Burn (Ravager and Commando, or RAV/COM) on a tougher Meonekton. Ravager spells fill the chain gauge quickly; Commando hits keep it from draining. A filled gauge Staggers the enemy, making it take more damage for a short time.',
+          'Use a Potion if your HP gets low. Check both Enemy Reports once the enemies are defeated.',
         ],
         enemyIds: ['bestiary-001', 'bestiary-004'],
       },
@@ -58,29 +58,29 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
     narrative: [
       {
         kind: 'prose',
-        text: 'Cross the low fence and talk to Noel at Beachfront. From here, swing while the Mog Clock is green for a preemptive strike, or leave its encounter radius to pass. Climb the wooden railing and hop onto the rock into Winding Way. Open the 3 Potions sphere at the starting ledge and speak to Noel again where he stops to look at Cocoon.',
+        text: 'Cross the low fence at Beachfront and talk to Noel. The Mog Clock gives you a moment to react when enemies appear. Strike while it’s green to get the first move, or run out of the circle to avoid the fight. Climb the wooden railing and hop onto the rock at the start of Winding Way. Take the three Potions from the sphere on the first ledge, then talk to Noel where he stops to look at Cocoon.',
       },
-      { kind: 'sweep', title: 'Beachfront and Winding Way on the first night', text: 'Between the fence and the next waypoint, take green-clock field fights. Gorgonopsid, Spiceacilian and Pulsework Soldier appear here and on the lower Winding Way path. Heal with Potions if needed.', enemyIds: ['bestiary-014', 'bestiary-025', 'bestiary-152'] },
+      { kind: 'sweep', title: 'Beachfront and Winding Way on the first night', text: 'Look for Gorgonopsid, Spiceacilian and Pulsework Soldier on the path between the fence and the next marker, or on lower Winding Way. Start fights while the Mog Clock is green and heal with Potions as needed.', enemyIds: ['bestiary-014', 'bestiary-025', 'bestiary-152'] },
       {
         kind: 'prose',
-        text: 'Follow Mog’s lit bobble to the map sphere near the lower building. Speak to Gadot after he jumps down and choose “This boss sounds like a bully!” if you want the funny-answer prize. At the hairpin by the machinery take the Librascope, then cross the trunks and choose “You want to try them on?” with Yuj. Take the Phoenix Down past him, turn left at that split to talk to Maqui (“Where did the moogle come from?”), then take the right branch downhill.',
+        text: 'Follow Mog to the map sphere near the lower building. Talk to Gadot after he jumps down and pick “This boss sounds like a bully!” for a funny answer. Take the Librascope at the sharp bend by the machinery, then cross the fallen trunks. Tell Yuj “You want to try them on?” and pick up the Phoenix Down beyond him. Take the left branch at the fork to ask Maqui “Where did the moogle come from?” Return to the fork and follow the right branch downhill.',
       },
       {
         kind: 'fight',
         quickCard: BOSS_QUICK_CARDS.gogmagogFirst, title: 'Gogmagog — first fight',
-        text: 'Gogmagog intercepts you on the slope after Maqui, before you reach the fallen meteorite. The two-character starting deck is all you need.',
+        text: 'Gogmagog attacks on the slope below Maqui, before you reach the meteorite. Serah and Noel’s starting Paradigms are enough to win.',
         tactics: [
-          'Begin with RAV/COM so Serah drives up the chain while Noel keeps it from draining. Once it staggers at 120%, switch straight to COM/COM to cash out the damage window.',
-          'Watch the top of the screen for the Swipe caption: that is your clear defensive telegraph. Shift briefly into SEN/SEN to absorb the hit, then jump right back into offense and top up with Potions. Check the first Gogmagog report after the results.',
+          'Start in RAV/COM. Serah fills the chain gauge while Noel keeps it from draining. When the boss Staggers at 120%, switch to COM/COM and attack.',
+          'When “Swipe” appears at the top of the screen, switch to two Sentinels (SEN/SEN) to guard. After the hit, heal with a Potion if needed and switch back to attacking. Check the first Gogmagog report when you win.',
         ],
         enemyIds: ['bestiary-007'],
       },
-      { kind: 'collect', id: 'frag-009', text: 'The first Gogmagog victory awards Gogmagog Fragment Alpha and 500 CP.' },
+      { kind: 'collect', id: 'frag-009', text: 'Win to earn Gogmagog Fragment Alpha and 500 Crystarium Points (CP). Fragments are collectibles you earn from fights, quests and hidden pickups. The game lists them under Fragments in the menu, sorted by area and category.' },
       {
         kind: 'prose',
-        text: 'Continue downhill after Noel. Open the 300 gil sphere on the ledge and the 2 Gysahl Greens just below it; keep the Greens for chocobo jumps later.',
+        text: 'Follow Noel downhill. Open the sphere on the ledge for 300 gil, then get the two Gysahl Greens from the sphere just below it. Keep both Greens.',
       },
-      { kind: 'prose', cutoff: { title: 'End the first night at the meteorite', recovery: 'gate-seal' }, text: 'Examine the meteorite at Meteorite Impact Site to end the night. Finish your night Live Triggers first; the Leaving Seal can replay the opening.' },
+      { kind: 'prose', cutoff: { title: 'End the first night at the meteorite', recovery: 'gate-seal' }, text: 'Answer any remaining night Live Triggers before examining the meteorite at Meteorite Impact Site. Examining it ends the night.' },
       { kind: 'route-link', targetId: 'era-new-bodhum-battle-rhythm', targetEpisodeId: 'ep-01', label: 'Optional: work on the green-clock streak while these encounters are weak' },
     ],
   },
@@ -91,11 +91,11 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       {
         kind: 'setup',
         title: 'Use the Crystarium on day two',
-        text: 'Serah wakes in NORA House with Crystarium and Party Paradigms available. Spend the first fight’s CP before going back out.',
+        text: 'When Serah wakes up, open the Crystarium from the menu. Spend your CP to level a role, learn moves and raise stats. You can also use Party Paradigms to choose the role sets you’ll switch between in battle.',
         tips: [
-          'Large-node focus: put Serah’s large nodes into RAV (+2 MAG) first—and later SAB or SYN only when their current level is even—while putting Noel’s large nodes into COM (+2 STR) and odd-level SAB. Spend small nodes on SEN and MED (+6 HP on large nodes is a weak trade), though imperfect picks never lock you out of 100% completion.',
-          'Stage-expansion priority: grab ATB +1 immediately whenever offered, then unlock roles early (Serah: SAB → MED → SYN; Noel: SYN → MED → SAB) before expanding Accessory Capacity (50 → 100).',
-          'Keep RAV/COM, COM/COM and SEN/SEN. Add a fourth RAV/RAV paradigm for short chain-building bursts once a Commando has stabilized the gauge.',
+          'Spend Serah’s big nodes on Ravager for +2 Magic each and Noel’s on Commando for +2 Strength each. Save the small nodes for Sentinel and, once learned, Medic (MED): both give +6 HP on a big node. Don’t worry if you’ve already made a different choice. You can still earn everything.',
+          'Take ATB +1 when it’s offered so you can queue more moves. For Serah, unlock Saboteur (SAB), then Medic, then Synergist (SYN). For Noel, take Synergist, Medic, then Saboteur. Once these roles are open, raise Accessory Capacity from 50 to 100. For later big nodes, Saboteur gives Noel +2 Strength from an odd level, while Saboteur and Synergist give Serah +2 Magic from an even level.',
+          'Keep RAV/COM, COM/COM and SEN/SEN. Add a set with two Ravagers (RAV/RAV). Use it to fill the gauge faster after a Commando has slowed its drain.',
         ],
       },
       {
@@ -103,7 +103,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
         text: 'Check the bedroom before leaving NORA House. The night answers determine whether the cube gives Lebreau’s Olive Tattoo, Golden Flower or a Potion.',
       },
       { kind: 'collect', id: 'adorn-lebreau-tattoo', text: 'Open the bedroom cube at the start of the morning and mark this if you received the Tattoo. On a replay, answer all five night prompts but give fewer than three funny answers for this variant.' },
-      { kind: 'collect', id: 'adorn-golden-flower', text: 'Mark this instead if three funny night answers gave you the Golden Flower. The Leaving Gate Seal lets you return for the other variant.' },
+      { kind: 'collect', id: 'adorn-golden-flower', text: 'Mark this instead if three funny night answers gave you the Golden Flower. You can replay the night later if you want the other decoration.' },
       {
         kind: 'prose',
         text: 'Go to the kitchen and say “Good morning, kupo!” to Lebreau to start the day’s prompts. Talk to Noel outside NORA House. In Town Square, let Mog lead you to the cat, then follow it to the southwest corner and choose “The cat is my only family!” Speak to Noel again after catching it. Examine the garden by the ruined house nearby and choose “So you’re like an endangered animal?” for another funny answer.',
@@ -122,7 +122,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
         kind: 'prose',
         text: 'Follow the pier scene in Town Square back to Serah’s bedroom. Examine the mirror to get the Giant’s Artefact. Open the second bedroom cube before leaving: answer all the day-two prompts for Aqua Ribbon, or include at least four funny answers for Summery Parasol. The Lebreau, cat, garden and beach-ledge answers above can supply those four without a wrong answer to Rhett.',
       },
-      { kind: 'collect', id: 'adorn-aqua-ribbon', text: 'Mark if the second bedroom cube gave Aqua Ribbon. On a replay using Leaving, answer all the day prompts but use fewer than four funny answers for this variant.' },
+      { kind: 'collect', id: 'adorn-aqua-ribbon', text: 'Mark this if the second bedroom cube gave you Aqua Ribbon. To get it on a replay, answer every day prompt but give fewer than four funny answers.' },
       { kind: 'collect', id: 'adorn-summery-parasol', text: 'Mark if the second bedroom cube gave Summery Parasol after at least four funny day answers.' },
     ],
   },
@@ -132,16 +132,16 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
     narrative: [
       {
         kind: 'prose',
-        text: 'Go north through Winding Way again. The tide has gone out east of the impact site; take the new Tidal Shallows path between the Phoenix Down and Iron Bangle spheres. Equip the Bangle if your leader is struggling for HP. The faint object above the square metal platform is Graviton Core Alpha: leave it for the Moogle Hunt return, not this chapter.',
+        text: 'Go north through Winding Way again. The tide is out east of the impact site, so take the new Tidal Shallows path between the Phoenix Down and Iron Bangle spheres. Equip the Bangle if your leader needs more HP. Leave the faint object above the square metal platform for a later visit; you can’t pick it up yet.',
       },
-      { kind: 'sweep', title: 'First exposed Tidal Shallows', text: 'Walk around the exposed metal platforms on day two to meet Sarracenia. Land a green-clock hit if you can, then aim for stagger from RAV/COM. The toad and Exoray only appear on a later open-gate visit.', enemyIds: ['bestiary-059'] },
+      { kind: 'sweep', title: 'First visit to Tidal Shallows', text: 'Look for Sarracenia around the exposed metal platforms. Strike while the Mog Clock is green if you can, then use RAV/COM to stagger it.', enemyIds: ['bestiary-059'] },
       {
         kind: 'fight',
         quickCard: BOSS_QUICK_CARDS.gogmagogSecond, title: 'Gogmagog — rematch',
         text: 'On the way back to the gate, approach the same slope above Meteorite Impact Site where Gogmagog intercepted you last night.',
         tactics: [
-          'Round 2 adds Causality Barrier, a non-stagger damage shield that blocks raw COM/COM chip damage. Open with RAV/COM to anchor the chain, alternate into RAV/RAV to push rapidly to 120% Stagger, then switch to COM/COM the moment stagger drops the shield.',
-          'Whenever the Swipe caption appears, shift briefly into SEN/SEN to absorb the blow before resuming your chain, and use Potions for recovery. This victory logs the separate second Gogmagog Enemy Report.',
+          'This time, Causality Barrier protects the boss until you Stagger it. Start in RAV/COM to slow the chain’s drain, then use RAV/RAV to reach 120%. Once the shield drops, switch to COM/COM and attack.',
+          'Switch to SEN/SEN whenever “Swipe” appears. After the hit, use Potions as needed and go back to building the chain. This win fills a separate Gogmagog Enemy Report.',
         ],
         enemyIds: ['bestiary-008'],
       },
@@ -149,7 +149,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'ep01-st-02', text: 'Check this after defeating Gogmagog at the impact site a second time.' },
       {
         kind: 'prose',
-        text: 'A yellow chocobo is now near the impact site. It costs a Gysahl Green to mount; ride it or walk back up to the northwest edge of Winding Way. Take the Medical Kit from the square chest on the fork opposite the Phoenix Down side of the ridge, near the descent to the meteorite. From there go south through Beachfront to the palm and Nell.',
+        text: 'A yellow chocobo now waits near the crater. Give it one Gysahl Green to ride, or walk back to the northwest edge of Winding Way. Near the slope down to the meteorite, take the branch opposite the Phoenix Down sphere and open the square chest for the Medical Kit. Go south through Beachfront and find Nell by the palm.',
       },
       { kind: 'collect', id: 'frag-091', text: 'Give Nell the Medical Kit at her spot by the shore to receive Heart Prism (50 CP). Picking up the kit alone does not award it.' },
       { kind: 'route-link', targetId: 'era-new-bodhum-chocobo-miles', targetEpisodeId: 'ep-01', label: 'Optional: use the chocobo return to work toward Saddle Sore' },
@@ -157,7 +157,7 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
         kind: 'decision',
         cutoff: { title: 'Leave New Bodhum 003 AF', recovery: 'revisit' },
         title: 'Take the first story gate',
-        text: 'Return to the gold Time Gate beside the meteorite. Present the Giant’s Artefact and choose “I’m ready.” to leave or “Maybe we should wait.” if you still have something to do. Regular travel back to New Bodhum remains available afterward.',
+        text: 'Return to the gold Time Gate beside the meteorite. Use the Giant’s Artefact and choose “I’m ready.” to leave, or “Maybe we should wait.” to stay. This opens the Historia Crux, the map you use to travel between places and years. Choose Bresha Ruins 005 AF to go on, or pick New Bodhum if you want to come back.',
         priority: 'route',
         beforeIds: ['frag-091'],
       },
@@ -175,16 +175,16 @@ export const ROUTE_OPENING: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'ach-staggering', text: 'Check Staggering when the award appears after building enemies to Stagger across your battles.' },
       { kind: 'collect', id: 'ach-budding-hunter', text: 'Check Budding Hunter when the cumulative enemy-defeat award appears. Each defeated enemy in a pack contributes.' },
       { kind: 'collect', id: 'ach-no-retreat', text: 'Check No Retreat when it unlocks from a run of wins without choosing Retry. If it has not fired by your next boss replay, deliberately finish a streak against early field packs first.' },
-      { kind: 'decision', title: 'Only grind the green-clock streak if it is still missing', priority: 'route', text: 'On a return to New Bodhum, patrol the waterline below the wooden ramp just beyond the Beachfront fence rather than chasing wolves up the ridge. Keep Field Killer off if you have it. Save your streak in batches; if you start a fight without Great!, reload your last streak save. Finish fights normally until No Retreat is done; after that, another option is to pause after a Great! opening and choose Retry to repeat the same slow spawn for Clock Stopper.' },
+      { kind: 'decision', title: 'Build the green-clock streak if you still need it', priority: 'route', text: 'On a return to New Bodhum, walk along the water below the wooden ramp just past the Beachfront fence. Save after a run of Great! starts. If you start a fight without Great!, reload that save. Finish each battle until you earn No Retreat. After that, you can also pause after a Great! start and choose Retry to use the same slow enemy again for Clock Stopper.' },
       { kind: 'collect', id: 'ach-clock-stopper', text: 'Check Clock Stopper after 100 consecutive Great! openings, when the award appears. Avoid Retry-based medal practice until you are done with any No Retreat streak you are protecting.' },
     ],
   },
   {
     id: 'era-new-bodhum-chocobo-miles', episodeId: 'ep-01', order: 7, era: 'New Bodhum 003 AF',
-    title: 'Make the backtrack count on chocoboback', optional: true,
+    title: 'Ride a chocobo through Winding Way', optional: true,
     narrative: [
-      { kind: 'prose', text: 'Once the yellow chocobo appears after the second encounter at the Meteorite Impact Site, use it for the return through Winding Way and other long errands. Dismount near the next search target. Yellow field chocobos are better for distance than red ones, which keep eating greens during the ride. If still short late in the game, use a yellow bird in the open Plains of Eternity near the Nomad Camp when you are already at the Steppe for hunts.' },
-      { kind: 'collect', id: 'ach-saddle-sore', text: 'Check Saddle Sore when the field-riding award appears. Dismount if it has not appeared while riding; Serendipity races are not the field-ride route.' },
+      { kind: 'prose', text: 'Ride the yellow chocobo from Meteorite Impact Site through Winding Way after the second fight. Use yellow chocobos for other long errands too: red ones keep eating Gysahl Greens while you ride. If you still need more distance much later, ride a yellow chocobo around the Plains of Eternity near Nomad Camp.' },
+      { kind: 'collect', id: 'ach-saddle-sore', text: 'Check Saddle Sore when the game awards it for riding. Dismount if it hasn’t appeared yet. Only riding out in the field counts.' },
     ],
   },
 ];

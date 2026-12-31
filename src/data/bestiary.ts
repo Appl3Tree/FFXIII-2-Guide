@@ -84,8 +84,8 @@ export const SERENDIPITY_GUIDE = {
   infusionRules: [
     'Infusion sacrifices the donor to teach eligible role skills and passives. There are 10 passive slots in total, including red locks; active role skills use no passive slots.',
     'Passive priority: higher-ranked passives take precedence over lower-ranked ones; a new passive wins a tie. Preview the result before sacrificing a rare or unique donor.',
-    'Red lock (RL): a native passive that cannot be removed or transferred. A higher-ranked member of its family can upgrade it but cannot remove the red lock.',
-    'Yellow lock (YL): infuse an equal- or higher-ranked passive of the same family to lock an unlocked passive and give it priority over ordinary passives. Infusing another equal- or lower-ranked match removes the yellow lock; a higher-ranked donor upgrades it and keeps it locked. A later Crystarium upgrade can also remove a yellow lock, so level first and preview the result.',
+    'Red lock: a native passive that cannot be removed or transferred. A higher-ranked passive in the same family can upgrade it, but cannot remove the red lock.',
+    'Yellow lock: infuse an equal- or higher-ranked passive of the same family to lock an unlocked passive and give it priority over ordinary passives. Infusing another equal- or lower-ranked match removes the yellow lock; a higher-ranked donor upgrades it and keeps it locked. A later Crystarium upgrade can also remove a yellow lock, so level first and check the preview.',
     'For grade-1 donor materials, Chocolina stocks Potent Droplets and Bolts once you reach Bresha Ruins 005 AF and Power/Mana Droplets after reaching Yaschas Massif 010 AF; those materials carry over to her shops in other eras. Her Academia 500 AF tier adds Grade 3–4 Power, Mana, and Vitality Orbs/Engines and Essences/Boosters globally, and Grade 5 Potent Crystals and Potent Generators unlock globally across Chocolina shops only on clear data after the main story (Power/Mana/Vitality Crystals and Potent Orbs/Essences are never sold). Match the grade and biological or mechanical type.',
   ],
 };

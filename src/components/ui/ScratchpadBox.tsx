@@ -14,7 +14,7 @@ export function ScratchpadBox({
   title,
   value,
   onChange,
-  placeholder = 'Jot down Wild Artefacts, missing Bestiary spawns, Monster Infusion passives, or Serendipity reminders…',
+  placeholder = 'Jot down reminders, items, boss tips, or personal notes…',
 }: ScratchpadBoxProps) {
   const [draft, setDraft] = useState(value);
   const inputId = `scratchpad-${noteKey}`;

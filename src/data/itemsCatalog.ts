@@ -5552,8 +5552,7 @@ export const FF132_ITEMS: Ff132ItemEntry[] = [
       {
         "enemyId": "bestiary-169",
         "enemyName": "Ghast",
-        "slot": "Common",
-        "rate": "12–13%"
+        "slot": "Common"
       }
     ]
   },

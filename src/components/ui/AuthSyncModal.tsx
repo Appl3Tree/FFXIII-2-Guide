@@ -29,6 +29,9 @@ function getFriendlySyncStatus(status: SyncStatus): string {
   }
 }
 
+const AUTH_TECH_ERROR_RE = /^Authentication error|firebase|firestore|cached local state|concurrent|reconcile/i;
+const SYNC_TECH_ERROR_RE = /firebase|firestore|localstorage|cached local state|concurrent|reconcile|\([a-z0-9/_-]+\)\.?$/i;
+
 function toFriendlyAuthError(err: unknown, fallback: string): string {
   const raw = err instanceof Error ? err.message : '';
   if (!raw) return fallback;
@@ -38,7 +41,7 @@ function toFriendlyAuthError(err: unknown, fallback: string): string {
   if (/quota/i.test(raw)) {
     return 'Your browser storage is full. Download a backup or free up space so changes can save.';
   }
-  if (/^Authentication error|firebase|firestore|cached local state|concurrent|reconcile/i.test(raw)) {
+  if (AUTH_TECH_ERROR_RE.test(raw)) {
     return fallback;
   }
   return raw;
@@ -49,11 +52,7 @@ function toFriendlySyncError(raw: string | null): string | null {
   if (/quota/i.test(raw)) {
     return 'Your browser storage is full. Download a backup or free up space so changes can save.';
   }
-  if (
-    /firebase|firestore|localstorage|cached local state|concurrent|reconcile|\([a-z0-9/_-]+\)\.?$/i.test(
-      raw,
-    )
-  ) {
+  if (SYNC_TECH_ERROR_RE.test(raw)) {
     return "Couldn't sync right now — your progress is still saved on this device.";
   }
   return raw;

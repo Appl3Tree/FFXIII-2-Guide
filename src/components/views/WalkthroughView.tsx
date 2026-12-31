@@ -758,15 +758,17 @@ export function WalkthroughView({
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  className={ACTION}
-                  aria-expanded={graphOpen}
-                  aria-controls="crux-schematic"
-                  onClick={() => setGraphOpen((open) => !open)}
-                >
-                  <HistoriaCruxGateIcon size={15} /> Gate map
-                </button>
+                {activeEpisodeId !== 'ep-01' && (
+                  <button
+                    type="button"
+                    className={ACTION}
+                    aria-expanded={graphOpen}
+                    aria-controls="crux-schematic"
+                    onClick={() => setGraphOpen((open) => !open)}
+                  >
+                    <HistoriaCruxGateIcon size={15} /> Gate map
+                  </button>
+                )}
 
                 {activeEpisodeId === 'ep-03b' && (
                   <button type="button" className={ACTION} onClick={showChoice}>
@@ -789,15 +791,17 @@ export function WalkthroughView({
                 </p>
               )}
 
-              <div id="crux-schematic" hidden={!graphOpen}>
-                {graphOpen && (
-                  <ViewBoundary onDismiss={() => setGraphOpen(false)}>
-                    <Suspense fallback={<p role="status">Opening the gate map…</p>}>
-                      <CruxGraph onSelectStop={graphDestination} spoilerSafe={spoilerSafe} />
-                    </Suspense>
-                  </ViewBoundary>
-                )}
-              </div>
+              {activeEpisodeId !== 'ep-01' && (
+                <div id="crux-schematic" hidden={!graphOpen}>
+                  {graphOpen && (
+                    <ViewBoundary onDismiss={() => setGraphOpen(false)}>
+                      <Suspense fallback={<p role="status">Opening the gate map…</p>}>
+                        <CruxGraph onSelectStop={graphDestination} spoilerSafe={spoilerSafe} />
+                      </Suspense>
+                    </ViewBoundary>
+                  )}
+                </div>
+              )}
 
               {graphMessage && (
                 <p role="status" className="callout-gold px-3 py-2 text-sm">
@@ -891,7 +895,10 @@ export function WalkthroughView({
                   {noteCutoff && ` · ${noteCutoff.detail}`}
                 </p>
                 {(noteCutoff || tipurPending) && (
-                  <RecoveryBadge status={noteCutoff?.recovery ?? 'permanent'} />
+                  <RecoveryBadge
+                    status={noteCutoff?.recovery ?? 'permanent'}
+                    earlyChapter={activeEpisodeId === 'ep-01'}
+                  />
                 )}
               </div>
               {(noteCutoff || tipurPending) && (
@@ -1045,7 +1052,7 @@ export function WalkthroughView({
           aria-label="Current episode route"
         >
           <div>
-            <p className="crux-eyebrow">Route Ledger</p>
+            <p className="crux-eyebrow">Route Checklist</p>
             <h3 className="mt-1 font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)]">
               Timeline Stops
             </h3>

@@ -89,7 +89,7 @@ export function getSectionPickups(section: EraWalkthroughSection): readonly Rout
 
 type Checks = Readonly<Record<string, true>>;
 
-function available(
+export function isPickupAvailable(
   requiresId: string | undefined,
   sectionId: string,
   episode: TimelineEpisodeId,
@@ -290,7 +290,7 @@ export function evaluatePreCutoffGate(
       return (
         playstyle === '100%' &&
         !pickupChecks[item.id] &&
-        available(item.requiresId, item.pickupSectionId ?? spec.sectionId, spec.episodeId, checked)
+        isPickupAvailable(item.requiresId, item.pickupSectionId ?? spec.sectionId, spec.episodeId, checked)
       );
     }
     if (item.kind === 'any-group') {
@@ -331,7 +331,7 @@ export function getStopPlaystyleGoals(
   }
   if (playstyle === '100%') {
     for (const pickup of getSectionPickups(section)) {
-      if (!available(pickup.requiresId, section.id, section.episodeId, checked)) continue;
+      if (!isPickupAvailable(pickup.requiresId, section.id, section.episodeId, checked)) continue;
       total += 1;
       if (!pickupChecks[pickup.id]) remaining.push(pickup.id);
     }

@@ -36,13 +36,10 @@ interface WalkthroughDossierProps {
   title: string;
   safe: boolean;
   platform: GuidePlatform;
+  showTaming?: boolean;
+  showScope?: boolean;
   header?: ReactNode;
 }
-
-const EDITORIAL_NOTE_IDS: Readonly<Record<string, true>> = {
-  'bestiary-023': true,
-  'bestiary-169': true,
-};
 
 function playerEnemyNote(
   enemyId: string,
@@ -50,7 +47,7 @@ function playerEnemyNote(
   hasInlineRematch: boolean,
   safe: boolean,
 ): string | undefined {
-  if (!note || EDITORIAL_NOTE_IDS[enemyId]) return undefined;
+  if (!note) return undefined;
   if (enemyId === 'bestiary-209' && hasInlineRematch) {
     return 'Vile Peaks 010 AF encounter (does not grant ally crystal). The 200 AF rematch stats that award the guaranteed crystal are included below.';
   }
@@ -82,7 +79,7 @@ function toggleLabelFor(kind: DossierKind, platform: GuidePlatform): string {
 
 function paradoxScopeBadge(entry: ParadoxEndingEntry): string {
   if (entry.id === 'paradox-08') return 'Scope: OFF, then ON';
-  if (entry.id === 'paradox-07') return 'Scope not needed';
+  if (entry.id === 'paradox-07') return 'Scope off on replay';
   return entry.paradoxScopeRequired ? 'Scope: ON' : 'Scope optional';
 }
 
@@ -319,10 +316,12 @@ function ParadoxEndingBlock({
   entry,
   safe,
   nested,
+  showScope = true,
 }: {
   entry: ParadoxEndingEntry;
   safe: boolean;
   nested?: boolean;
+  showScope?: boolean;
 }) {
   const clean = (value: string) => redactSpoilers(value, safe);
   const scopeLabel = paradoxScopeBadge(entry);
@@ -345,15 +344,17 @@ function ParadoxEndingBlock({
             spoilerSafe={safe}
           />
         </p>
-        <span
-          className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
-            entry.paradoxScopeRequired
-              ? 'border-amber-500/45 bg-amber-500/12 text-amber-950 dark:border-amber-400/45 dark:text-amber-200'
-              : 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/45 dark:text-sky-200'
-          }`}
-        >
-          {scopeLabel}
-        </span>
+        {showScope && (
+          <span
+            className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
+              entry.paradoxScopeRequired
+                ? 'border-amber-500/45 bg-amber-500/12 text-amber-950 dark:border-amber-400/45 dark:text-amber-200'
+                : 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/45 dark:text-sky-200'
+            }`}
+          >
+            {scopeLabel}
+          </span>
+        )}
       </div>
       <p className="font-era text-[11px] font-semibold text-violet-900 dark:text-violet-300">
         Gate to close: {clean(entry.gateToClose)}
@@ -418,10 +419,14 @@ function DossierBody({
   data,
   safe,
   platform,
+  showTaming = true,
+  showScope = true,
 }: {
   data: WalkthroughDossierData;
   safe: boolean;
   platform: GuidePlatform;
+  showTaming?: boolean;
+  showScope?: boolean;
 }) {
   const clean = (value: string) => redactSpoilers(value, safe);
 
@@ -505,14 +510,15 @@ function DossierBody({
                 <strong>Gil:</strong> {profile.gil}
               </span>
             )}
-            {isTameable ? (
-              <span className="rounded-[2px] border border-amber-600/35 bg-amber-500/10 px-1.5 py-0.5 font-semibold text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/12 dark:text-amber-200">
-                Tameable: {entry.tamedRole}
-                {entry.tameChance && entry.tameChance !== '—' ? ` (${entry.tameChance})` : ''}
-              </span>
-            ) : (
-              <span className="text-slate-600 dark:text-slate-400">Untameable</span>
-            )}
+            {showTaming &&
+              (isTameable ? (
+                <span className="rounded-[2px] border border-amber-600/35 bg-amber-500/10 px-1.5 py-0.5 font-semibold text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/12 dark:text-amber-200">
+                  Tameable: {entry.tamedRole}
+                  {entry.tameChance && entry.tameChance !== '—' ? ` (${entry.tameChance})` : ''}
+                </span>
+              ) : (
+                <span className="text-slate-600 dark:text-slate-400">Untameable</span>
+              ))}
           </div>
 
           {profile ? (
@@ -603,7 +609,9 @@ function DossierBody({
             <strong className="text-slate-900 dark:text-slate-100">How to obtain:</strong>{' '}
             {clean(entry.howToObtain)}
           </p>
-          {linkedParadox && <ParadoxEndingBlock entry={linkedParadox} safe={safe} nested />}
+          {linkedParadox && (
+            <ParadoxEndingBlock entry={linkedParadox} safe={safe} nested showScope={showScope} />
+          )}
         </div>
       );
     }
@@ -634,7 +642,7 @@ function DossierBody({
     }
 
     case 'paradox':
-      return <ParadoxEndingBlock entry={data.entry} safe={safe} />;
+      return <ParadoxEndingBlock entry={data.entry} safe={safe} showScope={showScope} />;
 
     case 'secret-ending': {
       const { entry } = data;
@@ -938,6 +946,8 @@ export const WalkthroughDossier = memo(function WalkthroughDossier({
   title,
   safe,
   platform,
+  showTaming = true,
+  showScope = true,
   header,
 }: WalkthroughDossierProps) {
   const kind = dossierKindFor(id);
@@ -976,7 +986,7 @@ export const WalkthroughDossier = memo(function WalkthroughDossier({
   }
 
   const labelText = toggleLabelFor(kind, platform);
-  const panelId = `${anchorId}-dossier`;
+  const panelId = `${anchorId}-details`;
   const button = (
     <button
       type="button"
@@ -1021,7 +1031,13 @@ export const WalkthroughDossier = memo(function WalkthroughDossier({
           className="mt-2.5 rounded-[3px] border border-[#ddd6eb] bg-[#faf8fe] p-3.5 text-xs shadow-sm dark:border-violet-300/20 dark:bg-[#130f26]"
         >
           {data ? (
-            <DossierBody data={data} safe={safe} platform={platform} />
+            <DossierBody
+              data={data}
+              safe={safe}
+              platform={platform}
+              showTaming={showTaming}
+              showScope={showScope}
+            />
           ) : failed ? (
             <div role="alert" className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-slate-700 dark:text-slate-300">

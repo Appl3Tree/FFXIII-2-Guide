@@ -436,3 +436,20 @@
 [parity-chichu]: https://guides.gamercorner.net/ffxiii-2/tamed-monsters/chichu
 [parity-cloud]: https://guides.gamercorner.net/ffxiii-2/tamed-monsters/cloudburst
 [parity-silver]: https://guides.gamercorner.net/ffxiii-2/tamed-monsters/silver-chocobo
+
+## Unknown / Unverified Data
+
+Conflicting or missing figures stay in this table. Where only the rate is missing, the guide still names the drop or recruit.
+
+| Entry | Omitted detail | Evidence and reason |
+| --- | --- | --- |
+| Valfodr Lv. 15 (`bestiary-dlc-02`) and Lv. 45 (`bestiary-dlc-03`) | Exact HP | [Gamer Corner][gc-snow], [Final Fantasy Wiki][val], [Finaland][fv], and the [Japanese battle guide][dejpval] disagree on these tiers’ precise HP (around 6.9 million and 7.7 million). The recruitment rates at every tier remain in the guide. |
+| Valfodr Lv. 1, 15, 45, 70 and 99 | Exact drop rates for the crystal spoils | The [boss table][val] lists 3% for each slot. The [infusion guide][bms] confirms the crystal pairs and that they are separate from recruitment, but does not establish the percentages across the ladder. |
+| Omega (`bestiary-dlc-15`) | Exact capture and item drop rates | [FF Wiki][omega], [Finaland][fo], and [Final-Fantasy.ch][fo2] list 10% for capture, but [BMS][bms] lists 7%. The published item rates also differ; the guide keeps Power Generator and Kaiser Knuckles without percentages. [Gamer Corner](https://guides.gamercorner.net/ffxiii-2/monsters/omega) and [Final-Fantasy.ch][fo2] agree on 882,500 HP, which remains listed. |
+| Snow (`bestiary-dlc-22`) | Snow’s Bandanna drop rate | The [boss table][snowboss] gives 10%; [BMS][bms] gives 3%. The guide keeps the Bandanna as a rare drop and the separate 30% capture chance. |
+| Ghast (`bestiary-169`) | Exact HP and common Potion drop rate | Final Fantasy Wiki and Split Infinity list 15,549 HP and a 13% Potion drop; [Gamer Corner](https://guides.gamercorner.net/ffxiii-2/monsters/ghast) lists 15,540 HP and 12%. The Potion remains listed. The separate 5% Cie’th Tear rate is unchanged. |
+| Ceratosaur (`bestiary-023`) | Rejected alternate Magic figure | Gamer Corner’s CSV lists 6; Final Fantasy Wiki, Split Infinity, and Krystal109 agree on 76. The guide displays 76 MAG rather than the source comparison. |
+| `Sazh: Heads or Tails?` optional chick-clue medal threshold | Exact threshold omitted | Only a single uncorroborated forum post claims 15 Fortune Medals unlock the later chick clues; no second independent walkthrough confirms an exact medal gate. |
+| `Oerba 400 AF` `Pink Parfait` earliest trigger | Route clears all 7 local rifts + Oerba 300 AF first | Piggyback and Gamer Corner disagree on whether all seven local 400 AF rifts are a strict hard lock for the beach-stairs rift; the guide follows the safe full-clear order without claiming an unproven hard lock. |
+| `Archylte Steppe` `Metal Gigantuar` Cloudy spawn | Recommends Sunny or Rainy | Primary guides agree on Sunny and Rainy weather in the Stonestump trench, but conflict on whether Cloudy can spawn Metal Gigantuar. |
+| `Yomi` (`bestiary-183`) `Impenetrable Aura` trigger threshold | Trigger described by attack/shield cue rather than a fixed chain % | No verified fixed chain-% threshold (such as XIII’s Vercingetorix `200%`) is corroborated for Yomi in FFXIII-2. |

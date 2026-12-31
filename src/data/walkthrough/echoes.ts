@@ -49,7 +49,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'frag-013', text: 'Aloeidai Fragment (3,500 CP) arrives after the fight, as the scene moves to The Paddraean Archaeopolis.' },
       {
         kind: 'prose',
-        text: 'Speak to Hope twice before the blocked stairs (“Why are you so grown up?”), then speak to the marked guard to pass. Reveal the Serenity Sachet by the foot of the stairs and take the 3 Remedies and Carbuncle Figurine on the early part of the western ramp by the head excavation. The faint Pathos Jewel chest by the statue’s face takes both Hunt and Throw, so save that last step for the visit after Sunleth.',
+        text: 'Talk to Hope twice before the blocked stairs (choose “Why are you so grown up?” for a funny answer), then talk to the marked guard to pass. Use Moogle Hunt by the foot of the stairs for the Serenity Sachet, and grab the three Remedies and Carbuncle Figurine near the start of the western ramp by the giant statue head. Leave the floating chest beside the statue’s face for a later visit—you can’t reach floating treasures yet.',
       },
       {
         kind: 'prose',
@@ -63,7 +63,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'frag-097', text: 'On the way back through the lit exit of the Pass, speak to Brenda south of the research base, near the northern Chocolina. She offers her quest after the Hollow Artefact scene. Hand her the Behemoth Fang for Misery’s Bead (300 CP). If you skipped the Behemoth, take this job first and keep a slot free for it.' },
       {
         kind: 'prose',
-        text: 'If you want to start Cole’s and Shannon’s errands now, return to their ramps once Brenda is done, or accept them on the later turn-in trips. The Old Battery requires Throw, and the Outdoor Watch also requires opening 110 AF. Neither is on the way to the Oerba gate.',
+        text: 'Once Brenda’s quest is finished, you can return to Cole and Shannon’s ramps to accept their errands now, or pick them up when you come back later. Neither item can be reached yet, and neither is on the way to the Oerba gate.',
       },
       { kind: 'route-link', targetId: 'era-yaschas-010-outdoor-watch', targetEpisodeId: 'ep-postgame', label: 'Later: deliver Shannon’s Outdoor Watch' },
       {
@@ -92,10 +92,10 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       {
         kind: 'setup',
         title: 'Read the Crystal Bonds board before moving',
-        text: 'Walk up from the arrival gate, jump the break in the road and use Moogle Hunt where Mog reacts in front of the missing section. This first rift is a one-board introduction to Crystal Bonds.',
+        text: 'Walk up from the arrival gate, jump the broken road, and use Moogle Hunt where Mog reacts in front of the gap. This opens Crystal Bonds, a constellation puzzle inside a Temporal Rift.',
         tips: [
-          'Read the outlined constellation before pressing anything. When the two nodes at the ends of a missing line match in color and shape, hold Confirm (PS Cross / Xbox A) over one to freeze the board. Walk the floor to its partner while holding the button; go around any gaps even if the constellation line is straight. Release after the link registers.',
-          'If the endpoints do not match, release and wait for the next cycle before grabbing a strand. Complete nearby links first, and connect remote pairs in the same trip when the pattern allows. Later Oerba and Yaschas rifts use a different puzzle, Hands of Time; the clock instructions are at those rifts.',
+          'Look at the glowing outline before moving. Wait until two crystals at opposite ends of a missing line share the same color and shape, then hold Confirm (PlayStation Cross / Xbox A) on one crystal to freeze the board. Keep holding the button as you walk along the floor to its partner—go around gaps even if the outline line is straight—and release once they connect.',
+          'If the two ends don’t match yet, let go and wait for the next color change. Connect nearby pairs first, and try to link faraway pairs in one trip when the board allows.',
         ],
       },
       { kind: 'collect', id: 'frag-046', text: 'Solve that first Crystal Bonds rift in the road out of The Ashensand for Time’s Stardust (300 CP). The way into Village Proper fills in.' },
@@ -115,10 +115,10 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       },
       {
         kind: 'prose',
-        text: 'Follow the uphill lane west to the big tree and take 550 gil at its roots. Turn right from the tree, descend the steps and use Moogle Hunt at the empty space at their foot. This is the last distortion. Note the raised building by Chocolina and the wing-like ledge on its east side for your later roof/Core and Moogle Throw return.',
+        text: 'Follow the uphill lane west to the big tree and take 550 gil at its roots. Turn right from the tree, descend the steps, and use Moogle Hunt at the empty space at their foot—this is the third and final distortion. Remember the raised building by Chocolina and the wing-shaped ledge on its east side for your later roof and ledge visits.',
       },
       { kind: 'collect', id: 'frag-048', text: 'Finish all three stages of the staircase Crystal Bonds rift to obtain Time’s Coral (300 CP) and open the rest of the route.' },
-      { kind: 'sweep', title: 'Lucidon after Time’s Coral', text: 'After the third rift, loop Village Proper near the large tree. If Lucidon does not appear, check again on the way back from the schoolhouse. You can also return with Battlemania.', enemyIds: ['bestiary-141'] },
+      { kind: 'sweep', title: 'Lucidon after Time’s Coral', text: 'After clearing the third rift, walk around Village Proper near the large tree to find Lucidon. If it doesn’t appear right away, check again on your walk back from the schoolhouse or come back later when rare enemies are easier to find.', enemyIds: ['bestiary-141'] },
       {
         kind: 'prose',
         text: 'Take the sandy passage beyond for 3 Cie’th Tears on the north path west of the gold gate. Near the head of the stairs southwest of the gate, reveal the Hypnocrown. Go down the broad steps to The Ashensand, take the Librascope at their foot, then follow the beach to the Deserted Schoolhouse. Take 600 gil from the sphere at the top of the first stairs.',
@@ -153,7 +153,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'ep03a-st-02', text: 'Check this story milestone once the Artefact of Origins is in your inventory.' },
       {
         kind: 'prose',
-        text: 'Drop through the broken roof window for 10 Power Bolts. Save the ledge Wild Artefact for the Moogle Throw return. The Core needs only a chocobo and Moogle Hunt.',
+        text: 'Drop through the broken roof window for ten Power Bolts. You can’t reach the Wild Artefact on the high ledge yet, so save it for a return visit later. The hidden Graviton Core below only needs a chocobo and Moogle Hunt.',
       },
       {
         kind: 'prose',
@@ -162,7 +162,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'adorn-whimsical-headdress', text: 'Mark if opening the Village Proper gate gave Whimsical Headdress after both prompts. Use Encounters to replay if needed.' },
       { kind: 'collect', id: 'adorn-yellow-propeller', text: 'Mark Yellow Propeller if the gate sequence awarded it after both comedic replies. Check Adornments to confirm.' },
       { kind: 'collect', id: 'frag-120', text: 'Before moving on, choose Oerba 200 AF again if the gate put you in the Crux. Mount a yellow chocobo near the village tree. Run up the sand bank against the low stone wall southeast of the tree and hold Jump to glide onto the low roof beside Chocolina. Dismount and use Moogle Hunt where Mog reacts for Graviton Core Gamma (500 CP).' },
-      { kind: 'route-link', targetId: 'era-oerba-200-wild-return', targetEpisodeId: 'ep-03b', label: 'Later, after Moogle Throw: return for the ledge Wild Artefact' },
+      { kind: 'route-link', targetId: 'era-oerba-200-wild-return', targetEpisodeId: 'ep-03b', label: 'Later return: grab the Wild Artefact on the village ledge' },
       { kind: 'route-link', cutoff: { title: 'Leave Oerba 200 AF', recovery: 'revisit' }, targetId: 'era-yaschas-01x', targetEpisodeId: 'ep-03a', label: 'Visit Yaschas Massif 01X AF' },
     ],
   },
@@ -196,15 +196,15 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
         text: 'Follow the path north to The Paddraean Archaeopolis. Just after the scene before camp, talk to your partner again and pick the top answer (PS3 Triangle / Xbox Y / PC R by default). Talk to Hope in the control room, then speak to him again after the Oracle Drive scene for the third prompt. Walk out to trigger the next scene, return to the cube in the control room and open it: three answers give Academic’s Hat, with both funny answers upgrading it to Red Silk Hat.',
       },
       { kind: 'collect', id: 'adorn-academics-hat', text: 'Check if the cube gave Academic’s Hat for answering all three prompts with fewer than two funny choices.' },
-      { kind: 'collect', id: 'adorn-red-silk-hat', text: 'Check if the cube gave Red Silk Hat for both funny replies. The Fall Gate Seal, behind the spinning wheel in Serendipity, lets you replay 01X AF for the other outcome.' },
+      { kind: 'collect', id: 'adorn-red-silk-hat', text: 'Check if the cube gave Red Silk Hat for both funny replies. A Gate Seal found later lets you replay 01X AF for the other decoration.' },
       {
         kind: 'prose',
-        text: 'Go up the metal ramp beside Hope’s tent. At the platform’s top, reveal the 600 gil sphere and use Hunt again on the smaller shimmer just to its right for the Mysterious Artefact. On the way down, note the crates in the southwest square below the control-room ramp: the Old Battery for Cole in 010 AF is behind them and needs Moogle Throw.',
+        text: 'Walk up the metal ramp beside Hope’s tent. At the top, use Moogle Hunt to reveal the 600 gil sphere, then use Moogle Hunt again on the smaller shimmer just to its right for the Mysterious Artefact. Note the stacked crates in the southwest square below the ramp—Cole’s Old Battery is out of reach behind them for now, so come back for it once you can grab distant treasures.',
       },
-      { kind: 'collect', id: 'frag-100', text: 'Speak to Marlow at the northeast corner of the Archaeopolis and hand over the Tablet of Paddra you took from the southeast side of the searchlights in 010 AF. He gives Orb of Clotho (300 CP) at this turn-in.' },
+      { kind: 'collect', id: 'frag-100', text: 'Speak to Marlow at the northeast corner of the Archaeopolis and hand over the Tablet of Paddra you picked up in 010 AF. He rewards you with Orb of Clotho (300 CP).' },
       {
         kind: 'prose',
-        text: 'Lester near the northeast statue ramp wants the Ivory, Onyx and Emerald Crystals for Mirror of Atropos. Start the job if you have a free slot; you can pick up Ivory and Onyx now but not retrieve Emerald from the pit until Throw. Keep a quest slot for Bridget before taking on a second unfinished job here.',
+        text: 'Lester near the northeast statue ramp asks for the Ivory, Onyx, and Emerald Crystals for Mirror of Atropos. You can grab Ivory and Onyx now, but Emerald sits inside a pit you can’t reach yet. Keep one of your two quest slots free for Bridget before taking on another unfinished job here.',
       },
       {
         kind: 'decision',
@@ -230,7 +230,7 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
       { kind: 'collect', id: 'frag-025', text: 'If you defeated Duncan’s Gorgyra, check Gorgyra Fragment (500 CP) when the fight ends. If you deferred the hunt, this is the reward to mark on your return.' },
       {
         kind: 'prose',
-        text: 'On the southern paths near the gates, open the cube below the T-junction bridge by the southern gold gate for Ivory Crystal. At the three-way fork east of the western blue gate, use Moogle Hunt by the rubble for Onyx Crystal. The triangular pit beside the blue gate holds Emerald Crystal; leave it for the Throw return before turning the three in to Lester.',
+        text: 'On the southern paths near the gates, open the cube under the T-junction bridge by the southern gold gate for Ivory Crystal. At the three-way fork east of the western blue gate, use Moogle Hunt by the rubble for Onyx Crystal. Leave Emerald Crystal in the triangular pit beside the blue gate until you can reach distant treasures, then bring all three back to Lester.',
       },
       {
         kind: 'decision',
@@ -252,20 +252,20 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
     narrative: [
       {
         kind: 'decision',
-        title: 'Pick The Void Beyond on the temporary Crux',
-        text: 'The two Year Unknown nodes appear after the southern gate in 01X AF. If Episode 3B is still pending, the left Locked Location is Serendipity’s entrance only; you can get a Casino Ticket there but cannot reach the casino floor. Pick The Void Beyond to finish this leg without the detour.',
+        title: 'Pick The Void Beyond on the temporary Historia Crux',
+        text: 'Two Year Unknown destinations appear after the southern gate in 01X AF. If you haven’t finished the Sunleth branch yet, the Locked Location on the left only lets you grab a Casino Ticket at the entrance. Pick The Void Beyond to move straight ahead.',
         priority: 'route',
       },
       {
         kind: 'prose',
-        text: 'After the scene at the Throne of the Goddess, open the Map of the Void Beyond sphere just south of where you gain control, near the exit gate. If you already learned Throw by taking Sunleth first, throw to the sphere off the left side for 6 Potent Chips and use Hunt then Throw on the right for 800 gil. Otherwise skip them. There are no Fragment or boss checks on this visit.',
+        text: 'After the scene at the Throne of the Goddess, open the Map of the Void Beyond sphere just south of where you start, near the exit. If you already played the Sunleth branch first and can reach floating spheres, grab the 6 Potent Chips on the left and reveal the 800 gil on the right; otherwise skip them. There are no Fragments or battles on this visit.',
       },
       {
         kind: 'prose',
         cutoff: { title: 'Leave the first throne visit', recovery: 'gate-seal' },
-        text: 'Examine the spacetime distortion to the east and choose Yes to go back to the regular Historia Crux. The first Void visit is not a permanent node. Continue at Sunleth Waterscape 300 AF if you opened it in Bresha; if not, the Reunion Artefact goes in the gold gate in Bresha 005 AF’s southern tunnel cavern.',
+        text: 'Examine the glowing distortion to the east and choose Yes to return to the normal Historia Crux. Next, head to Sunleth Waterscape 300 AF (if you haven’t opened it yet, bring the Reunion Artefact to the gold gate in Bresha Ruins 005 AF’s southern tunnel cavern).',
       },
-      { kind: 'route-link', targetId: 'era-sunleth-300-first', targetEpisodeId: 'ep-03b', label: 'Start the Sunleth branch and learn Moogle Throw' },
+      { kind: 'route-link', targetId: 'era-sunleth-300-first', targetEpisodeId: 'ep-03b', label: 'Continue to the Sunleth Waterscape branch' },
     ],
   },
 ];

@@ -25,6 +25,7 @@ export interface InlineShopUnlock {
   milestoneId: string;
   heading?: string;
   note?: string;
+  firstVisit?: boolean;
 }
 
 interface RouteCutoff {

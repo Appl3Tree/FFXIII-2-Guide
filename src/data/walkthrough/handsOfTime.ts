@@ -2,14 +2,14 @@ import type { EraWalkthroughBlock } from '../../types/guide';
 
 export const HANDS_OF_TIME_SETUP = {
   kind: 'setup',
-  title: 'Solve the clock backward before pressing Confirm',
-  text: 'The entire solution uses each numbered position once. The starting switch is free; every later switch must be an uncleared position under one of the hands.',
+  title: 'Solve the clock puzzle backward before pressing Confirm',
+  text: 'In Hands of Time, your goal is to clear every number around the clock face once. You can pick any number to start; after that, the clock hands swing clockwise and counterclockwise by the number you just picked, and your next move must land on one of those two uncleared spots.',
   tips: [
-    'Label the switches A, B, C… clockwise from the top and copy their values. For each switch marked n, draw its two outgoing arrows: n positions clockwise and n counterclockwise, wrapping around the full ring. Count even the spaces you will clear. If both hands land opposite a switch on an even board, record that as one arrow.',
-    'Work backward from a candidate last switch. A switch with no outgoing arrow to another usable switch must be last; otherwise try candidates in clockwise order. For the current head of the path, look for unused switches whose own arrows point into it. If there is only one, prepend it. With two or more, try them in clockwise order.',
-    'Cross each chosen switch off your unused list. Reject an arrow from a switch already in the path, even if it would neatly close a loop. If the head has no unused predecessor while numbers remain, undo your last choice and try the next predecessor; if none works, try the next candidate last switch. A switch with no incoming arrow can only be first, so do not stop on it while switches remain.',
-    'Once every switch is in the path, play it from first to last. The last switch does not need to point anywhere. For timed stages, copy the board and pause before working it out; re-copy the numbers after a failed timed attempt, since Retry can generate a new board.',
-    'Practice on a five-switch board with values 1, 1, 2, 2, 1 clockwise. Start your paper path at last switch A, then prepend B, D, E and C. Play C → E → D → B → A; every jump uses the value of the switch you are leaving.',
+    'Write the numbers down clockwise from the top (call them A, B, C…) and draw two arrows from each spot: count that number of spaces clockwise and counterclockwise around the full circle, including spaces you will clear later. (If both hands point to the exact same opposite spot, draw one arrow.)',
+    'Work backward from the finish: pick a spot to be last, then find an unused spot whose arrow points to it and put that spot right before it in your list. Keep stepping backward one spot at a time.',
+    'Cross each spot off as you place it, and never reuse a spot already in your list. If you get stuck with unused numbers left, undo your last step and try a different spot pointing in—or try a different finishing spot. A spot that nothing points to can only be the very first move.',
+    'Once every number is in your list, enter them from first to last. For timed clocks, write the numbers down and pause the game while you solve it; if you miss and Retry, write the numbers down again because Retry can deal a new clock.',
+    'Quick practice: a 5-spot clock reading 1, 1, 2, 2, 1 clockwise (A through E) solves backward as A ← B ← D ← E ← C. Press C → E → D → B → A—each jump moves by the number you just cleared.',
   ],
   lookup: { label: 'Hands of Time solver (opens new tab)', href: 'https://guides.gamercorner.net/ffxiii-2/hands-of-time/' },
 } satisfies EraWalkthroughBlock;

@@ -129,7 +129,7 @@ for (const [section, id] of [[bresha, 'ach-scarlet-medal'], [tower, 'ach-cerulea
 const ordinary = 'era-a-dying-world-700-af';
 const ordinaryChoice = find(ordinary, (beat) => replay(beat) && /5,?000/.test(beat.text));
 sequence('The first 700 AF solo duel must be warned before the separate report fight', ordinaryChoice, find(ordinary, report('bestiary-190')));
-cues('Ordinary Noel duel recovery', notes(at(ordinary, ordinaryChoice)), /\bwin\b/i, /\breload\b/i, /\bclosed Academia 4XX AF\b/i, /\bScope off\b/i);
+cues('Ordinary Noel duel recovery', notes(at(ordinary, ordinaryChoice)), /\bwin\b/i, /\breload\b/i, /\bclosed Academia 4XX AF\b/i);
 
 const fourXX = 'era-academia-4xx-replay';
 const voidReplay = 'era-void-beyond-replay';
@@ -145,6 +145,8 @@ sequence('Void Beyond: empowered duel → transcript → Scope OFF → ordinary 
   find(voidReplay, report('bestiary-189')), find(voidReplay, link(pier)), find(voidReplay, link(noelReplay)));
 cues('Stay on the active 4XX replay', notes(at(voidReplay, scopeOff)), /\b(?:do not reopen|keep (?:it|the gate) closed)\b/i, /\b4XX\b/i);
 cues('Dream pier branch', notes(rows(voidReplay).filter(link(pier))), /\bYes\b[^.]*\bTriangle\s*\/\s*Xbox Y\b[^.]*\bNo\b[^.]*\bCross\s*\/\s*Xbox A\b/i);
+const ordinaryRecovery = rows(voidReplay).slice(find(voidReplay, link(pier)) + 1, find(voidReplay, link(noelReplay)));
+cues('Ordinary Noel duel replay setting', notes(ordinaryRecovery), /5,?000[^.]*\bNoel\b[^.]*\bclosed Academia 4XX AF\b[^.]*\bScope OFF\b/i);
 sequence('700 AF: Scope ON at arrival → empowered Noel duel → transcript', scopeOn, find(noelReplay, report('bestiary-195')), find(noelReplay, collect('frag-160')));
 cues('Heir to Chaos replay entry', notes(at(noelReplay, scopeOn)), /\bBeaten Path\b/i, /\b4XX\b/i, /\b(?:not use|without using|not via)\b[^.]*\bDetermination\b/i);
 const scopeEndings = PARADOX_ENDINGS.filter((entry) => entry.paradoxScopeRequired).map((entry) => entry.id);

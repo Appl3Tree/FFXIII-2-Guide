@@ -227,7 +227,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
       <section ref={topSectionRef} className="crux-panel crux-anchor space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="crux-eyebrow">Fragment Ledger</p>
+            <p className="crux-eyebrow">Fragment Checklist</p>
             <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
               <FragmentCrystalIcon className="h-5 w-5 text-fuchsia-700 dark:text-cyan-400" />
               All 160 Fragments ({collectedCount}/160)
@@ -387,7 +387,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
         </search>
       </section>
 
-      {/* Fragment Ledger Rows */}
+      {/* Fragment Checklist Rows */}
       {filtered.length === 0 ? (
         <p role="status" className="crux-panel p-5 text-sm text-slate-700 dark:text-slate-300">
           No Fragments match these filters.{' '}

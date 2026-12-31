@@ -666,7 +666,7 @@ export function App() {
                 <Suspense
                   fallback={
                     <div className="crux-panel p-8 text-center font-era text-sm font-semibold text-[var(--text-secondary)]">
-                      Opening Historia Crux Time Gate…
+                      Opening guide section…
                     </div>
                   }
                 >

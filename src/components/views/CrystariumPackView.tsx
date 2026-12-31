@@ -291,7 +291,7 @@ export function CrystariumPackView({
                       </span>
                     </div>
                     <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                      {activeRule.mode === 'parity' ? 'Parity-dependent role' : 'Fixed bonus role'}
+                      {activeRule.mode === 'odd-even' ? 'Odd/even level bonus' : 'Fixed bonus role'}
                     </span>
                   </div>
                   <p className="text-sm font-medium text-slate-900 dark:text-violet-50">

@@ -536,7 +536,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Published HP and spoil-rate figures vary slightly across sources; recruitment roll is 0% at Lv. 1–15, 2% Lv. 45, 5% Lv. 70, 100% Lv. 99."
+    "note": "Cannot be recruited at Lv. 15 (recruitment rolls are 2% at Lv. 45, 5% at Lv. 70, and 100% at Lv. 99)."
   },
   "bestiary-dlc-03": {
     "sourceSlug": "valfodr-lv-45",
@@ -568,7 +568,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Published HP and spoil-rate figures vary slightly across sources; recruitment roll is 0% at Lv. 1–15, 2% Lv. 45, 5% Lv. 70, 100% Lv. 99."
+    "note": "2% base recruitment roll at Lv. 45 (5% at Lv. 70, 100% at Lv. 99)."
   },
   "bestiary-dlc-04": {
     "sourceSlug": "valfodr-lv-70",
@@ -1040,8 +1040,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "KO (100%)",
       "Wound (100%)",
       "Provoke (80%)"
-    ],
-    "note": "Magic 76 verified across FF Wiki, Split Infinity, and Krystal109 (Gamer Corner CSV typo lists 6)."
+    ]
   },
   "bestiary-024": {
     "sourceSlug": "ceratoraptor",
@@ -6654,7 +6653,6 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
     "cp": "132",
     "gil": "122",
     "launch": "Weakness",
-    "commonDropRate": "12–13%",
     "rareDropRate": "5%",
     "affinities": {
       "Fire": "Weakness",
@@ -6682,8 +6680,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Dispel (55%)",
       "Wound (20%)",
       "Provoke (80%)"
-    ],
-    "note": "HP 15,549 / Potion 13% (FF Wiki & Split) vs. 15,540 / 12% (Gamer Corner)."
+    ]
   },
   "bestiary-170": {
     "sourceSlug": "strigoi",
@@ -8320,7 +8317,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Scripted Overheat state replaces normal stagger; drop & capture rates vary across published guides (7–10% capture)."
+    "note": "Omega doesn’t stagger normally. Guard Wave Cannon, then attack when it overheats and its defenses drop."
   },
   "bestiary-dlc-16": {
     "sourceSlug": "gilgamesh/2",
@@ -8537,7 +8534,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Snow’s Bandanna rare drop rate varies across sources (3–10%); base capture chance is 30%."
+    "note": "Snow’s Bandanna is a rare drop; base capture chance is 30%."
   }
 };
 

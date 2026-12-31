@@ -53,7 +53,7 @@ export const DLC_INVENTORY: DlcEntry[] = [
       { title: 'Set the Snow and Lv. 1 deck before accepting', text: 'Put Noel in the lead with Provoke or Challenge. Pack Silver Chocobo (SEN), Chichu (COM), and Cloudburst (RAV) or equivalents; carry Wound Potions and Remedies. In Serah / Noel / monster order use SAB/SYN/SEN to buff and debuff, RAV/COM/SEN to hold chain, RAV/RAV/RAV to stagger, COM/COM/COM for damage and adds, MED/MED/SEN to heal, and RAV/SEN/COM so Noel can take over Provoke without the monster competing.' },
       { title: 'Switch the target of Snow’s attacks', text: 'Snow powers up by hitting the same target. When “200% Energy” appears, have a different SEN (e.g. Noel if he is hitting your monster) use Provoke or Challenge until “Time to chill.” At MAX Energy he becomes immune to Provoke and Sovereign Fist can wipe the party; do not wait for that attack. Dispel “Here we go!” buffs and use Imperil, Deprotect and Deshell; launch at 500% stagger and keep him airborne with Commandos.' },
       { title: 'Check Snow’s result', text: 'Snow (SEN; Sovereign Fist) is a 30% base crystal roll, not the story clear reward. His spoils include Vitality Crystals and rare Snow’s Bandanna. The first Valfodr bout follows without another challenge selection.', enemyIds: ['bestiary-dlc-22'] },
-      { title: 'Valfodr, Level 1', text: 'Defeat the Leyaks before they keep buffing him; Dispel existing buffs, apply Deprotect and Deshell and stagger him before switching to Commandos. Check Valfodr and Leyak only after defeating them. Leyak or Rangda can come from spoils, not a normal capture roll on the adds. After this win the Arbiter offers separate Snow rematches and the rest of the ladder.', enemyIds: ['bestiary-dlc-01', 'bestiary-dlc-06'] },
+      { title: 'Valfodr, Level 1', text: 'Defeat the Leyaks before they keep buffing him; Dispel existing buffs, apply Deprotect and Deshell and stagger him before switching to Commandos. Check Valfodr and Leyak only after defeating them. Leyak or Rangda can come from spoils, not a normal capture roll on the adds. After this win, the Arbiter of Time offers separate Snow rematches and the rest of the ladder.', enemyIds: ['bestiary-dlc-01', 'bestiary-dlc-06'] },
     ],
     tags: ['dlc', 'postgame', 'platform-specific'],
   },
@@ -148,7 +148,7 @@ export const DLC_INVENTORY: DlcEntry[] = [
     kind: 'Coliseum Opponent',
     pcIncluded: true,
     consoleAvailability: 'Included in Snow: Perpetual Battlefield; no separate add-on.',
-    unlockAccess: 'Historia Crux → far-left Coliseum – ??? AF. Win “The One You Love” to fight Lv. 1 in the same visit. After winning Lv. 1, talk to the Arbiter and select “No Mercy for the Judged” for each next bout. Win to advance through 15, 45, 70 and 99.',
+    unlockAccess: 'Historia Crux → far-left Coliseum – ??? AF. Win “The One You Love” to fight Lv. 1 in the same visit. After winning Lv. 1, talk to the Arbiter of Time and select “No Mercy for the Judged” for each next bout. Win to advance through 15, 45, 70 and 99.',
     warning: 'Save before accepting a lower-tier bout. A win advances the ladder even if the capture or item does not drop. Reset the DLC Coliseum gate and beat Snow again to restart; Lv. 99 remains repeatable.',
     clearLabel: 'Record the Lv. 99 ladder clear',
     beats: [

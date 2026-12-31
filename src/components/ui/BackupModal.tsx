@@ -174,7 +174,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
             className="flex h-11 items-center justify-center gap-2 rounded-[3px] bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            Download Backup
+            Save backup file
           </button>
           <button
             type="button"
@@ -182,7 +182,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
             className="flex h-11 items-center justify-center gap-2 rounded-[3px] border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-violet-300/18 dark:bg-crux-800/80 dark:text-violet-100 dark:hover:bg-crux-800"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
-            Restore from File
+            Load backup file
           </button>
           <input
             ref={fileInputRef}

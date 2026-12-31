@@ -16,6 +16,7 @@ import { STEPPE_REWARD_ID } from '../../data/rewardChecks';
 import {
   evaluatePreCutoffGate,
   getSectionPickups,
+  isPickupAvailable,
   recoveryForTrackable,
   type PreCutoffGateSpec,
 } from '../../lib/companionRoute';
@@ -125,7 +126,16 @@ export const TimelineStop = memo(
     const isChecked = (id: string) => checkedState[id] === true;
     const isPickupChecked = (id: string) => pickupChecks[id] === true;
     const focusReplacement = useRef<string>();
+    const isEp1 = section.episodeId === 'ep-01';
+    const showScope = section.episodeId === 'ep-postgame';
     const sectionPickups = useMemo(() => getSectionPickups(section), [section]);
+    const visiblePickups = useMemo(
+      () =>
+        sectionPickups.filter((pickup) =>
+          isPickupAvailable(pickup.requiresId, section.id, section.episodeId, checkedState),
+        ),
+      [sectionPickups, section.id, section.episodeId, checkedState],
+    );
     const [pickupsOpen, setPickupsOpen] = useState(() => playstyle === '100%');
 
     useEffect(() => {
@@ -171,7 +181,7 @@ export const TimelineStop = memo(
               title
             )}
           </span>
-          {recovery && <RecoveryBadge status={recovery} />}
+          {recovery && <RecoveryBadge status={recovery} earlyChapter={isEp1} />}
           {!inPlaystyle && (
             <span className="crux-stamp opacity-80">
               {id.startsWith('dlc-') || id.startsWith('bestiary-dlc-') ? 'Optional DLC'
@@ -233,6 +243,8 @@ export const TimelineStop = memo(
                   title={title}
                   safe={safe}
                   platform={platform}
+                  showTaming={!isEp1 && !(section.id === 'era-bresha-005' && id === 'bestiary-149')}
+                  showScope={showScope}
                 />
               </>
             ) : (
@@ -242,6 +254,8 @@ export const TimelineStop = memo(
                 title={title}
                 safe={safe}
                 platform={platform}
+                showTaming={!isEp1 && !(section.id === 'era-bresha-005' && id === 'bestiary-149')}
+                showScope={showScope}
                 header={titleNode}
               />
             )}
@@ -363,7 +377,7 @@ export const TimelineStop = memo(
                 <span className={tone.stampClass}>
                   <CircleAlert size={12} aria-hidden="true" /> {tone.label}
                 </span>
-                {decisionRecovery && <RecoveryBadge status={decisionRecovery} />}
+                {decisionRecovery && <RecoveryBadge status={decisionRecovery} earlyChapter={isEp1} />}
               </p>
               <h4 className="font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-lg">
                 {clean(beat.title)}
@@ -441,7 +455,10 @@ export const TimelineStop = memo(
       }
     }
 
-    const routePickupsDone = sectionPickups.filter((item) => isPickupChecked(item.id)).length;
+    let routePickupsDone = 0;
+    for (const pickup of visiblePickups) {
+      if (isPickupChecked(pickup.id)) routePickupsDone += 1;
+    }
 
     const route = (
       <div className="crux-reading space-y-3.5 text-[15px] leading-relaxed">
@@ -460,14 +477,18 @@ export const TimelineStop = memo(
           return (
             <div key={beatId} id={beatId} className="crux-anchor space-y-3">
               {evaluatedGate && (
-                <PreCutoffGate gate={evaluatedGate} onPrerequisite={onPrerequisite} />
+                <PreCutoffGate
+                  gate={evaluatedGate}
+                  onPrerequisite={onPrerequisite}
+                  earlyChapter={isEp1}
+                />
               )}
               {body(beat, beatId)}
             </div>
           );
         })}
 
-        {sectionPickups.length > 0 && (
+        {visiblePickups.length > 0 && (
           <details
             open={pickupsOpen}
             onToggle={(event) => setPickupsOpen(event.currentTarget.open)}
@@ -479,9 +500,9 @@ export const TimelineStop = memo(
                 className="mr-1.5 inline text-amber-700 dark:text-amber-300"
                 aria-hidden="true"
               />
-              Route Pickups, Spheres &amp; Gate Seals{' '}
+              Pickup Checklist{' '}
               <span className="ml-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
-                [{routePickupsDone}/{sectionPickups.length}]
+                [{routePickupsDone}/{visiblePickups.length}]
               </span>
               {playstyle === '100%' && (
                 <span className="crux-stamp crux-stamp-gold ml-2">
@@ -493,14 +514,8 @@ export const TimelineStop = memo(
               <p className="text-xs text-[var(--text-secondary)]">
                 Field pickups save automatically in this browser. Only check items you picked up in-game.
               </p>
-              {sectionPickups.map((pickup) => {
+              {visiblePickups.map((pickup) => {
                 const done = isPickupChecked(pickup.id);
-                const lockedNote =
-                  pickup.requiresId && !isChecked(pickup.requiresId)
-                    ? pickup.requiresId === 'skill-01'
-                      ? 'Requires Mog’s Manifestation (Serendipity)'
-                      : 'Requires Advanced Moogle Hunt (Ep. 5)'
-                    : undefined;
                 return (
                   <div
                     key={pickup.id}
@@ -529,11 +544,6 @@ export const TimelineStop = memo(
                         }`}
                       >
                         <span>{clean(pickup.label)}</span>
-                        {lockedNote && (
-                          <span className="crux-stamp no-underline">
-                            {lockedNote}
-                          </span>
-                        )}
                         {done && hideCompleted && (
                           <button
                             type="button"
