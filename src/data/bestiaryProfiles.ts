@@ -478,6 +478,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
   "bestiary-dlc-01": {
     "sourceSlug": "valfodr-lv-1",
     "chainResistance": "80",
+    "commonDropRate": "3% (reported)",
+    "rareDropRate": "3% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -504,11 +506,14 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "KO (70%)",
       "Wound (70%)",
       "Provoke (70%)"
-    ]
+    ],
+    "note": "You can’t recruit Valfodr at Lv. 1. These drops give you Leyak or Rangda instead."
   },
   "bestiary-dlc-02": {
     "sourceSlug": "valfodr-lv-15",
     "chainResistance": "80",
+    "commonDropRate": "3% (reported)",
+    "rareDropRate": "3% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -536,11 +541,13 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Cannot be recruited at Lv. 15 (recruitment rolls are 2% at Lv. 45, 5% at Lv. 70, and 100% at Lv. 99)."
+    "note": "You can’t recruit Valfodr at Lv. 15. The Chocobo crystals drop separately. Some guides list different HP for this fight."
   },
   "bestiary-dlc-03": {
     "sourceSlug": "valfodr-lv-45",
     "chainResistance": "80",
+    "commonDropRate": "3% (reported)",
+    "rareDropRate": "3% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -568,11 +575,13 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "2% base recruitment roll at Lv. 45 (5% at Lv. 70, 100% at Lv. 99)."
+    "note": "The Cactuarama and Cactuarina drops are separate from Valfodr’s capture chance. Some guides list different HP for this fight."
   },
   "bestiary-dlc-04": {
     "sourceSlug": "valfodr-lv-70",
     "chainResistance": "80",
+    "commonDropRate": "3% (reported)",
+    "rareDropRate": "3% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -599,11 +608,14 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "KO (70%)",
       "Wound (70%)",
       "Provoke (70%)"
-    ]
+    ],
+    "note": "Nanochu and Chichu are victory drops, separate from Valfodr’s capture chance."
   },
   "bestiary-dlc-05": {
     "sourceSlug": "valfodr-lv-99",
     "chainResistance": "80",
+    "commonDropRate": "3% (reported)",
+    "rareDropRate": "3% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -630,7 +642,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "KO (70%)",
       "Wound (70%)",
       "Provoke (70%)"
-    ]
+    ],
+    "note": "You can repeat Lv. 99 for Gigantuar and Twilight Odin crystals even after recruiting Valfodr."
   },
   "bestiary-013": {
     "sourceSlug": "silver-lobo",
@@ -6653,6 +6666,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
     "cp": "132",
     "gil": "122",
     "launch": "Weakness",
+    "commonDropRate": "13%",
     "rareDropRate": "5%",
     "affinities": {
       "Fire": "Weakness",
@@ -6680,7 +6694,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Dispel (55%)",
       "Wound (20%)",
       "Provoke (80%)"
-    ]
+    ],
+    "note": "The rare drop gives three Cie’th Tears. One guide lists 15,540 HP and a 12% Potion drop instead."
   },
   "bestiary-170": {
     "sourceSlug": "strigoi",
@@ -7210,7 +7225,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Slow (70%)",
       "Wound (100%)",
       "Provoke (70%)"
-    ]
+    ],
+    "note": "Yomi uses Impenetrable Aura between attacks and less often as he grows more wings (reported; exact trigger not confirmed)."
   },
   "bestiary-184": {
     "sourceSlug": "zenobia",
@@ -8290,6 +8306,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
     "sourceSlug": "omega",
     "chainResistance": "100",
     "gil": "2,000–3,000",
+    "commonDropRate": "33% (reported)",
+    "rareDropRate": "8% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -8317,7 +8335,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Omega doesn’t stagger normally. Guard Wave Cannon, then attack when it overheats and its defenses drop."
+    "note": "Omega doesn’t stagger normally — guard Wave Cannon, then attack during Overheat. Base capture chance is 10% (one guide lists 7%); Power Generator (33%) and Kaiser Knuckles (8%) drop rates are reported (not confirmed across all guides)."
   },
   "bestiary-dlc-16": {
     "sourceSlug": "gilgamesh/2",
@@ -8507,6 +8525,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
   "bestiary-dlc-22": {
     "sourceSlug": "snow",
     "chainResistance": "95",
+    "commonDropRate": "25% (reported)",
+    "rareDropRate": "10% (reported)",
     "affinities": {
       "Fire": "Normal",
       "Ice": "Normal",
@@ -8534,7 +8554,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (70%)",
       "Provoke (70%)"
     ],
-    "note": "Snow’s Bandanna is a rare drop; base capture chance is 30%."
+    "note": "Base capture chance is 30%. Vitality Crystal ×2 (25% common) and Snow’s Bandanna (10% rare; one guide lists 3%) are reported (not confirmed across all guides)."
   }
 };
 

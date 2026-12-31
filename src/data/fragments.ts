@@ -76,7 +76,7 @@ const RAW_FRAGMENTS: RawFrag[] = [
   [62, 'Farewell Madeleine', 'Great Mog Wisdom', 'Oerba – 400 AF', 'Clear three Tile Trial stages on the path east from the scorched arrival gate.'],
   [63, 'Teatime Mont Blanc', 'Great Mog Wisdom', 'Oerba – 400 AF', 'Reveal the rift on the north edge of Deserted Schoolhouse’s roof. Clear three Hands of Time stages.'],
   [64, 'Dishonest Mille-feuille', 'Great Mog Wisdom', 'Oerba – 400 AF', 'Reveal the rift on the lower floor of the two-story house southeast of Chocolina. Clear six Crystal Bonds stages.'],
-  [65, 'Pink Parfait', 'Great Mog Wisdom', 'Oerba – 400 AF', 'Solve all six Hands of Time puzzles at the bottom of the wide beach stairs. If the rift isn’t there, finish the other seven local rifts and check that you’ve finished the Oerba 300 AF rifts too.'],
+  [65, 'Pink Parfait', 'Great Mog Wisdom', 'Oerba – 400 AF', 'Clear all seven other Oerba 400 AF Temporal Rifts first (and finish Oerba 300 AF’s rifts if the distortion isn’t showing yet), then solve all six Hands of Time puzzles at the bottom of the wide beach stairs in The Ashensand.'],
 
   // Category 5: Bounty Hunter's Prize (8)
   [66, 'Ruthenium Ring', "Bounty Hunter's Prize", 'Bresha Ruins – 100 AF', 'Accept Walter’s job outside the southeast alcove. Speak to Raymond inside and choose "Are you the famous Raymond?", "That’s an extraordinary weapon!", then "I’d love for you to teach me how to fight!". His third successful prompt awards the ring directly.'],

@@ -1505,7 +1505,8 @@ export const FF132_ACCESSORIES: Ff132AccessoryEntry[] = [
       {
         "enemyId": "bestiary-dlc-15",
         "enemyName": "Omega",
-        "slot": "Rare"
+        "slot": "Rare",
+        "rate": "8% (reported)"
       }
     ]
   },
@@ -4463,7 +4464,8 @@ export const FF132_ACCESSORIES: Ff132AccessoryEntry[] = [
       {
         "enemyId": "bestiary-dlc-22",
         "enemyName": "Snow",
-        "slot": "Rare"
+        "slot": "Rare",
+        "rate": "10% (reported; one guide lists 3%)"
       }
     ],
     "note": "Included Coliseum/Story DLC reward (unlocks on clear data on PC; Episode 2 Crux on console)."
@@ -5552,7 +5554,8 @@ export const FF132_ITEMS: Ff132ItemEntry[] = [
       {
         "enemyId": "bestiary-169",
         "enemyName": "Ghast",
-        "slot": "Common"
+        "slot": "Common",
+        "rate": "13%"
       }
     ]
   },
@@ -8014,7 +8017,8 @@ export const FF132_ITEMS: Ff132ItemEntry[] = [
       {
         "enemyId": "bestiary-dlc-22",
         "enemyName": "Snow",
-        "slot": "Common"
+        "slot": "Common",
+        "rate": "25% (reported)"
       }
     ],
     "note": "Grade 5 Monster Material — never sold by Chocolina; farm via enemy drops."
@@ -8435,7 +8439,8 @@ export const FF132_ITEMS: Ff132ItemEntry[] = [
       {
         "enemyId": "bestiary-dlc-15",
         "enemyName": "Omega",
-        "slot": "Common"
+        "slot": "Common",
+        "rate": "33% (reported)"
       }
     ]
   },

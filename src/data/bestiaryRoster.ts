@@ -277,7 +277,7 @@ export const BESTIARY_ROSTER: BestiaryEntry[] = [
     "name": "Valfodr Lv. 15",
     "variantLabel": "Level 15",
     "isDlc": true,
-    "hp": "—",
+    "hp": "6,896,000",
     "staggerPoint": "300.0%",
     "tamedRole": "Untameable",
     "tameChance": "0%",
@@ -297,7 +297,7 @@ export const BESTIARY_ROSTER: BestiaryEntry[] = [
     "name": "Valfodr Lv. 45",
     "variantLabel": "Level 45",
     "isDlc": true,
-    "hp": "—",
+    "hp": "7,758,000",
     "staggerPoint": "300.0%",
     "tamedRole": "Ravager (grade 3)",
     "tameChance": "2%",
@@ -2281,7 +2281,7 @@ export const BESTIARY_ROSTER: BestiaryEntry[] = [
     "rareDrop": "Hermes Sandals",
     "weakness": "Dispel, Wound",
     "locations": [
-      "The Archylte Steppe -Year Unknown- (rare distortion in the Stonestump trench by Clearwater Marshes; try Sunny or Rainy)"
+      "The Archylte Steppe -Year Unknown- (rare spacetime distortion in Stonestump Wastelands trench by Clearwater Marshes; Sunny or Rainy recommended — Cloudy weather is reported by some guides, not confirmed)"
     ]
   },
   {
@@ -3477,7 +3477,7 @@ export const BESTIARY_ROSTER: BestiaryEntry[] = [
     "subcategory": "Shambling Cie'th",
     "name": "Ghast",
     "isDlc": false,
-    "hp": "—",
+    "hp": "15,549",
     "staggerPoint": "250.0%",
     "tamedRole": "Untameable",
     "tameChance": "—",
@@ -4421,7 +4421,7 @@ export const BESTIARY_ROSTER: BestiaryEntry[] = [
     "hp": "882,500",
     "staggerPoint": "None normally; 100% during Overheat",
     "tamedRole": "Commando (grade 3)",
-    "tameChance": "—",
+    "tameChance": "10%",
     "commonDrop": "Power Generator",
     "rareDrop": "Kaiser Knuckles",
     "weakness": "Lightning",
