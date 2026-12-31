@@ -6695,7 +6695,7 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Wound (20%)",
       "Provoke (80%)"
     ],
-    "note": "The rare drop gives three Cie’th Tears. One guide lists 15,540 HP and a 12% Potion drop instead."
+    "note": "The rare drop gives three Cie’th Tears. One guide lists a 12% Potion drop instead."
   },
   "bestiary-170": {
     "sourceSlug": "strigoi",
