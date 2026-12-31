@@ -72,7 +72,8 @@ export function DlcView({
           On PC, load clear data after the main story. On console, install the owned packs and
           enter the Historia Crux from Episode 2 onward. Use the separate DLC nodes, not the
           story&apos;s casino or Coliseum. These routes add no achievements and do not count toward
-          the 160 Fragments or Monster Professor.
+          the 160 Fragments or Monster Professor. The same playable routes are also in
+          Walkthrough → Cleanup under optional detours.
         </p>
 
         <details className="border-t border-[#ebe6f4] pt-2 dark:border-violet-300/12">

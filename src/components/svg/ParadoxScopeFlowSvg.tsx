@@ -21,7 +21,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
     '2. Void Beyond 1st Pass (Scope ON): Beat Empowered Solo Boss and open the new tile for Ending #6.',
     '3. Return to the Void Beyond (Scope OFF): Win the ordinary duel, say YES on Pier for Ending #7, then re-enter and say NO to reach 700 AF.',
     `4. ${node4Title} (Scope ON at Beaten Path): Beat Empowered Solo Boss and open the new tile for Ending #8.`,
-    `Independent 160/160 Finale (not part of the 4XX AF chain): ${secretTitleCompact} (160/160 Fragments) — with all 160 Fragments and Paradox Scope ON, enter Academia 500 AF with no Gate Seal needed and beat the Final Boss to unlock Anomalous.`,
+    `Independent 160/160 Finale (not part of the 4XX AF chain): ${secretTitleCompact} — with all 160 Fragments and Paradox Scope ON, enter open Academia 500 AF and win the final battles. Reopen it first if you used Final Battle to close it.`,
     'Standalone Paradox Endings (close own gates): #1 Bresha 005, #2 Oerba 200 (Scope ON), #3 Sunleth 300, and #4 Augusta 200 (Scope ON).',
   ].join(' ');
 
@@ -273,7 +273,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 All 160 Fragments + Paradox Scope ON.
               </text>
               <text x="180" y="704" textAnchor="middle" className="fill-slate-700 dark:fill-emerald-100" fontSize="12" fontFamily="var(--font-sans)">
-                Enter Academia 500 AF (no Gate Seal)
+                Reopen 500 AF if sealed; enter it open.
               </text>
               <text x="180" y="725" textAnchor="middle" className="fill-amber-900 dark:fill-amber-200" fontSize="12" fontWeight="700" fontFamily="var(--font-sans)">
                 &amp; beat Final Boss → unlocks Anomalous
@@ -453,7 +453,7 @@ export function ParadoxScopeFlowSvg({ spoilerSafe }: ParadoxScopeFlowSvgProps) {
                 fontSize="11"
                 fontFamily="var(--font-sans)"
               >
-                With all 160 Fragments + Paradox Scope ON, enter Academia 500 AF (no Gate Seal needed) &amp; beat the Final Boss → unlocks Anomalous.
+                With 160 Fragments + Paradox Scope ON, enter open Academia 500 AF (reopen if sealed) &amp; win the final battles.
               </text>
               <text
                 x="480"

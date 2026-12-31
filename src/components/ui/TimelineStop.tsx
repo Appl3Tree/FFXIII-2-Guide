@@ -174,7 +174,9 @@ export const TimelineStop = memo(
           {recovery && <RecoveryBadge status={recovery} />}
           {!inPlaystyle && (
             <span className="crux-stamp opacity-80">
-              {id === 'ach-master-of-time' ? 'PS3 only' : `Optional in ${playstyle === 'story' ? 'Story' : 'Platinum'}`}
+              {id.startsWith('dlc-') || id.startsWith('bestiary-dlc-') ? 'Optional DLC'
+                : id === 'ach-master-of-time' ? 'PS3 only'
+                  : `Optional in ${playstyle === 'story' ? 'Story' : 'Platinum'}`}
             </span>
           )}
           {checked &&

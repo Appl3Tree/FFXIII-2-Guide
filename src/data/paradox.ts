@@ -68,8 +68,8 @@ export const PARADOX_ENDINGS: ParadoxEndingEntry[] = [
     fragmentName: 'Transcript: Fate and Freedom',
     gateToClose: 'Academia 4XX AF (or Episode 5 first visit)',
     paradoxScopeRequired: false,
-    triggerCondition: 'Turn Paradox Scope OFF to pass the Void Beyond boss without triggering #6, enter Hollow Seclusion, speak on the pier (do NOT skip cutscenes), and answer YES ("I accept this world").',
-    combatOrChoiceTip: 'No boss fight! Immediately puts you back before the pier choice so you can chain straight into #8.',
+    triggerCondition: 'On a replay, turn Paradox Scope OFF for the ordinary Void Beyond duel. Enter Hollow Seclusion, speak on the pier without skipping the scene, and choose Yes (PS Triangle / Xbox Y). Scope is not required on the first story visit either.',
+    combatOrChoiceTip: 'After the scene awards the transcript, re-enter Hollow Seclusion and choose No (PS Cross / Xbox A) to resume the story or continue toward #8.',
   },
   {
     id: 'paradox-08',
@@ -88,7 +88,7 @@ export const SECRET_ENDING = {
   titleSafe: 'Secret Post-Credits Ending (160/160 Fragments)',
   titleReal: 'Secret Ending: The Goddess is Dead',
   requirement:
-    'Collect ALL 160 Fragments (Defragmented), keep Paradox Scope ON, and defeat the final boss marathon in Academia 500 AF (do NOT need to close the gate — simply re-enter Academia 500 AF).',
+    'On clear data with all 160 Fragments, turn Paradox Scope ON and re-enter open Academia 500 AF for the final battles. Do not close the gate. If you previously closed it with the Final Battle Gate Seal, use Reopen Gate in the Historia Crux to restore the final checkpoint; otherwise the reset visit starts at the maze entrance and you must clear it again.',
   rewardNote:
     'Grants no Fragment of its own, but is strictly required alongside the 8 Paradox Endings to unlock the Anomalous trophy/achievement.',
 };
@@ -107,5 +107,5 @@ export const FRAGMENT_SKILLS: FragmentSkillEntry[] = [
   { id: 'skill-11', name: 'Mobile Mog', unlockRequirement: 'All 24 Oerba Fragments (200/300/400 AF + Oerba ??? AF Paradox)', effect: 'Reduces Mog’s recovery time after Moogle Throw.', mustHaveFor: 'Quality of life' },
   { id: 'skill-12', name: 'Chocobo Music', unlockRequirement: 'Complete Monster Bits (21) + Bounty Hunter’s Prize (8)', effect: 'Select custom BGM while riding Chocobos.', mustHaveFor: 'Optional bonus' },
   { id: 'skill-13', name: 'Field Killer', unlockRequirement: 'Complete Academic Reward (15) + Great Mog Wisdom (21)', effect: 'Instantly kills weaker enemies in the field (NOTE: grants NO spoils/CP/trophies and resets Battle Total).', mustHaveFor: 'Speed-running maps (keep OFF while farming!)' },
-  { id: 'skill-14', name: 'Clock Master', unlockRequirement: 'Collect all 160 Fragments', effect: 'Toggle 2× Fast-Forward or 0.5× Slow-Motion gameplay speed.', mustHaveFor: '100% reward / DLC Coliseum grinding' },
+  { id: 'skill-14', name: 'Clock Master', unlockRequirement: 'Collect all 160 Fragments, then speak to the Mystic', effect: 'Choose High speed, Default speed or Low speed in Fragment Skills. FMV cutscenes and some scripted elements are unaffected, but Chocobo Racing and Slot Machine timing change.', mustHaveFor: 'Optional faster farming or slower manual inputs' },
 ];

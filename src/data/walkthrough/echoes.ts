@@ -94,8 +94,8 @@ export const ROUTE_ECHOES: EraWalkthroughSection[] = [
         title: 'Read the Crystal Bonds board before moving',
         text: 'Walk up from the arrival gate, jump the break in the road and use Moogle Hunt where Mog reacts in front of the missing section. This first rift is a one-board introduction to Crystal Bonds.',
         tips: [
-          'Use the constellation preview to see which pairs actually connect. Hold the displayed link button (Cross/A on a pad) over one crystal and move to its linked partner when their colors match. Release, move to the next pair, and repeat for each line.',
-          'Prioritize obvious end crystals. If a shared crystal is the wrong color for the next link, watch for its color to cycle rather than forcing the connection; use the reset command if time runs low and you want a fresh attempt.',
+          'Read the outlined constellation before pressing anything. When the two nodes at the ends of a missing line match in color and shape, hold Confirm (PS Cross / Xbox A) over one to freeze the board. Walk the floor to its partner while holding the button; go around any gaps even if the constellation line is straight. Release after the link registers.',
+          'If the endpoints do not match, release and wait for the next cycle before grabbing a strand. Complete nearby links first, and connect remote pairs in the same trip when the pattern allows. Later Oerba and Yaschas rifts use a different puzzle, Hands of Time; the clock instructions are at those rifts.',
         ],
       },
       { kind: 'collect', id: 'frag-046', text: 'Solve that first Crystal Bonds rift in the road out of The Ashensand for Time’s Stardust (300 CP). The way into Village Proper fills in.' },

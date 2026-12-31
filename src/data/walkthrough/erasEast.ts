@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { HANDS_OF_TIME_SETUP } from './handsOfTime';
 
 export const ROUTE_ERAS_EAST: EraWalkthroughSection[] = [
   {
@@ -203,15 +204,7 @@ export const ROUTE_ERAS_EAST: EraWalkthroughSection[] = [
         kind: 'prose',
         text: 'The cube on the east turn off the central path north of Sarina holds Noel’s Blessed Blade. Open it there rather than looking for it beyond the crystal gate.',
       },
-      {
-        kind: 'setup',
-        title: 'Plan the Hands of Time rifts',
-        text: 'The clocks change between attempts. Once you pick a number, the two hands jump that many positions around the circle, one in each direction. Your next pick has to be an uncleared number under one of the hands.',
-        tips: [
-          'Count cleared positions when moving the hands. If an uncleared number cannot be reached from any other number, it has to be the first pick.',
-          'Trace the last few moves before committing. If both hands point to cleared spaces before the clock is empty, restart the stage and plan a different route.',
-        ],
-      },
+      HANDS_OF_TIME_SETUP,
       { kind: 'collect', id: 'frag-083', text: 'Walk past Sarina to the distortion blocking the blue gate at the southeast end of the pass. Clear all four Hands of Time stages for the Book of Valhalla. This rift is available before the Ruby quests and does not give a Wild Artefact.' },
       {
         kind: 'prose',
@@ -273,6 +266,7 @@ export const ROUTE_ERAS_EAST: EraWalkthroughSection[] = [
         text: 'Climb past the command tent to the upper ramp and accept Annaud’s request for evidence. Return to the old searchlight clearing and find the large crack with a pole sticking out. Use Moogle Hunt on the east side of the crack and open the treasure cube for the Terrorists’ Mark.',
       },
       { kind: 'collect', id: 'frag-076', text: 'Return to Annaud above the command tent and hand over the Terrorists’ Mark for Ortlinde’s Bloom.' },
+      HANDS_OF_TIME_SETUP,
       { kind: 'collect', id: 'frag-081', text: 'Go to the new distortion in the far southwest clearing of the Pass of Paddra. Clear its four Hands of Time stages for the Book of Avalon. If you also have the Book of Shambala from 100 AF, the last Ruby is ready.' },
       {
         kind: 'prose',

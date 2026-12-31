@@ -144,7 +144,7 @@ sequence('Void Beyond: empowered duel → transcript → Scope OFF → ordinary 
   find(voidReplay, report('bestiary-194')), find(voidReplay, collect('frag-158')), scopeOff,
   find(voidReplay, report('bestiary-189')), find(voidReplay, link(pier)), find(voidReplay, link(noelReplay)));
 cues('Stay on the active 4XX replay', notes(at(voidReplay, scopeOff)), /\b(?:do not reopen|keep (?:it|the gate) closed)\b/i, /\b4XX\b/i);
-cues('Dream pier branch', notes(rows(voidReplay).filter(link(pier))), /\bYes\b[^.]*\bNo\b/i);
+cues('Dream pier branch', notes(rows(voidReplay).filter(link(pier))), /\bYes\b[^.]*\bTriangle\s*\/\s*Xbox Y\b[^.]*\bNo\b[^.]*\bCross\s*\/\s*Xbox A\b/i);
 sequence('700 AF: Scope ON at arrival → empowered Noel duel → transcript', scopeOn, find(noelReplay, report('bestiary-195')), find(noelReplay, collect('frag-160')));
 cues('Heir to Chaos replay entry', notes(at(noelReplay, scopeOn)), /\bBeaten Path\b/i, /\b4XX\b/i, /\b(?:not use|without using|not via)\b[^.]*\bDetermination\b/i);
 const scopeEndings = PARADOX_ENDINGS.filter((entry) => entry.paradoxScopeRequired).map((entry) => entry.id);
@@ -156,8 +156,8 @@ const ending = 'era-academia-500-secret-ending';
 const endingChoice = find(ending, (beat) => beat.kind === 'decision' && /\bScope ON\b/i.test(beat.title));
 sequence('Secret Ending: prepare on clear data → final battles → post-credits scene → Anomalous', endingChoice,
   find(ending, link('era-academia-500-af-final-battles')), find(ending, collect('secret-ending')), find(ending, collect('ach-anomalous')));
-cues('Secret Ending is a clear-data rematch, not a reset', notes(at(ending, endingChoice)), /\b160\/160\b/i, /\bScope ON\b/i, /\bopen\b[^.]*\bAcademia 500 AF\b/i);
-cues('Secret Ending catalog', SECRET_ENDING.requirement, /\b160 Fragments\b/i, /\bScope ON\b/i, /\b(?:do not|don't|no need to)\b[^.]*\bclose\b/i);
+cues('Secret Ending is a clear-data rematch, not a reset', notes(at(ending, endingChoice)), /\b160\/160\b/i, /\bScope ON\b/i, /\bopen\b[^.]*\bAcademia 500 AF\b/i, /\bFinal Battle\b[^.]*\bReopen Gate\b/i);
+cues('Secret Ending catalog', SECRET_ENDING.requirement, /\b160 Fragments\b/i, /\bScope ON\b/i, /\b(?:do not|don't|no need to)\b[^.]*\bclose\b/i, /\bFinal Battle\b[^.]*\bReopen Gate\b/i);
 
 const award = (id) => ACHIEVEMENTS.find((entry) => entry.id === id);
 cues('Fair Fighter catalog difficulty', award('ach-fair-fighter')?.guideTip ?? '', /\bNormal\b/i);

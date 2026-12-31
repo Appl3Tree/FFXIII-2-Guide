@@ -77,8 +77,8 @@ export function ParadoxView({
           </h2>
           <p className="max-w-3xl text-sm text-[var(--text-secondary)]">
             Each Paradox Ending awards a Fragment. The separate post-credits scene requires all 160
-            Fragments and Paradox Scope ON. Use Time Reversal for the eight alternate endings,
-            and keep Academia 500 AF open for the post-credits replay.
+            Fragments and Paradox Scope ON. Keep Academia 500 AF open for the post-credits replay;
+            use Reopen Gate first if you closed it with Final Battle.
           </p>
         </div>
 

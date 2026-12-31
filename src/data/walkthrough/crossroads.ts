@@ -1,4 +1,5 @@
 import type { EraWalkthroughSection } from '../../types/guide';
+import { growthMaterialList, MONSTER_GROWTH_RECIPES } from '../crystariumAndShops';
 import { BOSS_QUICK_CARDS } from './bossQuickCards';
 
 export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
@@ -131,6 +132,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'prose', text: 'After Faeryl, go back to the Weather Control Device in Tipur’s building and set both levers Up for Cloudy (Windy). South of camp, follow the western edge of Grave Ridge, northwest of its blue gate, to the small stationary dust devil by the ravine. Use Moogle Hunt to reveal the gold Cactuar Waystone.' },
       { kind: 'sweep', title: 'Cloudy Grave Ridge on foot', text: 'Sweep the open ridge on the near side of the ravine before using the gold waystone. Vodianoi can appear with Samovira. Take one Debris fight here as well.', enemyIds: ['bestiary-043', 'bestiary-046', 'bestiary-165'] },
       { kind: 'sweep', title: 'Cloudy Stonestump trenches', text: 'For an optional detour before warping, go southwest from camp into Stonestump Wastelands. Check the open ground for Barbed Specter, Pulsework Gladiator, Testudo and Scutari. Look under the bridge in the southern trenches for Cloudburst; focus it before it can self-destruct. The Cloudy hunt later takes you back here with a stronger party.', enemyIds: ['bestiary-048', 'bestiary-154', 'bestiary-156', 'bestiary-157', 'bestiary-163'] },
+      { kind: 'prose', text: `If Cloudburst joins, it takes ${growthMaterialList(MONSTER_GROWTH_RECIPES.cloudburst)} to reach Lv. 40. Take the extra ATB segment; hold spare Mana Engines for this mechanical RAV. Its native Wind and Ice spells are useful even before a full infusion build.` },
       { kind: 'collect', id: 'frag-145', text: 'Examine the revealed gold Waystone in northwest Grave Ridge. The first warp gives Forest Crystal and drops you in Clearwater Marshes, across the ravine. You need neither a chocobo nor Anti-Grav Jump for this route.' },
       { kind: 'setup', title: 'Improved Moogle Throw: Nanochu', text: 'After enabling Mog’s Manifestation from the Mystic, return to Clearwater Marshes. From the gold Waystone crossing, look for the patch of land in the middle pools. Throw Mog onto the central island near its rocks or the tree jutting out over the ledge; adjust until he returns with Nanochu.', tips: ['Nanochu is a unique Synergist with Pack Mentality. Decide whether to raise it for buffs or infuse the passive into a compatible pack; that consumes the donor.'] },
       { kind: 'decision', title: 'Stay clear of harder marsh encounters', priority: 'route', text: 'Head straight for the far-west cliff rather than fighting through the pools. If you cannot safely reach it now, return through the Historia Crux and come back via the same Waystone later; Anti-Grav Jump is another later crossing option. Do not try to jump down to the artefact shelf.' },
@@ -199,7 +201,7 @@ export const ROUTE_CROSSROADS: EraWalkthroughSection[] = [
       { kind: 'route-link', targetId: 'era-serendipity-casino', targetEpisodeId: 'ep-postgame', label: 'Later: the slots, racing and discounted casino prizes' },
       { kind: 'setup', title: 'Optional Commando upgrade before Academia', text: 'With Mog’s Manifestation on, you can recruit an early damage dealer by returning to the Steppe. This is a crystal find, not a boss or another Fragment Skill.', tips: [
         'From Nomad Camp walk south past the red Crimson Crystal Waystone into Plains of Eternity. Throw Mog into the small patch of red flowers south of the statue; repeat if he brings back a different item. Chichu is the unique COM crystal here.',
-        'Spend your spare Power Slivers on Chichu if you want to use it now. An existing leveled COM is fine. Save a Wild Artefact for the mandatory Augusta Tower 300 AF detour and one for the Yaschas Massif 100 AF core route, if not already opened.',
+        `Early Chichu takes Power Slivers; the full Lv. 70 recipe is ${growthMaterialList(MONSTER_GROWTH_RECIPES.chichu)}. Choose +ATB at each expansion. Do not sacrifice the crystal for a racing passive; an existing trained COM is fine until you can afford this build. Reserve Wild Artefacts for Augusta Tower 300 AF and, if needed, the Yaschas Massif 100 AF core route.`,
       ] },
       { kind: 'route-link', cutoff: { title: 'Leave Serendipity for Episode 4', recovery: 'revisit' }, targetId: 'era-academia-400', targetEpisodeId: 'ep-04', label: 'Episode 4: enter Academia 400 AF' },
     ],

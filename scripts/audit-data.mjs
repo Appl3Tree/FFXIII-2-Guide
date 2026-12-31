@@ -15,11 +15,11 @@ async function loadModule(entryPath) {
   }
 }
 
-const [episodes, fragments, paradox, bestiary, roster, achievements, dlc, rewards, progress, labels, timeline, loader, route, crux] =
+const [episodes, fragments, paradox, bestiary, roster, achievements, dlc, rewards, progress, labels, timeline, loader, route, crux, crystarium] =
   await Promise.all([
     'data/episodes', 'data/fragments', 'data/paradox', 'data/bestiary', 'data/bestiaryRoster',
     'data/achievements', 'data/dlcAndPlatforms', 'data/rewardChecks', 'data/progressIds', 'lib/labels',
-    'data/walkthrough/index', 'data/walkthrough/loader', 'lib/timelineRoute', 'data/cruxConnections',
+    'data/walkthrough/index', 'data/walkthrough/loader', 'lib/timelineRoute', 'data/cruxConnections', 'data/crystariumAndShops',
   ].map((entry) => loadModule(path.join(process.cwd(), 'src', `${entry}.ts`))));
 
 const errors = [];
@@ -168,6 +168,16 @@ for (const entry of dlc.DLC_INVENTORY) {
 }
 checkIds('All DLC beat reports', ids(dlcRows), [...placedDlcReports]);
 
+const materialCounts = Object.entries(crystarium.MONSTER_GROWTH_RECIPES);
+checkIds('Monster recipes', ['chichu', 'cloudburst', 'silver', 'golden'], materialCounts.map(([key]) => key));
+for (const [key, recipe] of materialCounts) {
+  const families = recipe.materials.map(([, family]) => family);
+  check(recipe.materials.length && new Set(families).size === families.length && recipe.materials.every(([count]) => Number.isInteger(count) && count > 0),
+    `${key}: expected non-empty material grades with positive counts`);
+}
+check(crystarium.MONSTER_INFUSION_DONORS.length > 0 && crystarium.MONSTER_INFUSION_DONORS.every(({ recipient, donor, payoff }) => recipient && donor && payoff),
+  'Every infusion donor row needs a recipient, leveling instructions and an expected preview');
+
 const { TIMELINE_SECTIONS: sections } = timeline;
 const { sectionById, firstTrackPlacement, latestBeforeGate } = route.indexTimelineSections(sections);
 const nodeIds = new Set(ids(crux.CRUX_NODES));
@@ -189,6 +199,7 @@ const routeCounts = new Map();
 const requiredOnce = new Set([...progress.ALL_FRAGMENT_IDS, ...progress.ALL_WILD_IDS, ...progress.ALL_STEP_IDS]);
 const baseReportIds = new Set(ids(baseRows));
 const validCollectIds = new Set([...requiredOnce, ...endingIds, ...ids(paradox.FRAGMENT_SKILLS), ...ids(achievements.ACHIEVEMENTS), ...rewardIds]);
+const dlcRouteEntries = new Map(dlc.DLC_INVENTORY.filter((entry) => playableDlc.has(entry.id)).map((entry) => [`era-${entry.id}`, entry]));
 check(sectionById.size === sections.length, 'Duplicate canonical section IDs');
 let lastEpisode = -1;
 for (const section of sections) {
@@ -201,6 +212,12 @@ for (const section of sections) {
   orderByEpisode.set(section.episodeId, section.order);
   if (!latestByEpisode.has(section.episodeId)) latestByEpisode.set(section.episodeId, new Map());
   const latest = latestByEpisode.get(section.episodeId);
+  const dlcEntry = dlcRouteEntries.get(section.id);
+  const optionalReports = dlcEntry && new Set((dlcReportsByEntry[dlcEntry.id] ?? []).map(dlcReportId));
+  if (dlcEntry) {
+    check(section.optional && section.episodeId === 'ep-postgame' && dlcEntry.tags.includes('dlc'), `${section.id}: DLC belongs in optional Cleanup`);
+    checkIds(`${section.id} optional DLC route`, [dlcEntry.id, ...optionalReports], section.narrative.flatMap(route.trackedAt));
+  }
   for (const [i, beat] of section.narrative.entries()) {
     const anchor = route.routeBeatId(section.id, i);
     if (beat.kind === 'route-link') check(sectionById.get(beat.targetId)?.episodeId === beat.targetEpisodeId, `${anchor}: unresolved route link ${beat.targetEpisodeId}:${beat.targetId}`);
@@ -220,11 +237,11 @@ for (const section of sections) {
     }
     const tracked = route.trackedAt(beat);
     if (beat.kind === 'collect') {
-      check(validCollectIds.has(beat.id), `${anchor}: invalid base-route collect ID ${beat.id}`);
+      check(dlcEntry ? beat.id === dlcEntry.id : validCollectIds.has(beat.id), `${anchor}: invalid route collect ID ${beat.id}`);
       if (episodeByStep.has(beat.id)) check(episodeByStep.get(beat.id) === section.episodeId, `${anchor}: ${beat.id} belongs in ${episodeByStep.get(beat.id)}`);
       check(tracked.length === 1 && tracked[0] === beat.id, `${anchor}: collect marker must track ${beat.id}`);
     } else if ((beat.kind === 'fight' || beat.kind === 'sweep') && beat.enemyIds?.length) {
-      for (const id of beat.enemyIds) check(baseReportIds.has(id), `${anchor}: not a base Enemy Report ID: ${id}`);
+      for (const id of beat.enemyIds) check((optionalReports ?? baseReportIds).has(id), `${anchor}: invalid Enemy Report ID for this route: ${id}`);
       checkIds(`${anchor} rendered trackers`, beat.enemyIds, tracked);
     } else {
       check(!tracked.length, `${anchor}: unexpected ${beat.kind} tracker`);
@@ -238,8 +255,8 @@ for (const section of sections) {
     }
   }
 }
-checkIds('Canonical route coverage', [...validCollectIds, ...baseReportIds], [...routeCounts.keys()]);
-for (const id of requiredOnce) check(routeCounts.get(id) === 1, `${id}: expected exactly one canonical placement, got ${routeCounts.get(id) ?? 0}`);
+checkIds('Canonical route coverage', [...validCollectIds, ...baseReportIds, ...dlcClearIds, ...placedDlcReports], [...routeCounts.keys()]);
+for (const id of [...requiredOnce, ...dlcClearIds, ...placedDlcReports]) check(routeCounts.get(id) === 1, `${id}: expected exactly one canonical placement, got ${routeCounts.get(id) ?? 0}`);
 
 const loadedByEpisode = await Promise.allSettled(episodeIds.map((id) => loader.loadEpisodeSections(id)));
 for (const [i, result] of loadedByEpisode.entries()) {

@@ -15,7 +15,10 @@ import {
   CRYSTARIUM_LARGE_NODE_RULES,
   CRYSTARIUM_REASSURANCE_NOTE,
   getLargeNodeBonus,
+  growthMaterialList,
   MOG_ABILITY_MILESTONES,
+  MONSTER_GROWTH_RECIPES,
+  MONSTER_INFUSION_DONORS,
   type CrystariumRole,
 } from '../../data/crystariumAndShops';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -595,6 +598,44 @@ export function CrystariumPackView({
               <li key={rule}>{rule}</li>
             ))}
           </ul>
+
+          <details className="border-y border-[#ebe6f4] dark:border-violet-300/12">
+            <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold text-violet-900 dark:text-violet-200">
+              Level-up material recipes and yellow-lock donors
+            </summary>
+            <div className="space-y-4 overflow-x-auto pb-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              <table className="w-full min-w-[34rem] text-left">
+                <caption className="pb-2 text-left font-semibold">Materials from Lv. 1 to the target level</caption>
+                <thead className="border-b border-[#ebe6f4] dark:border-violet-300/12">
+                  <tr><th scope="col" className="p-2">Monster</th><th scope="col" className="p-2">Shopping list</th><th scope="col" className="p-2">Growth choices</th></tr>
+                </thead>
+                <tbody className="divide-y divide-[#ebe6f4] dark:divide-violet-300/12">
+                  {Object.values(MONSTER_GROWTH_RECIPES).map((recipe) => (
+                    <tr key={recipe.name}>
+                      <th scope="row" className="p-2 align-top">{redactSpoilers(recipe.name, spoilerSafe)} · Lv. {recipe.level}</th>
+                      <td className="p-2 align-top">{growthMaterialList(recipe)}</td>
+                      <td className="p-2 align-top">{redactSpoilers(recipe.development, spoilerSafe)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table className="w-full min-w-[34rem] text-left">
+                <caption className="pb-2 text-left font-semibold">Target passives and donors</caption>
+                <thead className="border-b border-[#ebe6f4] dark:border-violet-300/12">
+                  <tr><th scope="col" className="p-2">Recipient</th><th scope="col" className="p-2">Donor and level</th><th scope="col" className="p-2">Check in the infusion preview</th></tr>
+                </thead>
+                <tbody className="divide-y divide-[#ebe6f4] dark:divide-violet-300/12">
+                  {MONSTER_INFUSION_DONORS.map(({ recipient, donor, payoff }) => (
+                    <tr key={recipient}>
+                      <th scope="row" className="p-2 align-top">{redactSpoilers(recipient, spoilerSafe)}</th>
+                      <td className="p-2 align-top">{redactSpoilers(donor, spoilerSafe)}</td>
+                      <td className="p-2 align-top">{redactSpoilers(payoff, spoilerSafe)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
 
           <div role="group" aria-label="Filter monster builds by role" className="flex flex-wrap gap-1.5 pt-1">
             {MONSTER_ROLE_FILTERS.map((role) => {

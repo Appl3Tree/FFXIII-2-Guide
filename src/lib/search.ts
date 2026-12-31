@@ -156,7 +156,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         kind: 'monster',
         title: `${displayName}${safeVariant ? ` (${safeVariant})` : ''} — ${b.isDlc ? 'DLC' : `Bestiary #${String(b.baseSlot).padStart(3, '0')}`}`,
         subtitle: `${b.category} / ${b.subcategory} · HP ${b.hp} · ${b.tamedRole} · ${locs}`,
-        ...routeTarget(b.id, b.isDlc ? 'dlc' : 'bestiary'),
+        ...(b.isDlc ? { targetView: 'dlc', targetAnchorId: b.id } : routeTarget(b.id, 'bestiary')),
         keywords: `bestiary enemy report monster professor ${displayName} ${spoilerSafe ? '' : b.name} ${safeVariant} ${b.category} ${b.subcategory} ${b.tamedRole} ${locs} ${clean(b.commonDrop)} ${clean(b.rareDrop)} ${b.isDlc ? 'dlc coliseum' : 'base 212'}`.toLowerCase(),
       }),
     );

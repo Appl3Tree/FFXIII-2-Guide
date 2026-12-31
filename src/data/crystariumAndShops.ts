@@ -67,6 +67,73 @@ export interface MogAbilityMilestone {
   whatItEnables: string;
 }
 
+type MaterialFocus = 'Potent' | 'Power' | 'Mana' | 'Vitality';
+
+interface MonsterGrowthRecipe {
+  name: string;
+  level: number;
+  focus: MaterialFocus;
+  materials: readonly (readonly [quantity: number, family: string])[];
+  development: string;
+}
+
+const CHOCOBO_GROWTH_MATERIALS = [[31, 'Orbs'], [46, 'Essences'], [23, 'Crystals']] as const;
+
+export const MONSTER_GROWTH_RECIPES = {
+  chichu: {
+    name: 'Chichu (COM)', level: 70, focus: 'Power',
+    materials: [[24, 'Slivers'], [32, 'Orbs'], [63, 'Essences'], [52, 'Crystals']],
+    development: 'Choose +1 ATB at each of the three expansions. Power favors melee; same-grade Potent materials trade some Strength for HP and Magic.',
+  },
+  cloudburst: {
+    name: 'Cloudburst (RAV)', level: 40, focus: 'Mana',
+    materials: [[66, 'Engines'], [37, 'Boosters']],
+    development: 'Take +1 ATB at the expansion. Use mechanical materials, not Orbs or Essences. Potent spreads the stats; Vitality trades damage for HP.',
+  },
+  silver: {
+    name: 'Silver Chocobo (SEN)', level: 45, focus: 'Potent',
+    materials: CHOCOBO_GROWTH_MATERIALS,
+    development: 'Potent for racing or a racing/battle hybrid. Use the same counts of Vitality for a pure tank or Mana for Kweh Kweh; for battle, take both SEN Bonus Boosts.',
+  },
+  golden: {
+    name: 'Golden Chocobo (COM)', level: 45, focus: 'Potent',
+    materials: CHOCOBO_GROWTH_MATERIALS,
+    development: 'Potent for racing or a hybrid. Use the same counts of Power and choose both extra ATB segments for a dedicated battle COM.',
+  },
+} satisfies Record<string, MonsterGrowthRecipe>;
+
+export function growthMaterialList({ materials, focus }: MonsterGrowthRecipe): string {
+  return materials.map(([quantity, family]) => `${quantity} ${focus} ${family}`).join(', ');
+}
+
+export const MONSTER_INFUSION_DONORS = [
+  {
+    recipient: 'Chichu (COM)',
+    donor: 'Mud Frog Lv. 19 as a filter: feed it Tonberry Lv. 24 → Green Chocobo Lv. 48 → Mewmao Lv. 23 → Frag Leech Lv. 30 → Forked Cat Lv. 54.',
+    payoff: 'Preview the Frog with Strength +35%, HP +30%, both +36% resistances and Role Resonance, but without Magic +35%. Feed it to Lv. 70 Chichu: its native Strength +25% upgrades to yellow-locked Strength +35%; yellow-locked HP +30% carries over. Keep Attack: ATB Charge II and Feral Speed II.',
+  },
+  {
+    recipient: 'Cloudburst (RAV)',
+    donor: 'Tonberry Lv. 22 for Magic +35%; Fencer Lv. 19 for Quick Stagger and Siphon Boost II.',
+    payoff: 'At Lv. 40, Tonberry upgrades the native Magic bonus to a yellow-locked +35%. Stop Tonberry at 22 so Strength +35% does not compete for a slot. Critical: Faith and Auto-Enfrost already use two red-locked slots.',
+  },
+  {
+    recipient: 'Silver Chocobo (SEN)',
+    donor: 'Caterchipillar Lv. 33, from the rainy Clearwater Marshes.',
+    payoff: 'First copy teaches Resist Elements +30%; a second copy of that passive locks it. For a hybrid racer check that Ally KO: Power Surge survives for Blue Streak before confirming.',
+  },
+  {
+    recipient: 'Lightning (Coliseum RAV, DLC)',
+    donor: 'Pink Lily Lv. 30 (Oerba 300 AF) for Chain Bonus Boost II.',
+    payoff: 'The first copy teaches Chain Bonus Boost II; a second equal copy yellow-locks it. Attack: ATB Charge II is already red-locked. This is the Operation XIII-2 crystal, not the Requiem COM.',
+  },
+  {
+    recipient: 'Yakshini / Purple Chocobo (SYN)',
+    donor: 'Amanojaku Lv. 1 / 2 / 20 for Enfire / Enfrost / Enthunder; Gancanagh Lv. 1 for Feral Speed II.',
+    payoff: 'Amanojaku teaches active role spells to another SYN, not passives, so there is no lock or passive-slot cost for the En-spells. If using Feral Links for buffs, a second copy of Feral Speed II yellow-locks it; stop once the padlock turns yellow.',
+  },
+] as const;
+
 export const CRYSTARIUM_REASSURANCE_NOTE =
   'Large-node optimization is a strong long-term stat boost, never a missable lockout: imperfect large-node picks will never block 100% completion, all achievements, or any base-game superboss. Always unlock useful early abilities like Cure, Esuna, Poison, and Protect whenever a fight calls for them.';
 
@@ -393,7 +460,7 @@ export const CHOCOLINA_SHOP_MILESTONES: ChocolinaShopMilestone[] = [
       {
         item: 'Chaos Crystal, Priceless Gift & Setzer’s Dice (7,500 / 7,350 / 7,500 discounted)',
         verdict: 'Buy',
-        detail: 'Required for 160/160 Fragments—fund all four prizes cleanly via Silver Chocobo racing once Bargain Hunter cuts prices by 25%.',
+        detail: 'Required for 160/160 Fragments. Buying Chaos Crystal awards its fragment immediately. Give the crystal to Hope in Academia 4XX AF and pick one weapon at the front desk; the other then appears here for 1,000 coins (750 discounted).',
       },
     ],
     skipList: [

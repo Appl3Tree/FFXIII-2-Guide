@@ -12,6 +12,7 @@ const east = () => import('./erasEast').then((module) => module.ROUTE_ERAS_EAST)
 const west = () => import('./erasWest').then((module) => module.ROUTE_ERAS_WEST);
 const cleanup = () => import('./cleanup').then((module) => module.ROUTE_CLEANUP);
 const replays = () => import('./replays').then((module) => module.ROUTE_REPLAYS);
+const dlc = () => import('./dlc').then((module) => module.ROUTE_DLC);
 
 const GROUPS = {
   'ep-01': [opening],
@@ -21,7 +22,7 @@ const GROUPS = {
   'ep-04': [academy],
   'ep-05': [beyond],
   'ep-06': [finale],
-  'ep-postgame': [east, west, cleanup, replays],
+  'ep-postgame': [east, west, cleanup, replays, dlc],
 } satisfies Record<TimelineEpisodeId, (() => Promise<EraWalkthroughSection[]>)[]>;
 
 const pending = new Map<TimelineEpisodeId, Promise<EraWalkthroughSection[]>>();
