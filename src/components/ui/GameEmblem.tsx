@@ -495,11 +495,11 @@ export const GameEmblem = memo(function GameEmblem({ className = '' }: GameEmble
             />
 
             <div className="mx-auto mt-1.5 flex w-[min(94%,660px)] flex-wrap items-center justify-center gap-x-4 gap-y-0.5 px-0.5 sm:mt-2 sm:justify-between">
-              <span className="crux-title-caption font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--text-primary)] sm:text-[10.5px] sm:tracking-[0.22em]">
+              <span className="crux-title-caption font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-primary)] sm:tracking-[0.18em]">
                 Time &amp; Memory, Frozen in Crystal
               </span>
-              <span className="crux-title-caption hidden font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[var(--text-primary)] dark:text-cyan-200 sm:inline">
-                100% Historia Crux Chronicle
+              <span className="crux-title-caption hidden font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)] sm:inline">
+                100% Historia Crux Guide
               </span>
             </div>
           </div>

@@ -238,7 +238,7 @@ function CombatMatrixDetails({
                     {element}
                   </span>
                   <span
-                    className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[10px] font-bold ${affinityBadgeClass(rawVal)}`}
+                    className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[11px] font-bold ${affinityBadgeClass(rawVal)}`}
                   >
                     {rawVal === 'Absorbed' ? 'Absorbs' : rawVal}
                   </span>
@@ -262,7 +262,7 @@ function CombatMatrixDetails({
           {/* Separated Status Immunities & Vulnerabilities */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
-              <p className="font-era text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <p className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Status Immunities
               </p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
@@ -270,7 +270,7 @@ function CombatMatrixDetails({
               </p>
             </div>
             <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/12 dark:bg-[#0e0b1f]">
-              <p className="font-era text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <p className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 Status Vulnerabilities
               </p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
@@ -353,7 +353,7 @@ const BestiaryRow = memo(function BestiaryRow({
             )}
           </span>
           {safeVariant && (
-            <span className="rounded-[2px] border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-semibold text-amber-900 dark:text-amber-200">
+            <span className="rounded-[2px] border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-era text-[11px] font-semibold text-amber-900 dark:text-amber-200">
               {safeVariant}
             </span>
           )}
@@ -362,7 +362,7 @@ const BestiaryRow = memo(function BestiaryRow({
           </span>
         </div>
 
-        {/* Inline Combat Telemetry */}
+        {/* Inline Combat Stats */}
         <div className="flex flex-wrap gap-x-3 gap-y-0.5 font-era text-[11px] tabular-nums text-slate-700 dark:text-slate-300">
           <span>
             <strong>HP:</strong> {entry.hp}
@@ -454,11 +454,11 @@ const ExtraEncounterRow = memo(function ExtraEncounterRow({
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-[2px] border border-sky-600/40 bg-sky-500/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200">
+        <span className="rounded-[2px] border border-sky-600/40 bg-sky-500/10 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200">
           Lookup Only
         </span>
         {entry.isDlc && (
-          <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+          <span className="rounded-[2px] border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
             DLC
           </span>
         )}
@@ -474,7 +474,7 @@ const ExtraEncounterRow = memo(function ExtraEncounterRow({
         </span>
       </div>
 
-      {/* Inline Combat Telemetry */}
+      {/* Inline Combat Stats */}
       <div className="flex flex-wrap gap-x-3 gap-y-0.5 font-era text-[11px] tabular-nums text-slate-700 dark:text-slate-300">
         <span>
           <strong>HP:</strong> {entry.hp}
@@ -789,7 +789,7 @@ export function BestiaryView({
   return (
     <div className="space-y-6">
       {/* Primary Full Bestiary Encyclopedia & Trackable Enemy Reports */}
-      <section className="crux-frame overflow-hidden">
+      <section className="crux-panel overflow-hidden">
         <div className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1 space-y-1.5">
@@ -837,7 +837,7 @@ export function BestiaryView({
             {BESTIARY_BREAKDOWN.map((b) => (
               <span
                 key={b.category}
-                className="crux-stamp text-[10px]"
+                className="crux-stamp text-[11px]"
               >
                 {b.category}: {b.count}
               </span>
@@ -1194,11 +1194,11 @@ export function BestiaryView({
                       />
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
+                      <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/12 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
                         {m.role}
                       </span>
                       {m.isDlc && (
-                        <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+                        <span className="rounded-[2px] border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
                           Optional DLC
                         </span>
                       )}

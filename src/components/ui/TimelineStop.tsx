@@ -85,7 +85,7 @@ const TEXT_LINK =
 const DECISIONS = {
   missable: {
     label: 'One-time choice',
-    calloutClass: 'callout-paradox',
+    calloutClass: 'callout-missable',
     stampClass: 'crux-stamp crux-stamp-rose',
   },
   replay: {
@@ -173,7 +173,7 @@ export const TimelineStop = memo(
           </span>
           {recovery && <RecoveryBadge status={recovery} />}
           {!inPlaystyle && (
-            <span className="crux-stamp text-[10px] opacity-80">
+            <span className="crux-stamp opacity-80">
               {id === 'ach-master-of-time' ? 'PS3 only' : `Optional in ${playstyle === 'story' ? 'Story' : 'Platinum'}`}
             </span>
           )}
@@ -189,7 +189,7 @@ export const TimelineStop = memo(
                 Completed · Undo
               </button>
             ) : (
-              <span className="crux-stamp crux-stamp-emerald text-[10px]">
+              <span className="crux-stamp crux-stamp-emerald">
                 Done
               </span>
             ))}
@@ -200,10 +200,10 @@ export const TimelineStop = memo(
         <div
           key={id}
           id={anchorId}
-          className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-crux-subtle)] px-2.5 py-1.5 ${
+          className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-subtle)] px-2.5 py-1.5 ${
             checked
               ? 'bg-emerald-500/[0.07] dark:bg-emerald-400/[0.07]'
-              : 'bg-[var(--bg-surface-tint)] dark:bg-[#0b091c]'
+              : 'bg-[var(--bg-surface-tint)]'
           }`}
         >
           {(!checked || !hideCompleted) && (
@@ -265,7 +265,7 @@ export const TimelineStop = memo(
           return (
             <section className="callout-crystal space-y-2 px-4 py-3.5 text-sm">
               <p>
-                <span className="crux-stamp crux-stamp-cyan text-[10px]">Party setup</span>
+                <span className="crux-stamp crux-stamp-cyan">Party setup</span>
               </p>
               <h4 className="font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-lg">
                 {clean(beat.title)}
@@ -288,7 +288,7 @@ export const TimelineStop = memo(
           return (
             <section className="crux-boss-plate space-y-2.5 p-4 pt-5 text-sm">
               <p>
-                <span className="crux-stamp crux-stamp-gold text-[10px]">
+                <span className="crux-stamp crux-stamp-gold">
                   <LibraReticleIcon size={12} /> Boss &amp; Encounter
                 </span>
               </p>
@@ -303,14 +303,14 @@ export const TimelineStop = memo(
               <p className="text-[var(--text-primary)]">{clean(beat.text)}</p>
               <Lines lines={beat.tactics} clean={clean} />
               {beat.enemyIds?.length ? (
-                <div className="space-y-1.5 border-t border-[var(--border-crux-subtle)] pt-3">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-violet-800 dark:text-cyan-300">
+                <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-violet-800 dark:text-sky-300">
                     Record only enemies you defeated, including any summons
                   </p>
                   {beat.enemyIds.map((id) => track(id, beatId))}
                 </div>
               ) : section.id === 'era-valhalla-prologue' ? (
-                <div className="border-t border-[var(--border-crux-subtle)] pt-2">
+                <div className="border-t border-[var(--border-subtle)] pt-2">
                   <WalkthroughDossier
                     id="extra-chaos-bahamut-1"
                     anchorId={`${beatId}-extra-chaos-bahamut-1`}
@@ -326,13 +326,13 @@ export const TimelineStop = memo(
           return (
             <details className="crux-panel px-3.5">
               <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold text-[var(--text-primary)]">
-                <ListChecks size={16} className="mr-1.5 inline text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+                <ListChecks size={16} className="mr-1.5 inline text-violet-700 dark:text-sky-400" aria-hidden="true" />
                 {clean(beat.title)}{' '}
                 <span className="ml-1 whitespace-nowrap font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
                   [{beat.enemyIds.filter(isChecked).length}/{beat.enemyIds.length}]
                 </span>
               </summary>
-              <div className="space-y-2 border-t border-[var(--border-crux-subtle)] pb-3.5 pt-3 text-sm">
+              <div className="space-y-2 border-t border-[var(--border-subtle)] pb-3.5 pt-3 text-sm">
                 <p className="text-[var(--text-secondary)]">{clean(beat.text)}</p>
                 {beat.enemyIds.map((id) => track(id, beatId))}
               </div>
@@ -358,7 +358,7 @@ export const TimelineStop = memo(
           return (
             <section className={`space-y-2 px-4 py-3.5 text-sm ${tone.calloutClass}`}>
               <p className="flex flex-wrap items-center gap-1.5">
-                <span className={`${tone.stampClass} text-[10px]`}>
+                <span className={tone.stampClass}>
                   <CircleAlert size={12} aria-hidden="true" /> {tone.label}
                 </span>
                 {decisionRecovery && <RecoveryBadge status={decisionRecovery} />}
@@ -482,14 +482,14 @@ export const TimelineStop = memo(
                 [{routePickupsDone}/{sectionPickups.length}]
               </span>
               {playstyle === '100%' && (
-                <span className="crux-stamp crux-stamp-gold ml-2 text-[10px]">
+                <span className="crux-stamp crux-stamp-gold ml-2">
                   True 100% Gate
                 </span>
               )}
             </summary>
-            <div className="space-y-1.5 border-t border-[var(--border-crux-subtle)] pb-3.5 pt-3">
+            <div className="space-y-1.5 border-t border-[var(--border-subtle)] pb-3.5 pt-3">
               <p className="text-xs text-[var(--text-secondary)]">
-                Field pickups are saved on this device. Only check items you picked up in-game.
+                Field pickups save automatically in this browser. Only check items you picked up in-game.
               </p>
               {sectionPickups.map((pickup) => {
                 const done = isPickupChecked(pickup.id);
@@ -503,10 +503,10 @@ export const TimelineStop = memo(
                   <div
                     key={pickup.id}
                     id={pickup.anchorId}
-                    className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-crux-subtle)] px-2.5 py-1.5 ${
+                    className={`crux-anchor flex items-start gap-2 rounded-[2px] border border-[var(--border-subtle)] px-2.5 py-1.5 ${
                       done
                         ? 'bg-emerald-500/[0.07] dark:bg-emerald-400/[0.07]'
-                        : 'bg-[var(--bg-surface-tint)] dark:bg-[#0b091c]'
+                        : 'bg-[var(--bg-surface-tint)]'
                     }`}
                   >
                     {(!done || !hideCompleted) && (
@@ -528,7 +528,7 @@ export const TimelineStop = memo(
                       >
                         <span>{clean(pickup.label)}</span>
                         {lockedNote && (
-                          <span className="crux-stamp text-[10px] no-underline">
+                          <span className="crux-stamp no-underline">
                             {lockedNote}
                           </span>
                         )}
@@ -561,7 +561,7 @@ export const TimelineStop = memo(
         data-current={active || undefined}
         className="crux-anchor crux-route-node crux-timeline-card relative min-w-0 p-4 sm:p-5"
       >
-        <header className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-[var(--border-crux-subtle)] pb-3">
+        <header className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-[var(--border-subtle)] pb-3">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className={`crux-stamp ${section.optional ? 'crux-stamp-cyan' : 'crux-stamp-magenta'}`}>
@@ -573,7 +573,7 @@ export const TimelineStop = memo(
                 {clean(section.era)}
               </span>
               {section.optional && (
-                <span className="crux-stamp text-[10px]">Detour</span>
+                <span className="crux-stamp">Detour</span>
               )}
             </div>
             <h3 className="font-display text-lg font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)] sm:text-xl">
@@ -591,8 +591,8 @@ export const TimelineStop = memo(
             onClick={() => onSave(section.id, saved)}
             className={`inline-flex min-h-9 items-center gap-1.5 rounded-[2px] border px-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] ${
               saved
-                ? 'border-amber-600/60 bg-amber-500/14 text-amber-950 dark:border-amber-400/55 dark:text-amber-200'
-                : 'border-[var(--border-crux)] bg-[var(--bg-surface-tint)] text-[var(--text-secondary)] hover:border-fuchsia-600 hover:text-[var(--text-primary)] dark:hover:border-cyan-400'
+                ? 'border-amber-600/50 bg-amber-500/12 text-amber-950 dark:border-amber-400/50 dark:text-amber-200'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface-tint)] text-[var(--text-secondary)] hover:border-violet-600 hover:text-[var(--text-primary)] dark:hover:border-violet-400'
             }`}
           >
             <Bookmark size={13} aria-hidden="true" />

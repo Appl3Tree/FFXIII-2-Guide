@@ -82,7 +82,7 @@ const FragmentRow = memo(function FragmentRow({
               />
             </h3>
           </div>
-          <p className="crux-stamp crux-stamp-cyan text-[10px]">
+          <p className="crux-stamp crux-stamp-cyan text-[11px]">
             {fragment.displayCat} · {fragment.displayEra}
           </p>
         </div>
@@ -224,7 +224,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
 
   return (
     <div className="space-y-6">
-      <section ref={topSectionRef} className="crux-frame crux-anchor space-y-4 p-5 sm:p-6">
+      <section ref={topSectionRef} className="crux-panel crux-anchor space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Fragment Ledger</p>
@@ -239,7 +239,7 @@ export function FragmentsView({ jumpRequest, onJumpHandled }: FragmentsViewProps
             </p>
           </div>
           <div className="rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-4 py-2.5 text-right">
-            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               Defragmented
             </span>
             <p className="mt-0.5 font-mono text-2xl font-medium tabular-nums leading-none text-fuchsia-800 dark:text-cyan-300">

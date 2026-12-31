@@ -61,7 +61,7 @@ export function AchievementsView({
 
   return (
     <div className="space-y-6">
-      <section className="crux-frame space-y-4 p-5 sm:p-6">
+      <section className="crux-panel space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Completion Milestones</p>
@@ -175,7 +175,7 @@ export function AchievementsView({
                     >
                       {ach.name}
                     </h3>
-                    <span className="crux-stamp crux-stamp-gold text-[10px]">
+                    <span className="crux-stamp crux-stamp-gold">
                       <SerendipityStarIcon className="h-3 w-3" />
                       {selectedPlatform === 'xbox' || selectedPlatform === 'win-store'
                         ? ach.xboxGamerscore

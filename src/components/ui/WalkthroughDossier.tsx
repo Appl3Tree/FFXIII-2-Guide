@@ -60,7 +60,7 @@ function playerEnemyNote(
 function toggleLabelFor(kind: DossierKind, platform: GuidePlatform): string {
   switch (kind) {
     case 'enemy':
-      return 'Enemy dossier';
+      return 'Enemy details';
     case 'fragment':
       return 'Fragment details';
     case 'wild':
@@ -130,7 +130,7 @@ function AffinityMatrix({
                 {element}
               </span>
               <span
-                className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[10px] font-bold ${affinityBadgeClass(rawVal)}`}
+                className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[11px] font-bold ${affinityBadgeClass(rawVal)}`}
               >
                 {rawVal === 'Absorbed' ? 'Absorbs' : rawVal}
               </span>
@@ -150,7 +150,7 @@ function StatusGrid({
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/14 dark:bg-[#0e0b1f]">
-        <p className="font-era text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+        <p className="font-era text-[11px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300">
           Status Vulnerabilities
         </p>
         <p className="mt-0.5 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
@@ -158,7 +158,7 @@ function StatusGrid({
         </p>
       </div>
       <div className="rounded-[2px] border border-[#e3ddf0] bg-white px-2.5 py-2 dark:border-violet-300/14 dark:bg-[#0e0b1f]">
-        <p className="font-era text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+        <p className="font-era text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           Status Immunities
         </p>
         <p className="mt-0.5 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
@@ -195,7 +195,7 @@ function ExtraEncounterBlock({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="crux-stamp crux-stamp-cyan text-[10px]">
+          <span className="crux-stamp crux-stamp-cyan text-[11px]">
             {standalone ? 'Encounter Profile' : 'Related Target'}
           </span>
           <span className="text-sm font-bold text-[var(--text-primary)]">
@@ -288,7 +288,7 @@ function MonsterBuildBlock({
           <MonsterCrystalIcon size={13} />
           {nested ? 'Featured Paradigm Pack Build' : clean(build.name)}
         </p>
-        <span className="crux-stamp crux-stamp-gold text-[10px]">
+        <span className="crux-stamp crux-stamp-gold text-[11px]">
           {build.role}
           {build.isDlc ? ' · DLC' : ''}
         </span>
@@ -346,7 +346,7 @@ function ParadoxEndingBlock({
           />
         </p>
         <span
-          className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
+          className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
             entry.paradoxScopeRequired
               ? 'border-amber-500/45 bg-amber-500/12 text-amber-950 dark:border-amber-400/45 dark:text-amber-200'
               : 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/45 dark:text-sky-200'
@@ -442,9 +442,9 @@ function DossierBody({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[10px] font-bold tabular-nums uppercase ${
+                className={`rounded-[2px] border px-1.5 py-0.5 font-era text-[11px] font-bold tabular-nums uppercase ${
                   entry.isDlc
-                    ? 'border-fuchsia-500/40 bg-fuchsia-500/12 text-fuchsia-900 dark:text-fuchsia-300'
+                    ? 'border-violet-500/35 bg-violet-500/10 text-violet-900 dark:text-violet-200'
                     : 'border-violet-600/35 bg-violet-600/10 text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200'
                 }`}
               >
@@ -458,7 +458,7 @@ function DossierBody({
                 )}
               </span>
               {safeVariant && (
-                <span className="rounded-[2px] border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-era text-[10px] font-semibold text-amber-950 dark:border-amber-400/40 dark:text-amber-200">
+                <span className="rounded-[2px] border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-era text-[11px] font-semibold text-amber-950 dark:border-amber-400/40 dark:text-amber-200">
                   {safeVariant}
                 </span>
               )}
@@ -547,7 +547,7 @@ function DossierBody({
 
           {rareAlert && (
             <div className="callout-gold space-y-1 px-3 py-2 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
-              <p className="font-era text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+              <p className="font-era text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
                 Encounter &amp; Spawn Note · {clean(rareAlert.era)}
               </p>
               <p>{clean(rareAlert.tip)}</p>
@@ -583,14 +583,14 @@ function DossierBody({
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-1.5 py-0.5 font-era text-[10px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-1.5 py-0.5 font-era text-[11px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
                 <FragmentCrystalIcon size={11} /> #{padded}
               </span>
               <span className="text-sm font-bold text-slate-950 dark:text-violet-50">
                 <SpoilerText safe={displayName} real={entry.name} spoilerSafe={safe} />
               </span>
               {isPostgame && (
-                <span className="rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
+                <span className="rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-1.5 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
                   Postgame
                 </span>
               )}
@@ -645,7 +645,7 @@ function DossierBody({
               <FragmentCrystalIcon size={13} />
               <SpoilerText safe={entry.titleSafe} real={entry.titleReal} spoilerSafe={safe} />
             </p>
-            <span className="rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
+            <span className="rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
               160 Fragments · Scope: ON
             </span>
           </div>
@@ -669,7 +669,7 @@ function DossierBody({
               <MogClockDialIcon size={14} className="text-violet-700 dark:text-violet-300" />
               {clean(entry.name)}
             </p>
-            <span className="rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
+            <span className="rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:border-violet-400/40 dark:bg-violet-400/14 dark:text-violet-200">
               Best for: {clean(entry.mustHaveFor)}
             </span>
           </div>
@@ -693,14 +693,14 @@ function DossierBody({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-amber-500/45 bg-amber-500/12 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-amber-950 dark:border-amber-400/45 dark:text-amber-200">
                 <SerendipityStarIcon size={11} /> {badge}
               </span>
               <span className="text-sm font-bold text-slate-950 dark:text-violet-50">
                 {entry.name}
               </span>
               {isPs3Only && (
-                <span className="rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-1.5 py-0.5 font-era text-[10px] font-semibold text-violet-900 dark:text-violet-200">
+                <span className="rounded-[2px] border border-violet-600/35 bg-violet-600/10 px-1.5 py-0.5 font-era text-[11px] font-semibold text-violet-900 dark:text-violet-200">
                   PS3 only
                 </span>
               )}
@@ -739,7 +739,7 @@ function DossierBody({
               <EquipmentCrestIcon size={14} className="text-fuchsia-700 dark:text-fuchsia-300" />
               <SpoilerText safe={safeTitle} real={entry.title} spoilerSafe={safe} />
             </p>
-            <span className="font-era text-[10px] font-bold uppercase tracking-wider text-violet-900 dark:text-amber-300">
+            <span className="font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-amber-300">
               {entry.kind} · {entry.pcIncluded ? 'Included on PC' : 'Console-only DLC'}
             </span>
           </div>

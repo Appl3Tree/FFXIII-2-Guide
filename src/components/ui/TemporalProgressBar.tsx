@@ -56,9 +56,7 @@ export function TemporalProgressBar({
   return (
     <div
       {...ariaProps}
-      className={`crux-progress-track relative w-full overflow-hidden ${SIZE_CLASSES[size]} ${
-        clamped > 0 ? 'crux-progress-glow' : ''
-      } ${className}`}
+      className={`crux-progress-track relative w-full overflow-hidden ${SIZE_CLASSES[size]} ${className}`}
     >
       <svg
         viewBox="0 0 1000 16"

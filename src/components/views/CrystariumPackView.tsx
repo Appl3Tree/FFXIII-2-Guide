@@ -177,7 +177,7 @@ export function CrystariumPackView({
   return (
     <div className="space-y-6">
       {/* Header & Reassurance */}
-      <section className="crux-frame space-y-4 p-5 sm:p-6">
+      <section className="crux-panel space-y-4 p-5 sm:p-6">
         <div className="space-y-1.5">
           <p className="crux-eyebrow">Crystarium &amp; Paradigm Pack</p>
           <h2 className="font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
@@ -487,7 +487,7 @@ export function CrystariumPackView({
                       <li key={entry.item} className="py-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`rounded-[2px] px-1.5 py-0.5 font-era text-[10px] font-bold uppercase tracking-wide ${
+                            className={`rounded-[2px] px-1.5 py-0.5 font-era text-[11px] font-bold uppercase tracking-wide ${
                               entry.verdict === 'Buy'
                                 ? 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-300'
                                 : entry.verdict === 'Free Pickup'
@@ -631,7 +631,7 @@ export function CrystariumPackView({
                 </h4>
                 <div className="flex items-center gap-1.5">
                   {mon.isDlc && (
-                    <span className="rounded-[2px] border border-fuchsia-500/40 bg-fuchsia-500/12 px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider text-fuchsia-900 dark:text-fuchsia-300">
+                    <span className="rounded-[2px] border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider text-violet-900 dark:text-violet-200">
                       Optional DLC
                     </span>
                   )}

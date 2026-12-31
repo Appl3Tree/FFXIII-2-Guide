@@ -17,7 +17,7 @@ const FIELDS = [
 
 export function BossQuickCardPanel({ card, safe }: { card: BossQuickCard; safe: boolean }) {
   return (
-    <div className="crux-panel border-amber-700/40 px-3 py-2.5 dark:border-amber-400/40" aria-label="Boss Quick-Card">
+    <div className="crux-panel px-3 py-2.5" aria-label="Boss Quick-Card">
       <p className="crux-eyebrow mb-2 text-amber-900 dark:text-amber-300">Boss Quick-Card</p>
       <dl className="grid gap-1.5 sm:grid-cols-2">
         {FIELDS.map(([field, heading]) => (
@@ -45,11 +45,11 @@ export function InlineShopPanel({ shop, safe }: { shop: InlineShopUnlock; safe: 
         <span className="flex-1">{redactSpoilers(shop.heading ?? 'Chocolina: New Shop Stock & Recommended Buys', safe)}</span>
         <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <div className="space-y-2.5 border-t border-[var(--border-crux-subtle)] py-3">
+      <div className="space-y-2.5 border-t border-[var(--border-subtle)] py-3">
         <p className="crux-eyebrow">{redactSpoilers(milestone.era, safe)}</p>
         {shop.note && <p className="font-medium">{redactSpoilers(shop.note, safe)}</p>}
         <p>{redactSpoilers(milestone.summary, safe)}</p>
-        <ul className="divide-y divide-[var(--border-crux-subtle)]">
+        <ul className="divide-y divide-[var(--border-subtle)]">
           {milestone.buyList.map((item) => (
             <li key={item.item} className="py-2">
               <span className={`crux-stamp mr-2 ${item.verdict === 'Buy' ? 'crux-stamp-emerald' : 'crux-stamp-gold'}`}>{item.verdict}</span>
@@ -69,7 +69,7 @@ export function InlineShopPanel({ shop, safe }: { shop: InlineShopUnlock; safe: 
 
 export function RecoveryBadge({ status }: { status: RecoveryStatus }) {
   const { stampClass, label } = RECOVERY_BADGE_META[status];
-  return <span className={`crux-stamp ${stampClass} text-[10px]`}>{label}</span>;
+  return <span className={`crux-stamp ${stampClass}`}>{label}</span>;
 }
 
 export function PreCutoffGate({ gate, onPrerequisite }: {
@@ -88,7 +88,7 @@ export function PreCutoffGate({ gate, onPrerequisite }: {
         {safeToAdvance ? 'Safe to Advance' : `Not yet safe to advance · ${remaining.length} unchecked`}
       </p>
       {!safeToAdvance && (
-        <ul className="divide-y divide-[var(--border-crux-subtle)]">
+        <ul className="divide-y divide-[var(--border-subtle)]">
           {remaining.map((item) => (
             <li key={item.id} className="py-1.5">
               <div className="flex flex-wrap items-center gap-x-2">

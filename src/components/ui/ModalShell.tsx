@@ -105,9 +105,9 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className={`crux-frame relative flex max-h-[90vh] w-full flex-col overflow-hidden bg-[var(--bg-surface-strong)] shadow-2xl ${maxWidthClass}`}
+        className={`crux-panel relative flex max-h-[90vh] w-full flex-col overflow-hidden bg-[var(--bg-surface-strong)] shadow-2xl ${maxWidthClass}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-crux-subtle)] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-5 py-4">
           <div>
             <h2
               id={titleId}

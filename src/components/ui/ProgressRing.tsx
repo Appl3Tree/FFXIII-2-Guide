@@ -68,7 +68,7 @@ export function ProgressRing({
       <span
         aria-hidden="true"
         className={`absolute font-mono font-medium tabular-nums text-[var(--text-primary)] ${
-          size <= 42 ? 'text-[10px]' : 'text-xs'
+          size <= 42 ? 'text-[11px]' : 'text-xs'
         }`}
       >
         {displayPct}%

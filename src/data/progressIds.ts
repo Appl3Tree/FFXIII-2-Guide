@@ -2,7 +2,7 @@ import type { GuidePlatform, PlaystyleMode } from '../types/guide';
 import { REWARD_CHECKS, STEPPE_REWARD_ID } from './rewardChecks';
 import { ALL_ROUTE_PICKUP_IDS } from './routePickups';
 
-// Lightweight ID-only index for header progress telemetry & lean initial bundle splitting.
+// Lightweight ID-only index for header progress summary & lean initial bundle splitting.
 export const ALL_STEP_IDS: string[] = ["ep01-st-01","ep01-st-02","ep01-st-03","ep02-st-01","ep02-st-02","ep02-st-03","ep03a-st-01","ep03a-st-02","ep03a-st-03","ep03b-st-01","ep03b-st-02","ep03b-st-03","ep04-st-01","ep04-st-02","ep04-st-03","ep05-st-01","ep05-st-02","ep05-st-03","ep06-st-01","ep06-st-02","eppg-st-01","eppg-st-02","eppg-st-03","eppg-st-04"];
 export const ALL_WILD_IDS: string[] = ["wild-01","wild-02","wild-03","wild-04","wild-05","wild-06","wild-07","wild-08","wild-09","wild-10"];
 export const ALL_FRAGMENT_IDS: string[] = ["frag-001","frag-002","frag-003","frag-004","frag-005","frag-006","frag-007","frag-008","frag-009","frag-010","frag-011","frag-012","frag-013","frag-014","frag-015","frag-016","frag-017","frag-018","frag-019","frag-020","frag-021","frag-022","frag-023","frag-024","frag-025","frag-026","frag-027","frag-028","frag-029","frag-030","frag-031","frag-032","frag-033","frag-034","frag-035","frag-036","frag-037","frag-038","frag-039","frag-040","frag-041","frag-042","frag-043","frag-044","frag-045","frag-046","frag-047","frag-048","frag-049","frag-050","frag-051","frag-052","frag-053","frag-054","frag-055","frag-056","frag-057","frag-058","frag-059","frag-060","frag-061","frag-062","frag-063","frag-064","frag-065","frag-066","frag-067","frag-068","frag-069","frag-070","frag-071","frag-072","frag-073","frag-074","frag-075","frag-076","frag-077","frag-078","frag-079","frag-080","frag-081","frag-082","frag-083","frag-084","frag-085","frag-086","frag-087","frag-088","frag-089","frag-090","frag-091","frag-092","frag-093","frag-094","frag-095","frag-096","frag-097","frag-098","frag-099","frag-100","frag-101","frag-102","frag-103","frag-104","frag-105","frag-106","frag-107","frag-108","frag-109","frag-110","frag-111","frag-112","frag-113","frag-114","frag-115","frag-116","frag-117","frag-118","frag-119","frag-120","frag-121","frag-122","frag-123","frag-124","frag-125","frag-126","frag-127","frag-128","frag-129","frag-130","frag-131","frag-132","frag-133","frag-134","frag-135","frag-136","frag-137","frag-138","frag-139","frag-140","frag-141","frag-142","frag-143","frag-144","frag-145","frag-146","frag-147","frag-148","frag-149","frag-150","frag-151","frag-152","frag-153","frag-154","frag-155","frag-156","frag-157","frag-158","frag-159","frag-160"];
@@ -40,7 +40,7 @@ export const PLAYSTYLE_META: Readonly<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story / Casual',
     description:
-      'Main storyline milestones (20) + key Wild Artefacts (6) + Tipur’s lone permanent cosmetic choice. Permanent missables and Points of No Return stay visible.',
+      'Main storyline milestones (20) + key Wild Artefacts (6) + Tipur’s lone permanent cosmetic choice. Permanent missables and one-time cutoffs stay visible.',
   },
   platinum: {
     label: 'Platinum / Trophies',

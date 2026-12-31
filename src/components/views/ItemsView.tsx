@@ -202,7 +202,7 @@ function AvailabilityBadge({ availability }: { availability: ItemAvailability })
   const badge = config[availability];
   return (
     <span
-      className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${badge.className}`}
+      className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${badge.className}`}
     >
       {badge.label}
     </span>
@@ -340,9 +340,9 @@ const WeaponRow = memo(function WeaponRow({
             {cleanName}
           </h3>
           <span
-            className={`rounded-[2px] border px-2 py-0.5 font-era text-[10px] font-bold uppercase tracking-wider ${
+            className={`rounded-[2px] border px-2 py-0.5 font-era text-[11px] font-bold uppercase tracking-wider ${
               isSerah
-                ? 'border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-900 dark:border-fuchsia-400/40 dark:bg-fuchsia-500/15 dark:text-fuchsia-200'
+                ? 'border-violet-500/30 bg-violet-500/10 text-violet-900 dark:border-violet-400/35 dark:bg-violet-500/14 dark:text-violet-200'
                 : 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/40 dark:bg-sky-500/15 dark:text-sky-200'
             }`}
           >
@@ -429,7 +429,7 @@ const AccessoryRow = memo(function AccessoryRow({
           <h3 className="font-display text-lg font-bold leading-snug text-slate-950 dark:text-violet-50">
             {cleanName}
           </h3>
-          <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/10 px-2 py-0.5 font-era text-[10px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-500/15 dark:text-violet-200">
+          <span className="rounded-[2px] border border-violet-500/35 bg-violet-500/10 px-2 py-0.5 font-era text-[11px] font-bold tabular-nums text-violet-900 dark:border-violet-400/40 dark:bg-violet-500/15 dark:text-violet-200">
             Capacity {entry.equipCost}
           </span>
           <AvailabilityBadge availability={entry.availability} />
@@ -504,7 +504,7 @@ const CatalogItemRow = memo(function CatalogItemRow({
           <h3 className="font-display text-[15px] font-bold leading-snug tracking-[0.02em] text-[var(--text-primary)]">
             {cleanName}
           </h3>
-          <span className="crux-stamp text-[10px]">
+          <span className="crux-stamp text-[11px]">
             {entry.type}
           </span>
           <AvailabilityBadge availability={entry.availability} />
@@ -665,7 +665,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
 
   return (
     <div className="space-y-6">
-      <section className="crux-frame space-y-4 p-5 sm:p-6">
+      <section className="crux-panel space-y-4 p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
             <p className="crux-eyebrow">Items &amp; Gear Encyclopedia</p>
@@ -680,7 +680,7 @@ export function ItemsView({ jumpRequest, onJumpHandled, onJumpToEnemy }: ItemsVi
             </p>
           </div>
           <div className="rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-tint)] px-4 py-2.5 text-right">
-            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">
               {activeTabInfo.label}
             </span>
             <p className="mt-0.5 font-mono text-2xl font-medium tabular-nums leading-none text-fuchsia-800 dark:text-cyan-300">

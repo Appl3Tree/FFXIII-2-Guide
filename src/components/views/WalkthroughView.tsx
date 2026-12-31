@@ -50,7 +50,6 @@ import {
   type TimelinePosition,
 } from '../../lib/timelineRoute';
 import type { EraWalkthroughSection, TimelineEpisodeId } from '../../types/guide';
-import { EraHorizonBanner } from '../svg/EraHorizonBanner';
 import { RecoveryBadge } from '../ui/CompanionRoutePanels';
 import { PlaystyleSelect } from '../ui/PlaystyleSelect';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -66,7 +65,7 @@ const CruxGraph = lazy(() =>
 const LABELS = () => import('../../lib/labels');
 
 const ACTION =
-  'inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-[var(--bg-surface-tint)] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:border-cyan-400 dark:hover:bg-[#1b153e]';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-[var(--text-primary)] hover:border-violet-600 hover:bg-[var(--bg-surface-tint)] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:border-violet-400';
 const OPTION_CLASS = 'bg-white text-slate-900 dark:bg-[#130f26] dark:text-slate-100';
 const EPISODES = STORY_EPISODES;
 
@@ -115,8 +114,8 @@ function EpisodeRail({
             onClick={() => onSelect(episode.id)}
             className={`min-h-10 shrink-0 rounded-[2px] border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.06em] focus-visible:outline-offset-[-2px] ${
               active
-                ? 'border-fuchsia-700 bg-fuchsia-600/14 text-fuchsia-950 dark:border-cyan-400 dark:bg-cyan-400/16 dark:text-cyan-200'
-                : 'border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-violet-600 hover:text-[var(--text-primary)] dark:hover:border-cyan-400/60'
+                ? 'border-violet-700 bg-violet-600/12 text-violet-950 dark:border-sky-400 dark:bg-sky-400/16 dark:text-sky-200'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-violet-600 hover:text-[var(--text-primary)] dark:hover:border-violet-400'
             }`}
           >
             {episode.episodeCode}
@@ -181,9 +180,9 @@ const RouteLedger = memo(function RouteLedger({
             </span>
             {total > 0 ? (
               <span
-                className={`shrink-0 font-mono text-[10.5px] font-medium tabular-nums ${
+                className={`shrink-0 font-mono text-[11px] font-medium tabular-nums ${
                   isCurrent
-                    ? 'text-fuchsia-800 dark:text-cyan-300'
+                    ? 'text-violet-800 dark:text-sky-300'
                     : 'text-[var(--text-muted)]'
                 }`}
               >
@@ -584,14 +583,10 @@ export function WalkthroughView({
 
   return (
     <div className="crux-timeline space-y-5 [&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+4rem)] xl:[&_.crux-anchor]:scroll-mt-[calc(var(--crux-header-height,4rem)+1rem)]">
-      <div className="hidden xl:block">
-        <EpisodeRail current={activeEpisodeId} onSelect={selectEpisode} />
-      </div>
-
       {/* Compact Episode & Stop Dock (< 1280px so 1024-1279px laptops keep a generous reading column) */}
       <div
         ref={dockContainer}
-        className="crux-route-dock sticky top-[var(--crux-header-height,4rem)] z-20 flex min-h-12 items-center gap-2 border-b border-[var(--border-crux-subtle)] bg-[var(--bg-canvas)] py-1.5 xl:hidden"
+        className="crux-route-dock sticky top-[var(--crux-header-height,4rem)] z-20 flex min-h-12 items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-1.5 xl:hidden"
         onBlur={(event) => {
           if (dockOpen && !event.currentTarget.contains(event.relatedTarget)) setDockOpen(false);
         }}
@@ -664,39 +659,24 @@ export function WalkthroughView({
         <div className="min-w-0 space-y-6">
           <header
             ref={heading}
-            className="crux-anchor crux-frame overflow-hidden"
+            className="crux-anchor crux-panel overflow-hidden"
           >
-            <EraHorizonBanner
-              episodeId={activeEpisodeId}
-              compact
-              className="!rounded-none !border-x-0 !border-t-0"
-            />
-
             <div className="space-y-4 p-4 sm:p-6">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="crux-eyebrow">Active Timeline</p>
-                <span className="crux-stamp crux-stamp-magenta">{episode.episodeCode}</span>
-              </div>
-              <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.02em] text-[var(--text-primary)] sm:text-3xl">
-                {spoilerSafe ? episode.safeTitle : episode.realTitle}
-              </h2>
-              <p className="font-mono text-xs text-[var(--text-secondary)]">
-                {redactSpoilers(episode.erasVisited, spoilerSafe)}
-              </p>
-            </div>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="crux-eyebrow">Timeline Walkthrough</p>
+                    <span className="crux-stamp crux-stamp-magenta">{episode.episodeCode}</span>
+                  </div>
+                  <h2 className="font-display text-2xl font-bold leading-tight tracking-[0.02em] text-[var(--text-primary)] sm:text-3xl">
+                    {spoilerSafe ? episode.safeTitle : episode.realTitle}
+                  </h2>
+                  <p className="font-mono text-xs text-[var(--text-secondary)]">
+                    {redactSpoilers(episode.erasVisited, spoilerSafe)}
+                  </p>
+                </div>
 
-            <div className="space-y-2 border-t border-[var(--border-crux-subtle)] pt-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[var(--text-secondary)]">
-                  <strong className="font-mono tabular-nums text-[var(--text-primary)]">
-                    {completed}/{total}
-                  </strong>{' '}
-                  {PLAYSTYLE_META[playstyle].shortLabel} route checks
-                  {total > 0 && ` (${Math.floor((completed / total) * 100)}%)`}
-                </p>
-
-                <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 font-medium text-[var(--text-primary)]">
+                <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-[var(--text-primary)]">
                   <input
                     type="checkbox"
                     className="size-4 accent-violet-700"
@@ -708,25 +688,31 @@ export function WalkthroughView({
                   Hide completed
                 </label>
               </div>
-              <TemporalProgressBar
-                percent={total ? (completed / total) * 100 : 0}
-                label={`${episode.episodeCode} ${PLAYSTYLE_META[playstyle].shortLabel} completion`}
-                size="sm"
-              />
-            </div>
 
-            {/* Companion Mode: Playstyle Selector + Focus Mode + Keep Screen Awake */}
-            <div className="space-y-3 border-t border-[var(--border-crux-subtle)] pt-3">
-              <PlaystyleSelect playstyle={playstyle} />
+              <div className="space-y-1.5 text-sm">
+                <p className="text-[var(--text-secondary)]">
+                  <strong className="font-mono tabular-nums text-[var(--text-primary)]">
+                    {completed}/{total}
+                  </strong>{' '}
+                  {PLAYSTYLE_META[playstyle].shortLabel} route checks
+                  {total > 0 && ` (${Math.floor((completed / total) * 100)}%)`}
+                </p>
+                <TemporalProgressBar
+                  percent={total ? (completed / total) * 100 : 0}
+                  label={`${episode.episodeCode} ${PLAYSTYLE_META[playstyle].shortLabel} completion`}
+                  size="sm"
+                />
+              </div>
 
-              <div className="flex flex-wrap gap-2">
+              {/* Quick Reading Actions */}
+              <div className="flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-3">
                 <button
                   type="button"
                   aria-pressed={focusMode}
                   onClick={toggleFocusMode}
                   className={`${ACTION} ${
                     focusMode
-                      ? '!border-fuchsia-700 !bg-fuchsia-600/16 !text-fuchsia-950 dark:!border-cyan-400 dark:!bg-cyan-400/18 dark:!text-cyan-100'
+                      ? '!border-violet-700 !bg-violet-600/12 !text-violet-950 dark:!border-sky-400 dark:!bg-sky-400/16 dark:!text-sky-100'
                       : ''
                   }`}
                 >
@@ -740,13 +726,13 @@ export function WalkthroughView({
                   disabled={!wakeLock.supported}
                   title={
                     wakeLock.supported
-                      ? 'Prevent phone or tablet screen from sleeping while playing'
-                      : 'Screen Wake Lock is not supported in this browser'
+                      ? 'Keep phone or tablet screen awake while playing'
+                      : 'Keeping the screen awake is not supported in this browser'
                   }
                   onClick={() => wakeLock.setEnabled((prev) => !prev)}
                   className={`${ACTION} disabled:cursor-not-allowed disabled:opacity-60 ${
                     wakeLock.status === 'active'
-                      ? '!border-emerald-700 !bg-emerald-500/16 !text-emerald-950 dark:!border-emerald-400 dark:!text-emerald-200'
+                      ? '!border-emerald-700 !bg-emerald-500/12 !text-emerald-950 dark:!border-emerald-400 dark:!text-emerald-200'
                       : ''
                   }`}
                 >
@@ -767,10 +753,11 @@ export function WalkthroughView({
                       navigate(bookmark.episodeId, bookmark.anchorId);
                     }}
                   >
-                    <Bookmark size={15} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                    <Bookmark size={15} className="text-amber-700 dark:text-amber-400" aria-hidden="true" />
                     Resume bookmark
                   </button>
                 )}
+
                 <button
                   type="button"
                   className={ACTION}
@@ -778,8 +765,9 @@ export function WalkthroughView({
                   aria-controls="crux-schematic"
                   onClick={() => setGraphOpen((open) => !open)}
                 >
-                  <HistoriaCruxGateIcon size={15} /> Gate schematic
+                  <HistoriaCruxGateIcon size={15} /> Gate map
                 </button>
+
                 {activeEpisodeId === 'ep-03b' && (
                   <button type="button" className={ACTION} onClick={showChoice}>
                     {isChecked(STEPPE_REWARD_ID)
@@ -791,113 +779,144 @@ export function WalkthroughView({
 
               {(!wakeLock.supported || wakeLock.enabled) && (
                 <p role="status" className="text-xs text-[var(--text-secondary)]">
-                  {!wakeLock.supported ? 'Screen wake lock is unavailable in this browser.'
-                    : wakeLock.status === 'active' ? 'The screen will stay awake while this tab is visible.'
-                    : wakeLock.status === 'error' ? 'Wake lock was declined. Turn it off and on to retry.'
-                    : 'Waiting for a screen wake lock.'}
+                  {!wakeLock.supported
+                    ? 'Keeping the screen awake is not available in this browser.'
+                    : wakeLock.status === 'active'
+                      ? 'Your screen will stay awake while this tab is open.'
+                      : wakeLock.status === 'error'
+                        ? 'Could not keep the screen awake. Turn this toggle off and on to try again.'
+                        : 'Keeping your screen awake…'}
                 </p>
               )}
 
-              <section aria-label="Next Missable Cutoff" className={`space-y-2 px-3.5 py-2.5 text-xs ${noteCutoff || tipurPending ? 'callout-gold' : 'callout-crystal'}`}>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div aria-live="polite" className="min-w-0 space-y-1">
-                    <p className="crux-eyebrow flex items-center gap-1.5">
-                      {noteCutoff || tipurPending ? <AlertTriangle size={14} aria-hidden="true" /> : <CheckCircle2 size={14} aria-hidden="true" />}
-                      Next Missable Cutoff
-                    </p>
-                    <p className="font-semibold">{nextTitle}{noteCutoff && ` · ${noteCutoff.detail}`}</p>
-                    {(noteCutoff || tipurPending) && <RecoveryBadge status={noteCutoff?.recovery ?? 'permanent'} />}
-                  </div>
-                  {(noteCutoff || tipurPending) && (
-                    <button type="button" className={ACTION} onClick={() => {
-                      if (noteCutoff) navigate(noteCutoff.target.episodeId, noteCutoff.target.anchorId);
-                      else showChoice();
-                    }}>
-                      Jump to cutoff <ChevronRight size={14} aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
-                {tipurPending && noteCutoff && noteCutoff.recovery !== 'permanent' && (
-                  <button type="button" className="crux-inline-btn min-h-11 font-semibold text-rose-800 underline dark:text-rose-300" onClick={showChoice}>
-                    Permanent choice still unconfirmed: Tipur (Episode 3B)
-                  </button>
+              <div id="crux-schematic" hidden={!graphOpen}>
+                {graphOpen && (
+                  <ViewBoundary onDismiss={() => setGraphOpen(false)}>
+                    <Suspense fallback={<p role="status">Opening the gate map…</p>}>
+                      <CruxGraph onSelectStop={graphDestination} spoilerSafe={spoilerSafe} />
+                    </Suspense>
+                  </ViewBoundary>
                 )}
-              </section>
-            </div>
-
-            <div id="crux-schematic" hidden={!graphOpen}>
-              {graphOpen && (
-                <ViewBoundary onDismiss={() => setGraphOpen(false)}>
-                  <Suspense fallback={<p role="status">Opening the gate schematic…</p>}>
-                    <CruxGraph onSelectStop={graphDestination} spoilerSafe={spoilerSafe} />
-                  </Suspense>
-                </ViewBoundary>
-              )}
-            </div>
-
-            {graphMessage && (
-              <p role="status" className="callout-gold px-3 py-2 text-sm">
-                {graphMessage}
-              </p>
-            )}
-
-            <details className="border-t border-[#ebe6f4] pt-2 text-sm dark:border-violet-300/12">
-              <summary className="min-h-11 w-fit cursor-pointer py-2.5 font-semibold text-violet-900 dark:text-violet-200">
-                Filters and episode notes
-                {scope === 'story'
-                  ? ' · main route only'
-                  : scope === 'detours'
-                    ? ' · detours only'
-                    : ''}
-              </summary>
-              <div className="space-y-3.5 pb-1 pt-2">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-                  <div className="inline-flex min-h-11 items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                    <label htmlFor="walkthrough-scope-select">Show stops</label>
-                    <span className="relative inline-block">
-                      <select
-                        id="walkthrough-scope-select"
-                        value={scope}
-                        onChange={(event) =>
-                          setScope(
-                            event.target.value === 'story'
-                              ? 'story'
-                              : event.target.value === 'detours'
-                                ? 'detours'
-                                : 'all',
-                          )
-                        }
-                        className="min-h-10 appearance-none rounded-[3px] border border-[#7c7295] bg-white py-1.5 pl-3 pr-8 text-base font-medium text-slate-900 focus:border-violet-600 dark:border-violet-300/55 dark:bg-[#130f26] dark:text-slate-100 dark:focus:border-violet-400 sm:text-sm"
-                      >
-                        <option value="all" className={OPTION_CLASS}>
-                          All
-                        </option>
-                        <option value="story" className={OPTION_CLASS}>
-                          Main route
-                        </option>
-                        <option value="detours" className={OPTION_CLASS}>
-                          Optional detours
-                        </option>
-                      </select>
-                      <ChevronDown
-                        className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-violet-300"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </div>
-
-                <ScratchpadBox
-                  key={`${generation}:${activeEpisodeId}`}
-                  noteKey={activeEpisodeId}
-                  title={`${episode.episodeCode} notes`}
-                  value={state.notes[activeEpisodeId] ?? ''}
-                  onChange={writeNote}
-                />
               </div>
-            </details>
+
+              {graphMessage && (
+                <p role="status" className="callout-gold px-3 py-2 text-sm">
+                  {graphMessage}
+                </p>
+              )}
+
+              <details className="border-t border-[var(--border-subtle)] pt-2 text-sm">
+                <summary className="min-h-11 w-fit cursor-pointer py-2.5 font-semibold text-violet-900 dark:text-violet-200">
+                  Playstyle, filters &amp; episode notes · {PLAYSTYLE_META[playstyle].shortLabel}
+                  {scope === 'story'
+                    ? ' · main route only'
+                    : scope === 'detours'
+                      ? ' · detours only'
+                      : ''}
+                </summary>
+                <div className="space-y-4 pb-1 pt-2">
+                  <PlaystyleSelect playstyle={playstyle} />
+
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                    <div className="inline-flex min-h-11 items-center gap-2 font-medium text-[var(--text-primary)]">
+                      <label htmlFor="walkthrough-scope-select">Show stops</label>
+                      <span className="relative inline-block">
+                        <select
+                          id="walkthrough-scope-select"
+                          value={scope}
+                          onChange={(event) =>
+                            setScope(
+                              event.target.value === 'story'
+                                ? 'story'
+                                : event.target.value === 'detours'
+                                  ? 'detours'
+                                  : 'all',
+                            )
+                          }
+                          className="min-h-10 appearance-none rounded-[3px] border border-[var(--border-crux)] bg-[var(--bg-surface)] py-1.5 pl-3 pr-8 text-base font-medium text-[var(--text-primary)] focus:border-violet-600 dark:focus:border-violet-400 sm:text-sm"
+                        >
+                          <option value="all" className={OPTION_CLASS}>
+                            All
+                          </option>
+                          <option value="story" className={OPTION_CLASS}>
+                            Main route
+                          </option>
+                          <option value="detours" className={OPTION_CLASS}>
+                            Optional detours
+                          </option>
+                        </select>
+                        <ChevronDown
+                          className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </div>
+
+                  <ScratchpadBox
+                    key={`${generation}:${activeEpisodeId}`}
+                    noteKey={activeEpisodeId}
+                    title={`${episode.episodeCode} notes`}
+                    value={state.notes[activeEpisodeId] ?? ''}
+                    onChange={writeNote}
+                  />
+                </div>
+              </details>
             </div>
           </header>
+
+          {/* Active Cutoff Callout (Surface 3 Moment Card ONLY when an active permanent cutoff is pending) */}
+          <section
+            aria-label="Next Missable Cutoff"
+            className={`space-y-2 px-4 py-3 text-xs ${
+              (noteCutoff?.recovery ?? (tipurPending ? 'permanent' : undefined)) === 'permanent'
+                ? 'crux-cutoff-card'
+                : noteCutoff
+                  ? 'callout-gold'
+                  : 'crux-panel'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div aria-live="polite" className="min-w-0 space-y-1">
+                <p className="crux-eyebrow flex items-center gap-1.5">
+                  {noteCutoff || tipurPending ? (
+                    <AlertTriangle size={14} aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 size={14} aria-hidden="true" />
+                  )}
+                  Next Missable Cutoff
+                </p>
+                <p className="font-semibold text-[var(--text-primary)]">
+                  {nextTitle}
+                  {noteCutoff && ` · ${noteCutoff.detail}`}
+                </p>
+                {(noteCutoff || tipurPending) && (
+                  <RecoveryBadge status={noteCutoff?.recovery ?? 'permanent'} />
+                )}
+              </div>
+              {(noteCutoff || tipurPending) && (
+                <button
+                  type="button"
+                  className={ACTION}
+                  onClick={() => {
+                    if (noteCutoff) navigate(noteCutoff.target.episodeId, noteCutoff.target.anchorId);
+                    else showChoice();
+                  }}
+                >
+                  Jump to cutoff <ChevronRight size={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            {tipurPending && noteCutoff && noteCutoff.recovery !== 'permanent' && (
+              <button
+                type="button"
+                className="crux-inline-btn min-h-11 font-semibold text-rose-800 underline dark:text-rose-300"
+                onClick={showChoice}
+              >
+                Permanent choice still unconfirmed: Tipur (Episode 3B)
+              </button>
+            )}
+          </section>
 
           {route && index && cutoffGates && visibleStops ? (
             <div
@@ -905,7 +924,7 @@ export function WalkthroughView({
               className={
                 focusMode
                   ? 'space-y-4'
-                  : 'ml-2.5 space-y-5 border-l-2 border-violet-600/45 pl-4 dark:border-cyan-400/35 sm:pl-6'
+                  : 'ml-2.5 space-y-5 border-l-2 border-[var(--border-subtle)] pl-4 sm:pl-6'
               }
             >
               {visibleStops.length === 0 && (
@@ -966,7 +985,7 @@ export function WalkthroughView({
                   )}
                   <button
                     type="button"
-                    className="crux-chamfer-cta inline-flex min-h-11 flex-1 items-center justify-center border border-fuchsia-900/50 bg-gradient-to-r from-fuchsia-800 via-violet-800 to-sky-800 px-4 py-2 text-center font-display text-xs font-bold text-white shadow-sm hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none dark:border-cyan-300/60 dark:from-fuchsia-400 dark:via-violet-300 dark:to-cyan-300 dark:text-[#070614]"
+                    className="crux-chamfer-cta inline-flex min-h-11 flex-1 items-center justify-center border border-violet-900 bg-violet-700 px-4 py-2 text-center font-display text-xs font-bold text-white shadow-sm hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none dark:border-sky-300 dark:bg-sky-400 dark:text-[#070614] dark:hover:bg-sky-300"
                     disabled={needsIndividualChecks || (!hasFollowingStop && !focusedMilestones?.length)}
                     aria-describedby={needsIndividualChecks ? 'focus-checks-note' : undefined}
                     onClick={() => advanceFocusStop(true)}

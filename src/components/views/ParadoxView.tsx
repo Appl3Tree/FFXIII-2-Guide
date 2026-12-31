@@ -68,8 +68,8 @@ export function ParadoxView({
       </details>
 
       {/* 8 Paradox Endings + Secret Ending */}
-      <section className="crux-frame overflow-hidden">
-        <div className="space-y-1.5 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
+      <section className="crux-panel overflow-hidden">
+        <div className="space-y-1.5 border-b border-[var(--border-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Alternate Timelines</p>
           <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
             <ParadoxHourglassIcon className="h-5 w-5 text-fuchsia-700 dark:text-fuchsia-400" />
@@ -126,7 +126,7 @@ export function ParadoxView({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <RecoveryBadge status="gate-seal" />
                       <span
-                        className={`crux-stamp text-[10px] ${
+                        className={`crux-stamp ${
                           p.paradoxScopeRequired ? 'crux-stamp-magenta' : 'crux-stamp-cyan'
                         }`}
                       >
@@ -191,7 +191,7 @@ export function ParadoxView({
 
       {/* All 14 Fragment Skills */}
       <section className="crux-panel overflow-hidden">
-        <div className="space-y-1 border-b border-[var(--border-crux-subtle)] p-5 sm:p-6">
+        <div className="space-y-1 border-b border-[var(--border-subtle)] p-5 sm:p-6">
           <p className="crux-eyebrow">Serendipity Mystic</p>
           <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
             <MogClockDialIcon className="h-5 w-5 text-violet-700 dark:text-cyan-400" />
@@ -227,7 +227,7 @@ export function ParadoxView({
                     >
                       {sk.name}
                     </span>
-                    <span className="crux-stamp crux-stamp-gold text-[10px]">
+                    <span className="crux-stamp crux-stamp-gold">
                       {sk.mustHaveFor}
                     </span>
                   </div>

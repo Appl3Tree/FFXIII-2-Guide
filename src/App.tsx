@@ -7,7 +7,7 @@ import {
   Menu,
   Search,
 } from 'lucide-react';
-import { EquipmentCrestIcon, SerendipityStarIcon, TemporalDiamondCursor } from './components/ui/GameIcons';
+import { EquipmentCrestIcon, SerendipityStarIcon } from './components/ui/GameIcons';
 import { HistoriaCruxSpine } from './components/ui/HistoriaCruxSpine';
 import { ViewBoundary } from './components/ui/ViewBoundary';
 import type { BestiaryJump } from './components/views/BestiaryView';
@@ -118,9 +118,9 @@ function ScrollToTopButton() {
         window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       }}
       aria-label="Scroll back to top"
-      className="fixed bottom-5 right-5 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface-strong)] px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-lg transition-colors hover:border-fuchsia-600 hover:bg-violet-50 dark:hover:border-cyan-400 dark:hover:bg-[#1c1642]"
+      className="fixed bottom-5 right-5 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface-strong)] px-3.5 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-primary)] shadow-md transition-colors hover:border-violet-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-violet-400"
     >
-      <ArrowUp className="h-3.5 w-3.5 text-violet-700 dark:text-cyan-400" aria-hidden="true" />
+      <ArrowUp className="h-3.5 w-3.5 text-violet-700 dark:text-violet-300" aria-hidden="true" />
       Top
     </button>
   );
@@ -454,8 +454,8 @@ export function App() {
     : syncStatus === 'conflict' || syncStatus === 'loading-cloud'
       ? 'border-amber-600/60 bg-amber-500/12 text-amber-950 dark:border-amber-400/55 dark:text-amber-200'
       : user
-        ? 'border-emerald-600/60 bg-emerald-500/12 text-emerald-950 dark:border-emerald-400/55 dark:text-emerald-200'
-        : 'border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-fuchsia-600 hover:bg-violet-50/80 dark:hover:border-cyan-400 dark:hover:bg-[#18133a]';
+        ? 'border-emerald-600/50 bg-emerald-500/10 text-emerald-950 dark:border-emerald-400/45 dark:text-emerald-200'
+        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-violet-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-violet-400';
 
   const handleSpineNavigate = useCallback(
     (next: ActiveView) => {
@@ -512,7 +512,7 @@ export function App() {
         {/* Persistent Left Historia Crux Navigation Spine (Desktop >= 1024px) */}
         <aside
           aria-label="Historia Crux navigation spine"
-          className="hidden border-r border-[var(--border-crux-subtle)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
+          className="hidden border-r border-[var(--border-subtle)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col"
         >
           <HistoriaCruxSpine
             isDesktop
@@ -533,10 +533,10 @@ export function App() {
 
         {/* Right Workspace Column */}
         <div className="flex min-h-screen min-w-0 flex-col">
-          {/* Persistent Sticky Historia Crux Telemetry Bar */}
+          {/* Persistent Sticky Historia Crux Header Bar */}
           <header
             data-crux-sticky-nav
-            className="crux-header-shell sticky top-0 z-30 border-b border-[var(--border-crux)]"
+            className="crux-header-shell sticky top-0 z-30 border-b border-[var(--border-subtle)]"
           >
             <div className="mx-auto flex min-h-[58px] w-full max-w-[1160px] items-center justify-between gap-2 px-3.5 py-1.5 sm:px-7">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -547,7 +547,7 @@ export function App() {
                   aria-label="Open navigation menu"
                   aria-expanded={drawerOpen}
                   aria-controls="historia-crux-drawer"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/70 dark:hover:border-cyan-400 dark:hover:bg-[#18133a] lg:hidden"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-violet-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-violet-400 lg:hidden"
                 >
                   <Menu className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -558,7 +558,7 @@ export function App() {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-sm leading-none text-fuchsia-700 transition-transform group-hover:-translate-x-0.5 dark:text-cyan-400"
+                    className="text-sm leading-none text-violet-700 transition-transform group-hover:-translate-x-0.5 dark:text-violet-300"
                   >
                     ←
                   </span>
@@ -567,14 +567,10 @@ export function App() {
 
                 <span
                   aria-hidden="true"
-                  className="hidden h-5 w-px shrink-0 bg-[var(--border-crux-subtle)] sm:inline-block"
+                  className="hidden h-5 w-px shrink-0 bg-[var(--border-subtle)] sm:inline-block"
                 />
 
-                <div className="flex min-w-0 items-center gap-2 font-display text-[11px] font-bold tracking-[0.07em] sm:text-xs">
-                  <span aria-hidden="true" className="crux-help-tag hidden shrink-0 md:inline-flex">
-                    Crux
-                  </span>
-                  <TemporalDiamondCursor className="hidden h-3 w-3 shrink-0 sm:inline-block" />
+                <div className="flex min-w-0 items-center font-display text-[11px] font-bold tracking-[0.07em] sm:text-xs">
                   <span className="truncate uppercase text-[var(--text-primary)]">
                     {breadcrumbLeaf}
                   </span>
@@ -585,16 +581,16 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-fuchsia-600 hover:bg-violet-50/60 dark:hover:border-cyan-400 dark:hover:bg-[#18133a] sm:w-56 sm:min-w-0 sm:justify-start sm:px-3 md:w-64 lg:w-72"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-violet-600 hover:bg-[var(--bg-surface-tint)] dark:hover:border-violet-400 sm:w-56 sm:min-w-0 sm:justify-start sm:px-3 md:w-64 lg:w-72"
                 >
                   <Search
-                    className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-cyan-400"
+                    className="h-3.5 w-3.5 shrink-0 text-violet-700 dark:text-violet-300"
                     aria-hidden="true"
                   />
                   <span className="sr-only text-left sm:not-sr-only sm:inline sm:truncate">
                     Search eras, fragments, enemies…
                   </span>
-                  <kbd className="ml-auto hidden shrink-0 rounded-[1px] border border-[var(--border-crux-subtle)] bg-[var(--bg-surface-tint)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)] md:inline">
+                  <kbd className="ml-auto hidden shrink-0 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface-tint)] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] md:inline">
                     Ctrl K
                   </kbd>
                 </button>
@@ -616,10 +612,6 @@ export function App() {
                 </button>
               </div>
             </div>
-            <div
-              aria-hidden="true"
-              className="h-[1.5px] w-full bg-gradient-to-r from-[var(--accent-magenta)] via-[var(--accent-violet)] to-[var(--accent-cyan)] opacity-75"
-            />
           </header>
 
           <main
@@ -631,7 +623,7 @@ export function App() {
               <div
                 role="group"
                 aria-label="DLC and Trophies section switcher"
-                className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-[2px] border border-[var(--border-crux)] bg-[var(--bg-surface)] p-1"
+                className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
               >
                 <button
                   type="button"
@@ -673,7 +665,7 @@ export function App() {
               ) : (
                 <Suspense
                   fallback={
-                    <div className="crux-frame p-8 text-center font-era text-sm font-semibold text-slate-600 dark:text-violet-200">
+                    <div className="crux-panel p-8 text-center font-era text-sm font-semibold text-[var(--text-secondary)]">
                       Opening Historia Crux Time Gate…
                     </div>
                   }
@@ -736,14 +728,14 @@ export function App() {
 
           <ScrollToTopButton />
 
-          <footer className="border-t border-[var(--border-crux-subtle)] px-4 py-4 text-xs text-[var(--text-secondary)] sm:px-7">
+          <footer className="border-t border-[var(--border-subtle)] px-4 py-4 text-xs text-[var(--text-secondary)] sm:px-7">
             <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2">
               <p>Final Fantasy XIII-2 100% Guide · Progress saves automatically in this browser.</p>
               <a
                 href="https://github.com/Appl3Tree/FFXIII-2-Guide"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono font-medium text-violet-800 underline underline-offset-4 hover:text-fuchsia-800 dark:text-cyan-300 dark:hover:text-fuchsia-300"
+                className="font-mono font-medium text-violet-800 underline underline-offset-4 hover:text-violet-950 dark:text-violet-300 dark:hover:text-sky-300"
               >
                 GitHub
               </a>
@@ -767,7 +759,7 @@ export function App() {
             aria-modal="true"
             aria-label="Historia Crux navigation"
             tabIndex={-1}
-            className="fixed inset-y-0 left-0 z-50 flex w-[284px] max-w-[85vw] flex-col border-r border-[var(--border-crux)] bg-[var(--bg-spine)] shadow-2xl"
+            className="fixed inset-y-0 left-0 z-50 flex w-[284px] max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-spine)] shadow-2xl"
           >
             <HistoriaCruxSpine
               isDesktop={false}

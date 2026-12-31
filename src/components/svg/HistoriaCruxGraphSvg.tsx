@@ -60,15 +60,15 @@ export function HistoriaCruxGraphSvg({ onSelectStop, spoilerSafe }: HistoriaCrux
   };
 
   return (
-    <section aria-labelledby="crux-graph-title" className="crux-frame space-y-3 rounded-[3px] p-4 sm:p-5">
+    <section aria-labelledby="crux-graph-title" className="crux-panel space-y-3 p-4 sm:p-5">
       <div>
-        <p className="crux-eyebrow">Time-Gate Schematic</p>
+        <p className="crux-eyebrow">Time-Gate Map</p>
         <h3 id="crux-graph-title" className="mt-1 font-display text-lg font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-xl">
           Historia Crux Gate Connections
         </h3>
       </div>
-      <p id="crux-graph-desc" className="text-sm text-slate-700 dark:text-slate-300">
-        A route schematic rather than a terrain map. Both Episode 3 branches feed the merge; crystal-blue links spend one interchangeable Wild Artefact each.
+      <p id="crux-graph-desc" className="text-sm text-[var(--text-secondary)]">
+        A gate connection map rather than a terrain map. Both Episode 3 branches feed the merge; crystal-blue links spend one interchangeable Wild Artefact each.
       </p>
       <form
         onSubmit={(event) => {

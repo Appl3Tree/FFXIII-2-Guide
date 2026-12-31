@@ -20,17 +20,17 @@ export interface AffinityChip {
 export function affinityBadgeClass(value: string): string {
   switch (value) {
     case 'Weakness':
-      return 'border-rose-500/40 bg-rose-500/10 text-rose-900 dark:border-rose-400/45 dark:bg-rose-500/15 dark:text-rose-200';
+      return 'border-violet-600/28 bg-violet-600/10 text-violet-950 dark:border-violet-400/30 dark:bg-violet-500/14 dark:text-violet-100';
     case 'Absorbed':
-      return 'border-emerald-600/40 bg-emerald-500/10 text-emerald-900 dark:border-emerald-400/45 dark:bg-emerald-500/15 dark:text-emerald-200';
+      return 'border-emerald-600/26 bg-emerald-500/10 text-emerald-900 dark:border-emerald-400/28 dark:bg-emerald-500/12 dark:text-emerald-200';
     case 'Immune':
-      return 'border-sky-600/40 bg-sky-500/10 text-sky-900 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200';
+      return 'border-sky-600/26 bg-sky-500/10 text-sky-900 dark:border-sky-400/28 dark:bg-sky-500/12 dark:text-sky-200';
     case 'Resistant':
-      return 'border-violet-600/40 bg-violet-500/10 text-violet-900 dark:border-violet-400/45 dark:bg-violet-500/15 dark:text-violet-200';
+      return 'border-slate-400/30 bg-slate-500/8 text-slate-800 dark:border-violet-300/22 dark:bg-violet-400/10 dark:text-slate-200';
     case 'Halved':
-      return 'border-amber-600/40 bg-amber-500/10 text-amber-950 dark:border-amber-400/45 dark:bg-amber-500/15 dark:text-amber-200';
+      return 'border-amber-600/26 bg-amber-500/10 text-amber-950 dark:border-amber-400/28 dark:bg-amber-500/12 dark:text-amber-200';
     default:
-      return 'border-[#ddd6eb] bg-[#faf8fe] text-slate-700 dark:border-violet-300/18 dark:bg-[#15112c] dark:text-slate-300';
+      return 'border-[var(--border-subtle)] bg-[var(--bg-surface-tint)] text-[var(--text-secondary)]';
   }
 }
 

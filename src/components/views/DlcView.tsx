@@ -63,7 +63,7 @@ export function DlcView({
 
   return (
     <div className="space-y-6">
-      <section className="crux-frame space-y-3 p-5 sm:p-6">
+      <section className="crux-panel space-y-3 p-5 sm:p-6">
         <p className="crux-eyebrow">Optional Gates</p>
         <h2 className="font-display text-xl font-bold tracking-[0.02em] text-[var(--text-primary)] sm:text-2xl">
           DLC &amp; Coliseum
@@ -146,7 +146,7 @@ export function DlcView({
                   <h3 className="font-display text-base font-bold tracking-[0.02em] text-[var(--text-primary)]">
                     <SpoilerText safe={title} real={entry.title} spoilerSafe={spoilerSafe} />
                   </h3>
-                  <p className="crux-stamp crux-stamp-magenta text-[10px]">
+                  <p className="crux-stamp crux-stamp-magenta">
                     {entry.kind} · {entry.pcIncluded ? 'Included on PC' : 'Console-only DLC'}
                     {done ? ' · Cleared' : ''}
                   </p>
