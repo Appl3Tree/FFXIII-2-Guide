@@ -10,6 +10,18 @@ export const ROUTE_DLC: EraWalkthroughSection[] = DLC_INVENTORY
     if (entry.warning) {
       narrative.push({ kind: 'decision', title: 'Before accepting the challenge', text: entry.warning, priority: 'replay' });
     }
+    if (entry.referenceTable) {
+      narrative.push({
+        kind: 'setup',
+        title:
+          entry.id === 'dlc-lightning'
+            ? 'Check Lightning’s solo level curve before starting'
+            : 'Check the Valfodr Lv. 1–99 ladder tiers',
+        text: 'Expand the progression table below for per-tier stats, unlocks and crystal rules.',
+        tips: [],
+        table: entry.referenceTable,
+      });
+    }
     for (const beat of entry.beats) {
       if (beat.enemyIds?.length) {
         narrative.push({ kind: 'fight', title: beat.title ?? entry.title, text: beat.text, tactics: [], enemyIds: beat.enemyIds });

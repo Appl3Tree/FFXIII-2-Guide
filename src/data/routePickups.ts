@@ -224,6 +224,8 @@ const pickups: Record<string, readonly PickupSpec[]> = {
   ],
   'era-academia-4xx-af': [
     ['watchmans-amulet', 'Watchman’s Amulet', 'Southeast Alley dead end'],
+    ['avenue-gil', '1,200 gil', 'Inside a shop on the south side of Grand Avenue'],
+    ['gold-gear', 'Gold Gear (Adornment)', 'Inside a shop near the Grand Avenue blue gate'],
     ['gold-ticket', 'Gold Casino Ticket', 'Left of the Academy entrance'],
     ['facts', 'Facts Gate Seal', 'Throw Mog behind the main reception desk'],
     ['platinum-ticket', 'Platinum Casino Ticket', 'Throw from the Research Facility railing to the lower desk'],
@@ -350,6 +352,9 @@ const pickups: Record<string, readonly PickupSpec[]> = {
   ],
   'era-sunleth-400': [
     ['thunderstruck', 'Thunderstruck Gate Seal', 'Awarded with Miniflan Fragment', 'frag-018'],
+  ],
+  'era-academia-400-travel-guides': [
+    ['elixir', 'Elixir', 'Northeast alley outside the Grand Avenue Palace of Dreams shop (Advanced Moogle Hunt; shared 1-cube pickup with 4XX AF)', undefined, 'ep05-st-03'],
   ],
 };
 

@@ -7,6 +7,7 @@ import { getProgressItemLabel } from '../../lib/labels';
 import { redactSpoilers, scrollElementIntoView } from '../../lib/spoiler';
 import type { DlcEntry } from '../../types/guide';
 import { CruxCheckbox } from '../ui/CruxCheckbox';
+import { ReferenceTableDisclosure } from '../ui/ReferenceTableDisclosure';
 import { SpoilerText } from '../ui/SpoilerText';
 
 const FILTERS = [
@@ -170,6 +171,13 @@ export function DlcView({
                       <p className="callout-gold px-4 py-3 text-slate-900 dark:text-amber-100">
                         <strong>Before you commit:</strong> {clean(entry.warning)}
                       </p>
+                    )}
+                    {entry.referenceTable && (
+                      <ReferenceTableDisclosure
+                        table={entry.referenceTable}
+                        clean={clean}
+                        variant="dlc"
+                      />
                     )}
                     {entry.beats.map((beat) => (
                       <div

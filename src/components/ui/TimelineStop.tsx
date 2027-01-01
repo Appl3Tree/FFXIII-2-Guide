@@ -40,6 +40,7 @@ import {
   RecoveryBadge,
 } from './CompanionRoutePanels';
 import { CruxCheckbox } from './CruxCheckbox';
+import { ReferenceTableDisclosure } from './ReferenceTableDisclosure';
 import { SpoilerText } from './SpoilerText';
 import { WalkthroughDossier } from './WalkthroughDossier';
 
@@ -287,7 +288,8 @@ export const TimelineStop = memo(
                 {clean(beat.title)}
               </h4>
               <p className="text-[var(--text-primary)]">{clean(beat.text)}</p>
-              <Lines lines={beat.tips} clean={clean} />
+              {beat.tips.length > 0 && <Lines lines={beat.tips} clean={clean} />}
+              {beat.table && <ReferenceTableDisclosure table={beat.table} clean={clean} />}
               {beat.lookup && (
                 <a
                   className={TEXT_LINK}

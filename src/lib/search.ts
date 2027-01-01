@@ -14,7 +14,7 @@ import { FF132_ACCESSORIES, FF132_ITEMS, FF132_WEAPONS } from '../data/itemsCata
 import { FRAGMENT_SKILLS, PARADOX_ENDINGS, SECRET_ENDING } from '../data/paradox';
 import { REWARD_CHECKS } from '../data/rewardChecks';
 import { TIMELINE_SECTIONS } from '../data/walkthrough';
-import type { SearchResultItem } from '../types/guide';
+import type { ReferenceTable, SearchResultItem } from '../types/guide';
 import { redactSpoilers } from './spoiler';
 import { indexTimelineSections, routeBeatId } from './timelineRoute';
 
@@ -36,6 +36,12 @@ function makeItem(base: Omit<SearchResultItem, 'titleLower'>): SearchResultItem 
 export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   const items: SearchResultItem[] = [];
   const clean = (s: string) => redactSpoilers(s, spoilerSafe);
+  const formatTable = (table?: ReferenceTable) =>
+    table
+      ? [table.title, table.caption ?? '', ...table.headers, ...table.rows.flat()]
+          .map(clean)
+          .join(' ')
+      : '';
 
   for (const ep of STORY_EPISODES) {
     const title = spoilerSafe ? ep.safeTitle : ep.realTitle;
@@ -62,7 +68,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       if (beat.kind === 'prose' || beat.kind === 'collect') return direction;
       const name = beat.kind === 'fight' && !spoilerSafe ? beat.realTitle ?? beat.title : clean(beat.title);
       const anchor = routeBeatId(stop.id, i);
-      const content = `${name} ${direction} ${beat.kind === 'fight' ? beat.tactics.map(clean).join(' ') : beat.kind === 'setup' ? beat.tips.map(clean).join(' ') : ''}`;
+      const content = `${name} ${direction} ${beat.kind === 'fight' ? beat.tactics.map(clean).join(' ') : beat.kind === 'setup' ? `${beat.tips.map(clean).join(' ')} ${formatTable(beat.table)}` : ''}`;
       items.push(makeItem({ id: anchor, kind: 'step', title: name, subtitle: `${era} · ${direction}`, keywords: `${era} ${content}`.toLowerCase(),
         isMissable: beat.kind === 'decision' && beat.priority === 'missable', targetView: 'walkthrough', targetEpisodeId: stop.episodeId, targetAnchorId: anchor }));
       return content;
@@ -337,6 +343,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   for (const d of DLC_INVENTORY) {
     const dTitle = clean(d.title);
     const tips = d.beats.map((beat) => clean(`${beat.title ?? ''} ${beat.text}`)).join(' ');
+    const tableText = formatTable(d.referenceTable);
     items.push(
       makeItem({
         id: `dlc-${d.id}`,
@@ -345,7 +352,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         subtitle: `${d.kind} · ${clean(d.unlockAccess)}`,
         targetView: 'dlc',
         targetAnchorId: d.id,
-        keywords: `dlc coliseum ${dTitle} ${d.kind} ${tips}`.toLowerCase(),
+        keywords: `dlc coliseum ${dTitle} ${d.kind} ${tips} ${tableText}`.toLowerCase(),
       }),
     );
   }

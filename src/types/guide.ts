@@ -28,6 +28,13 @@ export interface InlineShopUnlock {
   firstVisit?: boolean;
 }
 
+export interface ReferenceTable {
+  title: string;
+  caption?: string;
+  headers: readonly string[];
+  rows: readonly (readonly string[])[];
+}
+
 interface RouteCutoff {
   title: string;
   recovery: RecoveryStatus;
@@ -90,7 +97,7 @@ export type EraWalkthroughBlock = { cutoff?: RouteCutoff } & (
       rewardId?: string;
       recovery?: RecoveryStatus;
     }
-  | { kind: 'setup'; title: string; text: string; tips: string[]; lookup?: { label: string; href: `https://${string}` } }
+  | { kind: 'setup'; title: string; text: string; tips: string[]; table?: ReferenceTable; lookup?: { label: string; href: `https://${string}` } }
   | { kind: 'route-link'; targetId: string; targetEpisodeId: TimelineEpisodeId; label: string }
   | { kind: 'shop'; shop: InlineShopUnlock }
 );
@@ -192,6 +199,7 @@ export interface DlcEntry {
   unlockAccess: string;
   warning?: string;
   clearLabel?: string;
+  referenceTable?: ReferenceTable;
   beats: { title?: string; text: string; enemyIds?: string[] }[];
   tags: ScopeTag[];
 }

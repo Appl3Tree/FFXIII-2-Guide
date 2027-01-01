@@ -587,8 +587,8 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
       "Ice": "Normal",
       "Lightning": "Normal",
       "Wind": "Normal",
-      "Physical": "Normal",
-      "Magic": "Normal"
+      "Physical": "Halved",
+      "Magic": "Halved"
     },
     "statusImmune": [
       "Poison",
@@ -617,12 +617,12 @@ export const BESTIARY_PROFILES: Record<string, BestiaryCombatProfile> = {
     "commonDropRate": "3% (reported)",
     "rareDropRate": "3% (reported)",
     "affinities": {
-      "Fire": "Normal",
-      "Ice": "Normal",
-      "Lightning": "Normal",
-      "Wind": "Normal",
-      "Physical": "Normal",
-      "Magic": "Normal"
+      "Fire": "Halved",
+      "Ice": "Halved",
+      "Lightning": "Halved",
+      "Wind": "Halved",
+      "Physical": "Halved",
+      "Magic": "Halved"
     },
     "statusImmune": [
       "Poison",
